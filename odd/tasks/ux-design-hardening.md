@@ -11,10 +11,11 @@ Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-
 ## Tasks
 - [x] T1 (S2): Migrate raw elements in SettingsView to shadcn [inline] — RED→GREEN, tsc clean, 78 tests pass
 - [ ] T2 (S2): Migrate raw elements in migration modals/views [inline]
-- [ ] T3 (S3): aria-labels, min text size, reduced-motion [inline]
-- [ ] T4 (S4): EmptyState component + adoption in main views [inline]
+- [~] T3 (S3): aria-labels, min text size, reduced-motion [inline] — reduced-motion DONE (index.css); aria-labels done in Settings; min text size (635 uses) PENDING
+- [~] T4 (S4): EmptyState component + adoption in main views [inline] — component + tests + Settings adoption DONE; other views PENDING
 - [ ] T5 (S5): ChatsView decomposition (deferred, own PR)
 
 ## Log
 - L1: "analiza el proyecto, ve mejora en disenhio experiencia de usuario y demas usa odd de gentle-ai"
 - L2: Audit: ~234 raw elements outside ui/, 31 aria-labels, 635 uses of text-[8-10px], no reduced-motion, no EmptyState. User approved T1-T3 plus EmptyState ("si dale"); T5 deferred.
+- L3: T3/T4 partial committed; 81 tests pass, tsc clean. Remaining: T2 (~190 raw elements: ChatsView 44, Pipeline 11, modals), text-size sweep, EmptyState adoption.
