@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/shared/components/ui/dialog";
 import { Button } from "@/shared/components/ui/button";
+import { Switch } from "@/shared/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/components/ui/select";
 import { Input } from "@/shared/components/ui/input";
 import { Textarea } from "@/shared/components/ui/textarea";
@@ -653,17 +654,14 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 Divide videos largos en partes de 60s y los envía como álbum
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => setFormState((prev) => ({ ...prev, sliceStories: !prev.sliceStories }))}
-              className={`text-[10px] font-mono px-2.5 py-1 rounded transition-colors cursor-pointer border ${
-                formState.sliceStories
-                  ? "bg-amber-500 text-black font-semibold border-amber-400"
-                  : "bg-secondary text-muted-foreground border-border hover:bg-secondary/70"
-              }`}
-            >
-              {formState.sliceStories ? "ACTIVADO" : "DESACTIVADO"}
-            </button>
+            <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono text-muted-foreground">{formState.sliceStories ? "ACTIVADO" : "DESACTIVADO"}</span>
+                <Switch
+                  checked={formState.sliceStories}
+                  onCheckedChange={(checked) => setFormState((prev) => ({ ...prev, sliceStories: checked }))}
+                  aria-label="Story Slicer 60s"
+                />
+              </div>
           </div>
 
           {/* AI Subtitles Burn-in Option */}
@@ -677,17 +675,14 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                   Incrusta subtítulos de alto impacto para videos vistos en silencio
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={() => setFormState((prev) => ({ ...prev, burnSubtitles: !prev.burnSubtitles }))}
-                className={`text-[10px] font-mono px-2.5 py-1 rounded transition-colors cursor-pointer border ${
-                  formState.burnSubtitles
-                    ? "bg-yellow-500 text-black font-semibold border-yellow-400"
-                    : "bg-secondary text-muted-foreground border-border hover:bg-secondary/70"
-                }`}
-              >
-                {formState.burnSubtitles ? "ACTIVADO" : "DESACTIVADO"}
-              </button>
+              <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono text-muted-foreground">{formState.burnSubtitles ? "ACTIVADO" : "DESACTIVADO"}</span>
+                  <Switch
+                    checked={formState.burnSubtitles}
+                    onCheckedChange={(checked) => setFormState((prev) => ({ ...prev, burnSubtitles: checked }))}
+                    aria-label="Subtítulos cinéticos"
+                  />
+                </div>
             </div>
 
             {formState.burnSubtitles && (
@@ -699,18 +694,15 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                     { id: "BOXED_BLACK", label: "Caja Oscura" },
                   ] as const
                 ).map((st) => (
-                  <button
+                  <OptionCard
                     key={st.id}
-                    type="button"
+                    selected={formState.subtitleStyle === st.id}
+                    selectedClassName="border-yellow-400 bg-yellow-500/10 text-foreground font-semibold hover:bg-yellow-500/10"
+                    className="py-1 px-1.5 rounded text-[10px] font-mono items-center text-center"
                     onClick={() => setFormState((prev) => ({ ...prev, subtitleStyle: st.id }))}
-                    className={`py-1 px-1.5 rounded text-[10px] font-mono border transition-colors ${
-                      formState.subtitleStyle === st.id
-                        ? "border-yellow-400 bg-yellow-500/10 text-foreground font-semibold"
-                        : "border-border bg-secondary/50 text-muted-foreground hover:bg-secondary"
-                    }`}
                   >
                     {st.label}
-                  </button>
+                  </OptionCard>
                 ))}
               </div>
             )}
@@ -726,17 +718,14 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 Extrae un fotograma clave del video para el preview de Telegram
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => setFormState((prev) => ({ ...prev, generateThumbnail: !prev.generateThumbnail }))}
-              className={`text-[10px] font-mono px-2.5 py-1 rounded transition-colors cursor-pointer border ${
-                formState.generateThumbnail
-                  ? "bg-emerald-500 text-black font-semibold border-emerald-400"
-                  : "bg-secondary text-muted-foreground border-border hover:bg-secondary/70"
-              }`}
-            >
-              {formState.generateThumbnail ? "ACTIVADO" : "DESACTIVADO"}
-            </button>
+            <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono text-muted-foreground">{formState.generateThumbnail ? "ACTIVADO" : "DESACTIVADO"}</span>
+                <Switch
+                  checked={formState.generateThumbnail}
+                  onCheckedChange={(checked) => setFormState((prev) => ({ ...prev, generateThumbnail: checked }))}
+                  aria-label="Portada nítida"
+                />
+              </div>
           </div>
 
           {/* Optional Caption */}

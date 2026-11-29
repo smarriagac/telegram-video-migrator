@@ -25,6 +25,7 @@ import {
 import { useMigrationStore } from "../../application/useMigrationStore";
 import { ChannelMessageItem } from "../../domain/types";
 import { Button } from "@/shared/components/ui/button";
+import { Input } from "@/shared/components/ui/input";
 import { MediaGallerySkeleton } from "@/shared/components/ui/skeleton";
 import { cn } from "@/shared/lib/utils";
 import { VideoSanitizerModal } from "./VideoSanitizerModal";
@@ -394,30 +395,30 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap">
           {/* View mode toggle */}
           <div className="flex items-center bg-muted/80 border border-border rounded-lg p-0.5">
-            <button
+            <Button aria-pressed={uiState.viewMode === "grid"} type="button" variant="ghost"
               onClick={() => setUiState((prev) => ({ ...prev, viewMode: "grid" }))}
-              className={`p-1.5 rounded-md text-xs flex items-center gap-1 transition-colors ${
+              className={`h-auto p-1.5 rounded-md text-xs flex items-center gap-1 transition-colors ${
                 uiState.viewMode === "grid"
-                  ? "bg-primary text-primary-foreground font-semibold shadow-sm"
+                  ? "bg-primary text-primary-foreground font-semibold shadow-sm hover:bg-primary"
                   : "text-muted-foreground hover:text-foreground"
               }`}
               title="Vista Cuadrícula Visual"
             >
               <Grid className="w-3.5 h-3.5" />
               <span className="hidden sm:inline text-[11px]">Galería</span>
-            </button>
-            <button
+            </Button>
+            <Button aria-pressed={uiState.viewMode === "list"} type="button" variant="ghost"
               onClick={() => setUiState((prev) => ({ ...prev, viewMode: "list" }))}
-              className={`p-1.5 rounded-md text-xs flex items-center gap-1 transition-colors ${
+              className={`h-auto p-1.5 rounded-md text-xs flex items-center gap-1 transition-colors ${
                 uiState.viewMode === "list"
-                  ? "bg-primary text-primary-foreground font-semibold shadow-sm"
+                  ? "bg-primary text-primary-foreground font-semibold shadow-sm hover:bg-primary"
                   : "text-muted-foreground hover:text-foreground"
               }`}
               title="Vista Lista Compacta"
             >
               <List className="w-3.5 h-3.5" />
               <span className="hidden sm:inline text-[11px]">Lista</span>
-            </button>
+            </Button>
           </div>
 
           <Button
@@ -570,44 +571,47 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
         {/* Row 1: Sync Status Filters (only shown when target channel is selected) */}
         {selectedTargetId && (
           <div className="grid grid-cols-3 gap-1 bg-secondary/60 p-0.5 rounded-lg border border-border w-full">
-            <button
+            <Button aria-pressed={filterState.sync === "all"} variant="ghost"
               type="button"
               onClick={() => setFilterState((prev) => ({ ...prev, sync: "all" }))}
               className={cn(
+"h-auto",
                 "py-1 px-1.5 rounded-md text-[11px] font-mono transition-all text-center flex items-center justify-center gap-1",
                 filterState.sync === "all"
-                  ? "bg-card text-foreground font-semibold shadow-sm border border-border/60"
+                  ? "bg-card text-foreground font-semibold shadow-sm border border-border/60 hover:bg-card"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
               <span>Todos</span>
-            </button>
-            <button
+            </Button>
+            <Button aria-pressed={filterState.sync === "missing"} variant="ghost"
               type="button"
               onClick={() => setFilterState((prev) => ({ ...prev, sync: "missing" }))}
               className={cn(
+"h-auto",
                 "py-1 px-1.5 rounded-md text-[11px] font-mono transition-all flex items-center justify-center gap-1",
                 filterState.sync === "missing"
-                  ? "bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 font-semibold shadow-sm"
+                  ? "bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 font-semibold shadow-sm hover:bg-amber-500/15"
                   : "text-amber-600/80 dark:text-amber-400/80 hover:text-amber-600 dark:hover:text-amber-300"
               )}
             >
               <span>★ Novedades</span>
               <span className="text-[10px] px-1 rounded bg-amber-500/10 font-bold">{syncCounts.missing}</span>
-            </button>
-            <button
+            </Button>
+            <Button aria-pressed={filterState.sync === "cloned"} variant="ghost"
               type="button"
               onClick={() => setFilterState((prev) => ({ ...prev, sync: "cloned" }))}
               className={cn(
+"h-auto",
                 "py-1 px-1.5 rounded-md text-[11px] font-mono transition-all flex items-center justify-center gap-1",
                 filterState.sync === "cloned"
-                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 font-semibold shadow-sm"
+                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 font-semibold shadow-sm hover:bg-emerald-500/15"
                   : "text-emerald-600/80 dark:text-emerald-400/80 hover:text-emerald-600 dark:hover:text-emerald-300"
               )}
             >
               <span>✓ Clonados</span>
               <span className="text-[10px] px-1 rounded bg-emerald-500/10 font-bold">{syncCounts.cloned}</span>
-            </button>
+            </Button>
           </div>
         )}
 
@@ -622,14 +626,15 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
               { id: "document", label: "Archivos", shortLabel: "Docs", count: countsByType.document },
               { id: "text", label: "Texto", shortLabel: "Texto", count: countsByType.text },
             ].map((item) => (
-              <button
+              <Button aria-pressed={filterState.type === item.id} variant="ghost"
                 type="button"
                 key={item.id}
                 onClick={() => setFilterState((prev) => ({ ...prev, type: item.id }))}
                 className={cn(
+"h-auto",
                   "py-1 px-0.5 sm:px-1.5 rounded-md text-[10px] sm:text-[11px] font-mono transition-all flex items-center justify-center gap-0.5 sm:gap-1 min-w-0 text-center h-7",
                   filterState.type === item.id
-                    ? "bg-primary text-primary-foreground font-semibold shadow-sm"
+                    ? "bg-primary text-primary-foreground font-semibold shadow-sm hover:bg-primary"
                     : "text-muted-foreground hover:text-foreground"
                 )}
                 title={`${item.label} (${item.count})`}
@@ -644,19 +649,19 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
                 >
                   ({item.count})
                 </span>
-              </button>
+              </Button>
             ))}
           </div>
 
           {/* Search Input */}
           <div className="relative w-full xl:w-56 shrink-0">
             <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-2.5 top-1/2 -translate-y-1/2" />
-            <input
+            <Input
               type="text"
               placeholder="Buscar por texto o #ID..."
               value={filterState.search}
               onChange={(e) => setFilterState((prev) => ({ ...prev, search: e.target.value }))}
-              className="w-full bg-secondary/60 border border-border rounded-lg pl-8 pr-3 py-0.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary h-7"
+              className="pl-8 pr-3 py-0.5 h-7 rounded-lg bg-secondary/60"
             />
           </div>
         </div>
@@ -736,29 +741,29 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
 
                 {/* Center Hover Action: Zoom Preview & Delogo */}
                 <div className="relative z-10 flex items-center justify-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <button
+                  <Button aria-label="Previsualizar mensaje completo" variant="ghost"
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       setUiState((prev) => ({ ...prev, previewModalMsg: msg }));
                     }}
-                    className="p-1.5 rounded-full bg-black/70 border border-white/20 text-white hover:bg-primary hover:text-primary-foreground transition-colors"
+                    className="h-auto p-1.5 rounded-full bg-black/70 border border-white/20 text-white hover:bg-primary hover:text-primary-foreground transition-colors"
                     title="Previsualizar mensaje completo"
                   >
                     <Maximize2 className="w-3 h-3" />
-                  </button>
+                  </Button>
                   {(msg.media_type === "video" || msg.media_type === "photo") && (
-                    <button
+                    <Button aria-label="Quitar marca de agua con FFmpeg e IA" variant="ghost"
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         setUiState((prev) => ({ ...prev, sanitizerMsg: msg }));
                       }}
-                      className="p-1.5 rounded-full bg-purple-900/80 border border-purple-400/40 text-purple-200 hover:bg-purple-600 hover:text-white transition-colors"
+                      className="h-auto p-1.5 rounded-full bg-purple-900/80 border border-purple-400/40 text-purple-200 hover:bg-purple-600 hover:text-white transition-colors"
                       title="Quitar marca de agua con FFmpeg e IA"
                     >
                       <Wand2 className="w-3 h-3" />
-                    </button>
+                    </Button>
                   )}
                 </div>
 
@@ -852,30 +857,30 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
 
                 <div className="flex items-center gap-1 shrink-0">
                   {(msg.media_type === "video" || msg.media_type === "photo") && (
-                    <button
+                    <Button aria-label="Quitar marca de agua con FFmpeg e IA" variant="ghost"
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         setUiState((prev) => ({ ...prev, sanitizerMsg: msg }));
                       }}
-                      className="p-1 rounded text-purple-400 hover:text-purple-300 hover:bg-purple-500/10 transition-colors"
+                      className="h-auto p-1 rounded text-purple-400 hover:text-purple-300 hover:bg-purple-500/10 transition-colors"
                       title="Quitar marca de agua con FFmpeg e IA"
                     >
                       <Wand2 className="w-3.5 h-3.5" />
-                    </button>
+                    </Button>
                   )}
 
-                  <button
+                  <Button aria-label="Ver detalles" variant="ghost"
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       setUiState((prev) => ({ ...prev, previewModalMsg: msg }));
                     }}
-                    className="p-1 rounded text-muted-foreground hover:text-foreground transition-colors"
+                    className="h-auto p-1 rounded text-muted-foreground hover:text-foreground transition-colors"
                     title="Ver detalles"
                   >
                     <Eye className="w-3.5 h-3.5" />
-                  </button>
+                  </Button>
                 </div>
               </div>
             );
