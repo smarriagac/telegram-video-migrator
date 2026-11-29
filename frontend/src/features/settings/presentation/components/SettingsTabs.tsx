@@ -1,7 +1,6 @@
 import React from "react";
-import { Activity, Bell, Database, KeyRound, Stethoscope, Users, type LucideIcon } from "lucide-react";
-import { Button } from "@/shared/components/ui/button";
-import { cn } from "@/shared/lib/utils";
+import { Activity, Bell, Database, KeyRound, Stethoscope, Users } from "lucide-react";
+import { TabBar, type TabBarItem } from "@/shared/components/TabBar";
 
 export type SettingsTabId =
   | "credentials"
@@ -12,15 +11,7 @@ export type SettingsTabId =
   | "doctor"
   | "observability";
 
-interface TabDef {
-  id: SettingsTabId;
-  icon: LucideIcon;
-  iconClassName?: string;
-  label: string;
-  shortLabel: string;
-}
-
-const TABS: TabDef[] = [
+const TABS: TabBarItem<SettingsTabId>[] = [
   { id: "credentials", icon: KeyRound, label: "Credenciales Telegram", shortLabel: "Credenciales" },
   { id: "users", icon: Users, label: "Gestión de Usuarios (RBAC)", shortLabel: "Usuarios" },
   { id: "alerts", icon: Bell, label: "Alertas MTProto", shortLabel: "Alertas" },
@@ -42,29 +33,5 @@ interface SettingsTabsProps {
 }
 
 export const SettingsTabs: React.FC<SettingsTabsProps> = ({ activeTab, onChange }) => (
-  <div
-    role="tablist"
-    aria-label="Secciones de configuración"
-    className="flex items-center gap-1 p-0.5 sm:p-1 bg-secondary/60 border border-border rounded-lg shrink-0 overflow-x-auto no-scrollbar w-full sm:w-auto"
-  >
-    {TABS.map(({ id, icon: Icon, iconClassName, label, shortLabel }) => {
-      const isActive = activeTab === id;
-      return (
-        <Button
-          key={id}
-          type="button"
-          role="tab"
-          aria-selected={isActive}
-          variant={isActive ? "default" : "ghost"}
-          size="sm"
-          onClick={() => onChange(id)}
-          className={cn("h-7 px-2.5 sm:px-3 gap-1.5 shrink-0", !isActive && "font-medium")}
-        >
-          <Icon className={cn("w-3.5 h-3.5 shrink-0", iconClassName)} aria-hidden="true" />
-          <span className="hidden sm:inline">{label}</span>
-          <span className="sm:hidden">{shortLabel}</span>
-        </Button>
-      );
-    })}
-  </div>
+  <TabBar tabs={TABS} activeTab={activeTab} onChange={onChange} ariaLabel="Secciones de configuración" />
 );

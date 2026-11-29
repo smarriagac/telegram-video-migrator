@@ -1,0 +1,59 @@
+import type { ReactElement } from "react";
+import type { LucideIcon } from "lucide-react";
+import { Button } from "@/shared/components/ui/button";
+import { cn } from "@/shared/lib/utils";
+
+export interface TabBarItem<T extends string> {
+  id: T;
+  icon: LucideIcon;
+  iconClassName?: string;
+  label: string;
+  shortLabel?: string;
+}
+
+interface TabBarProps<T extends string> {
+  tabs: readonly TabBarItem<T>[];
+  activeTab: T;
+  onChange: (tab: T) => void;
+  ariaLabel: string;
+  className?: string;
+}
+
+export function TabBar<T extends string>({ tabs, activeTab, onChange, ariaLabel, className }: TabBarProps<T>): ReactElement {
+  return (
+    <div
+      role="tablist"
+      aria-label={ariaLabel}
+      className={cn(
+        "flex items-center gap-1 p-0.5 sm:p-1 bg-secondary/60 border border-border rounded-lg shrink-0 overflow-x-auto no-scrollbar w-full sm:w-auto",
+        className
+      )}
+    >
+      {tabs.map(({ id, icon: Icon, iconClassName, label, shortLabel }) => {
+        const isActive = activeTab === id;
+        return (
+          <Button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={isActive}
+            variant={isActive ? "default" : "ghost"}
+            size="sm"
+            onClick={() => onChange(id)}
+            className={cn("h-7 px-2.5 sm:px-3 gap-1.5 shrink-0", !isActive && "font-medium")}
+          >
+            <Icon className={cn("w-3.5 h-3.5 shrink-0", iconClassName)} aria-hidden="true" />
+            {shortLabel ? (
+              <>
+                <span className="hidden sm:inline">{label}</span>
+                <span className="sm:hidden">{shortLabel}</span>
+              </>
+            ) : (
+              <span>{label}</span>
+            )}
+          </Button>
+        );
+      })}
+    </div>
+  );
+}

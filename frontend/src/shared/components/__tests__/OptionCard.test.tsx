@@ -31,4 +31,9 @@ describe("OptionCard", () => {
     rerender(<OptionCard selected selectedClassName="border-sky-500" onClick={vi.fn()}>A</OptionCard>);
     expect(screen.getByRole("button")).toHaveClass("border-sky-500");
   });
+
+  it("omits aria-pressed when used as a plain action card", () => {
+    render(<OptionCard onClick={vi.fn()}>Preset</OptionCard>);
+    expect(screen.getByRole("button", { name: "Preset" })).not.toHaveAttribute("aria-pressed");
+  });
 });

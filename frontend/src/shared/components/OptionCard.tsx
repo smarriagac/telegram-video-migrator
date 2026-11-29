@@ -3,7 +3,7 @@ import { Button } from "@/shared/components/ui/button";
 import { cn } from "@/shared/lib/utils";
 
 interface OptionCardProps extends Omit<React.ComponentProps<typeof Button>, "variant" | "size"> {
-  selected: boolean;
+  selected?: boolean;
   selectedClassName?: string;
 }
 

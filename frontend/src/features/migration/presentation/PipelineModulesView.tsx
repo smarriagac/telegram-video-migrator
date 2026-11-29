@@ -19,6 +19,9 @@ import { useMigrationStore } from "../application/useMigrationStore";
 import { RulesPlaygroundCard } from "./components/RulesPlaygroundCard";
 import { TemplateManagerModal } from "./components/TemplateManagerModal";
 import { CaptionTemplate } from "../infrastructure/templatesApi";
+import { TabBar, type TabBarItem } from "@/shared/components/TabBar";
+import { Button } from "@/shared/components/ui/button";
+import { OptionCard } from "@/shared/components/OptionCard";
 import { Switch } from "@/shared/components/ui/switch";
 import { Input } from "@/shared/components/ui/input";
 import {
@@ -31,10 +34,20 @@ import {
 import { ViewHeader } from "@/shared/components/ViewHeader";
 import { cn } from "@/shared/lib/utils";
 
+type PipelineTabId = "captions" | "drip" | "dedup" | "quality" | "playground";
+
+const PIPELINE_TABS: TabBarItem<PipelineTabId>[] = [
+  { id: "captions", icon: Sparkles, label: "Captions" },
+  { id: "drip", icon: Clock, label: "Drip Feed" },
+  { id: "dedup", icon: ShieldCheck, label: "Duplicate Guard", shortLabel: "Dedup" },
+  { id: "quality", icon: Filter, label: "Filtros Calidad", shortLabel: "Calidad" },
+  { id: "playground", icon: Play, label: "Simulador", shortLabel: "Test" },
+];
+
 export const PipelineModulesView: React.FC = () => {
   // STRICT ARCHITECTURAL CONSTRAINT: Max 2 useState hooks
   const [uiState, setUiState] = useState<{
-    activeTab: "captions" | "drip" | "dedup" | "quality" | "playground";
+    activeTab: PipelineTabId;
     isTemplateModalOpen: boolean;
     appliedTemplateName: string | null;
   }>({
@@ -47,7 +60,7 @@ export const PipelineModulesView: React.FC = () => {
   );
 
   const activeTab = uiState.activeTab;
-  const setActiveTab = (tab: "captions" | "drip" | "dedup" | "quality" | "playground") =>
+  const setActiveTab = (tab: PipelineTabId) =>
     setUiState((prev) => ({ ...prev, activeTab: tab }));
 
   const captionRules = useMigrationStore((state) => state.captionRules);
@@ -117,76 +130,7 @@ export const PipelineModulesView: React.FC = () => {
       >
 
         {/* Tab Switcher: Scrollable row on mobile, inline row on desktop */}
-        <div className="flex items-center gap-1 p-1 rounded-lg bg-secondary/60 border border-border overflow-x-auto no-scrollbar w-full sm:w-auto shrink-0">
-          <button
-            type="button"
-            onClick={() => setActiveTab("captions")}
-            className={cn(
-              "px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all flex items-center justify-center sm:justify-start gap-1.5 text-center shrink-0",
-              activeTab === "captions"
-                ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-secondary/50 font-medium"
-            )}
-          >
-            <Sparkles className="w-3.5 h-3.5 shrink-0" />
-            <span>Captions</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("drip")}
-            className={cn(
-              "px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all flex items-center justify-center sm:justify-start gap-1.5 text-center shrink-0",
-              activeTab === "drip"
-                ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-secondary/50 font-medium"
-            )}
-          >
-            <Clock className="w-3.5 h-3.5 shrink-0" />
-            <span>Drip Feed</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("dedup")}
-            className={cn(
-              "px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all flex items-center justify-center sm:justify-start gap-1.5 text-center shrink-0",
-              activeTab === "dedup"
-                ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-secondary/50 font-medium"
-            )}
-          >
-            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden sm:inline">Duplicate Guard</span>
-            <span className="sm:hidden">Dedup</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("quality")}
-            className={cn(
-              "px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all flex items-center justify-center sm:justify-start gap-1.5 text-center shrink-0",
-              activeTab === "quality"
-                ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-secondary/50 font-medium"
-            )}
-          >
-            <Filter className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden sm:inline">Filtros Calidad</span>
-            <span className="sm:hidden">Calidad</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("playground")}
-            className={cn(
-              "px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-all flex items-center justify-center sm:justify-start gap-1.5 text-center shrink-0",
-              activeTab === "playground"
-                ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-secondary/50 font-medium"
-            )}
-          >
-            <Play className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden sm:inline">Simulador</span>
-            <span className="sm:hidden">Test</span>
-          </button>
-        </div>
+        <TabBar tabs={PIPELINE_TABS} activeTab={activeTab} onChange={setActiveTab} ariaLabel="Módulos del pipeline" />
       </ViewHeader>
 
       {/* Module 1: Caption Transformation Pipeline */}
@@ -199,14 +143,16 @@ export const PipelineModulesView: React.FC = () => {
                 <span className="text-xs font-semibold text-foreground font-mono uppercase tracking-wider flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" /> Reglas de Sanitización
                 </span>
-                <button
+                <Button
                   type="button"
+                  variant="outline"
+                  size="sm"
                   onClick={() => setUiState((prev) => ({ ...prev, isTemplateModalOpen: true }))}
-                  className="h-7 px-2.5 rounded bg-primary/10 hover:bg-primary/20 text-primary border border-primary/30 text-xs font-medium flex items-center gap-1.5 transition-colors"
+                  className="h-7 gap-1.5 bg-primary/10 hover:bg-primary/20 text-primary border-primary/30"
                 >
-                  <FileText className="w-3.5 h-3.5" />
+                  <FileText className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Plantillas Guardadas</span>
-                </button>
+                </Button>
               </div>
 
               {uiState.appliedTemplateName && (
@@ -215,13 +161,15 @@ export const PipelineModulesView: React.FC = () => {
                     <Check className="w-3.5 h-3.5" />
                     <span>Plantilla activa: <strong>{uiState.appliedTemplateName}</strong></span>
                   </div>
-                  <button
+                  <Button
                     type="button"
+                    variant="link"
+                    size="sm"
                     onClick={() => setUiState((prev) => ({ ...prev, appliedTemplateName: null }))}
-                    className="text-[10px] text-muted-foreground hover:text-foreground underline"
+                    className="h-auto p-0 text-[10px] text-muted-foreground hover:text-foreground"
                   >
                     Descartar
-                  </button>
+                  </Button>
                 </div>
               )}
 
@@ -495,8 +443,8 @@ export const PipelineModulesView: React.FC = () => {
               Presets Rápidos Recomendados:
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <button
-                type="button"
+              <OptionCard
+                className="p-2.5 border-border bg-card hover:bg-secondary/40"
                 onClick={() =>
                   setMediaFilterRules({
                     min_duration_seconds: null,
@@ -507,14 +455,13 @@ export const PipelineModulesView: React.FC = () => {
                     allowed_media_types: ["video", "photo", "document", "text"],
                   })
                 }
-                className="p-2.5 rounded-lg border border-border bg-card hover:bg-secondary/40 text-left transition-colors cursor-pointer"
               >
                 <div className="text-xs font-semibold text-foreground">Todo el Canal</div>
                 <div className="text-[10px] text-muted-foreground">Sin restricciones</div>
-              </button>
+              </OptionCard>
 
-              <button
-                type="button"
+              <OptionCard
+                className="p-2.5 border-amber-500/30 bg-amber-500/10 hover:border-amber-500/50"
                 onClick={() =>
                   setMediaFilterRules({
                     min_duration_seconds: 15,
@@ -522,37 +469,34 @@ export const PipelineModulesView: React.FC = () => {
                     allowed_media_types: ["video"],
                   })
                 }
-                className="p-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 hover:border-amber-500/50 text-left transition-colors cursor-pointer"
               >
                 <div className="text-xs font-semibold text-amber-300">Solo Videos HD</div>
                 <div className="text-[10px] text-muted-foreground">&gt; 15s · &ge; 720p</div>
-              </button>
+              </OptionCard>
 
-              <button
-                type="button"
+              <OptionCard
+                className="p-2.5 border-border bg-card hover:bg-secondary/40"
                 onClick={() =>
                   setMediaFilterRules({
                     min_duration_seconds: 30,
                   })
                 }
-                className="p-2.5 rounded-lg border border-border bg-card hover:bg-secondary/40 text-left transition-colors cursor-pointer"
               >
                 <div className="text-xs font-semibold text-foreground">Anti-Shorts</div>
                 <div className="text-[10px] text-muted-foreground">Omitir &lt; 30s</div>
-              </button>
+              </OptionCard>
 
-              <button
-                type="button"
+              <OptionCard
+                className="p-2.5 border-border bg-card hover:bg-secondary/40"
                 onClick={() =>
                   setMediaFilterRules({
                     max_file_size_bytes: 250 * 1024 * 1024,
                   })
                 }
-                className="p-2.5 rounded-lg border border-border bg-card hover:bg-secondary/40 text-left transition-colors cursor-pointer"
               >
                 <div className="text-xs font-semibold text-foreground">Ligero</div>
                 <div className="text-[10px] text-muted-foreground">Máx 250 MB</div>
-              </button>
+              </OptionCard>
             </div>
           </div>
 
