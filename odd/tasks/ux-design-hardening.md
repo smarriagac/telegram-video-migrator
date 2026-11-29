@@ -21,3 +21,4 @@ Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-
 - L3: T3/T4 partial committed; 81 tests pass, tsc clean. Remaining: T2 (~190 raw elements: ChatsView 44, Pipeline 11, modals), text-size sweep, EmptyState adoption.
 - L4: Added shared OptionCard (aria-pressed) + Switch for toggle pills via codemod; 84 tests pass, tsc clean. Codemod regex overreached once (re.S); fixed and re-verified by tsc.
 - L5: Added generic TabBar (SettingsTabs now wraps it), OptionCard.selected optional (no aria-pressed on action presets). 87 tests pass, tsc clean.
+- L6: MigrationControlPanel + OrganizeChannelModal: 0 raw button/input left. Added TabBar.tabClassName; checkbox/pill toggles -> Switch; collapsibles got aria-expanded. 88 tests, tsc clean. Remaining T2: MessageSelector (10), 4 pills in VideoSanitizerModal, ChatsView (44).

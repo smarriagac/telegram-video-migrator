@@ -22,4 +22,9 @@ describe("TabBar", () => {
     fireEvent.click(screen.getByRole("tab", { name: /Alpha/ }));
     expect(onChange).toHaveBeenCalledWith("a");
   });
+
+  it("applies tabClassName to every tab", () => {
+    render(<TabBar tabs={TABS} activeTab="a" onChange={vi.fn()} ariaLabel="Sections" tabClassName="flex-1" />);
+    screen.getAllByRole("tab").forEach((t) => expect(t).toHaveClass("flex-1"));
+  });
 });

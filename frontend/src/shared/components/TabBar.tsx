@@ -17,9 +17,10 @@ interface TabBarProps<T extends string> {
   onChange: (tab: T) => void;
   ariaLabel: string;
   className?: string;
+  tabClassName?: string;
 }
 
-export function TabBar<T extends string>({ tabs, activeTab, onChange, ariaLabel, className }: TabBarProps<T>): ReactElement {
+export function TabBar<T extends string>({ tabs, activeTab, onChange, ariaLabel, className, tabClassName }: TabBarProps<T>): ReactElement {
   return (
     <div
       role="tablist"
@@ -40,7 +41,7 @@ export function TabBar<T extends string>({ tabs, activeTab, onChange, ariaLabel,
             variant={isActive ? "default" : "ghost"}
             size="sm"
             onClick={() => onChange(id)}
-            className={cn("h-7 px-2.5 sm:px-3 gap-1.5 shrink-0", !isActive && "font-medium")}
+            className={cn("h-7 px-2.5 sm:px-3 gap-1.5 shrink-0", !isActive && "font-medium", tabClassName)}
           >
             <Icon className={cn("w-3.5 h-3.5 shrink-0", iconClassName)} aria-hidden="true" />
             {shortLabel ? (
