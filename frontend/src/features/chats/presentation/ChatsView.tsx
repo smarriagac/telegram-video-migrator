@@ -10,9 +10,7 @@ import {
   Loader2,
   RefreshCw,
   Trash2,
-  Pencil,
   X,
-  FileText,
   Check,
   Lock,
   ChevronDown,
@@ -47,11 +45,10 @@ import { ForwardMessagesModal } from "./components/ForwardMessagesModal";
 import { JoinInviteModal } from "./components/JoinInviteModal";
 import { ChatProfileModal } from "./components/ChatProfileModal";
 import { HashtagDirectoryModal } from "./components/HashtagDirectoryModal";
+import { MessageBubble } from "./components/MessageBubble";
 import { FileAttachmentBanner } from "./components/FileAttachmentBanner";
 import { MessageComposer } from "./components/MessageComposer";
 import { ChatListSidebar } from "./components/ChatListSidebar";
-import { ChatMediaThumbnail } from "./components/ChatMediaThumbnail";
-import { renderFormattedMessageText } from "./components/renderFormattedMessageText";
 import { ChannelMessageItem, Channel } from "@/features/migration/domain/types";
 import { cn } from "@/shared/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/components/ui/popover";
@@ -368,6 +365,25 @@ export const ChatsView: React.FC = () => {
     setTimeout(() => {
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }, 50);
+  };
+
+  const handleBotButtonClick = async (
+    msg: Message,
+    btn: { text: string; row?: number; col?: number },
+    rowIdx: number,
+    colIdx: number
+  ) => {
+    try {
+      await chatApi.clickMessageButton(msg.chat_id, msg.id, {
+        button_text: btn.text,
+        row: btn.row ?? rowIdx,
+        col: btn.col ?? colIdx,
+        account_id: selectedAccountId || activeChat?.account_id,
+      });
+      await refreshActiveMessages();
+    } catch (err: any) {
+      console.error("Bot button click error:", err);
+    }
   };
 
   const handleStartEdit = (msg: { id: number; text: string }) => {
@@ -1545,19 +1561,6 @@ export const ChatsView: React.FC = () => {
                   activeMessages.map((msg, index) => {
                     const isEditingThis = editingMessage?.id === msg.id;
                     const isUnreadDividerHere = index === firstUnreadIndex;
-                    const isOutgoingRead =
-                      msg.is_read ||
-                      (activeChat?.read_outbox_max_id
-                        ? msg.id <= activeChat.read_outbox_max_id
-                        : false);
-                    const hasMedia = msg.media_type === "video" || msg.media_type === "photo";
-                    const isDirectoryMessage = Boolean(
-                      msg.text && (
-                        msg.text.includes("ÍNDICE DE ETIQUETAS Y CONTENIDO") ||
-                        msg.text.includes("ÍNDICE DE CONTENIDO") ||
-                        (msg.text.startsWith("📌") && msg.text.includes("ÍNDICE"))
-                      )
-                    );
 
                     return (
                       <React.Fragment key={msg.id}>
@@ -1575,308 +1578,47 @@ export const ChatsView: React.FC = () => {
                           </div>
                         )}
 
-                        <div
-                          id={`msg-${msg.id}`}
-                          className={cn(
-                            "flex items-center gap-2 max-w-full transition-all duration-500 rounded-2xl",
-                            msg.is_outgoing ? "self-end justify-end" : "self-start justify-start",
-                            viewState.highlightedMessageId === msg.id &&
-                              "ring-2 ring-cyan-400 bg-cyan-500/15 p-1 -m-1 shadow-lg shadow-cyan-500/30 animate-pulse"
-                          )}
-                        >
-                          {viewState.isSelectionMode && (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setViewState((prev) => {
-                                  const exists = prev.selectedMessageIds.includes(msg.id);
-                                  return {
-                                    ...prev,
-                                    selectedMessageIds: exists
-                                      ? prev.selectedMessageIds.filter((id) => id !== msg.id)
-                                      : [...prev.selectedMessageIds, msg.id],
-                                  };
-                                });
-                              }}
-                              className="p-1 rounded hover:bg-secondary text-muted-foreground transition-colors shrink-0"
-                              title="Seleccionar mensaje"
-                            >
-                              {viewState.selectedMessageIds.includes(msg.id) ? (
-                                <CheckSquare className="w-4 h-4 text-cyan-400" />
-                              ) : (
-                                <Square className="w-4 h-4 text-muted-foreground" />
-                              )}
-                            </button>
-                          )}
-
-                          {/* Telegram Official-Styled Bubble adapted to Dark Cyber */}
-                          <div
-                            onMouseDown={() => handleStartLongPress(msg)}
-                            onMouseUp={handleCancelLongPress}
-                            onMouseLeave={handleCancelLongPress}
-                            onTouchStart={() => handleStartLongPress(msg)}
-                            onTouchEnd={handleCancelLongPress}
-                            className={cn(
-                              "group relative flex flex-col shadow-md transition-all overflow-hidden select-text",
-                              hasMedia
-                                ? "w-[280px] sm:w-[340px] md:w-[380px] max-w-[92%] sm:max-w-[420px]"
-                                : "max-w-[85%] sm:max-w-[75%] md:max-w-[65%] w-fit min-w-[140px]",
-                              msg.is_outgoing
-                                ? "bg-primary/20 dark:bg-[#1a3353] border border-primary/30 dark:border-[#2d527c] text-foreground dark:text-slate-100 rounded-[18px] rounded-br-[4px] self-end"
-                                : "bg-card dark:bg-[#172338] border border-border dark:border-[#22354e] text-foreground dark:text-slate-100 rounded-[18px] rounded-bl-[4px] self-start"
-                            )}
-                          >
-                            {/* Hover Action Buttons (Forward / Pin / Edit / Hash / Delete) */}
-                            {!isEditingThis && (
-                              <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 absolute top-2 right-2 z-20">
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setViewState((prev) => ({
-                                      ...prev,
-                                      forwardModalOpen: true,
-                                      forwardMessageIds: [msg.id],
-                                    }))
-                                  }
-                                  title="Reenviar mensaje"
-                                  className="p-1 rounded bg-black/60 hover:bg-black/80 text-white/80 hover:text-cyan-400 transition-colors border border-white/10 cursor-pointer shadow-xs"
-                                >
-                                  <Forward className="w-3 h-3" />
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setViewState((prev) => ({
-                                      ...prev,
-                                      pinConfirmTargetMsg: msg,
-                                    }))
-                                  }
-                                  title="Fijar mensaje en el chat"
-                                  className="p-1 rounded bg-black/60 hover:bg-black/80 text-white/80 hover:text-cyan-400 transition-colors border border-white/10 cursor-pointer shadow-xs"
-                                >
-                                  <Pin className="w-3 h-3" />
-                                </button>
-                                {msg.is_outgoing && (
-                                  <button
-                                    type="button"
-                                    onClick={() => handleStartEdit(msg)}
-                                    title="Editar mensaje"
-                                    className="p-1 rounded bg-black/60 hover:bg-black/80 text-white/80 hover:text-white transition-colors border border-white/10 cursor-pointer shadow-xs"
-                                  >
-                                    <Pencil className="w-3 h-3" />
-                                  </button>
-                                )}
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setViewState((prev) => ({
-                                      ...prev,
-                                      hashtagModalOpen: true,
-                                      hashtagModalTargetMsgId: msg.id,
-                                    }))
-                                  }
-                                  title={isDirectoryMessage ? "Re-escanear y actualizar este índice" : "Generar/actualizar índice en este mensaje"}
-                                  className="p-1 rounded bg-black/60 hover:bg-black/80 text-pink-400 hover:text-pink-300 transition-colors border border-white/10 cursor-pointer shadow-xs"
-                                >
-                                  <Hash className="w-3 h-3" />
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setViewState((prev) => ({
-                                      ...prev,
-                                      deleteMessageTargetId: msg.id,
-                                    }));
-                                  }}
-                                  title="Eliminar mensaje"
-                                  className="p-1 rounded bg-black/60 hover:bg-black/80 text-white/80 hover:text-rose-400 transition-colors border border-white/10 cursor-pointer shadow-xs"
-                                >
-                                  <Trash2 className="w-3 h-3" />
-                                </button>
-                              </div>
-                            )}
-
-                            {/* Media Preview Card (Video / Photo / Document) */}
-                            {hasMedia && (
-                              <div className="w-full overflow-hidden">
-                                <ChatMediaThumbnail
-                                  chatId={msg.chat_id}
-                                  messageId={msg.id}
-                                  mediaType={msg.media_type}
-                                  accountId={selectedAccountId}
-                                  text={msg.text}
-                                  onOpenViewer={() => setViewState((prev) => ({ ...prev, previewModalMsg: msg }))}
-                                />
-                              </div>
-                            )}
-
-                            {/* Bubble Content Body */}
-                            <div className="p-3 sm:p-3.5 space-y-1.5">
-                              {/* Interactive Hashtag Directory Header Banner */}
-                              {isDirectoryMessage && !isEditingThis && (
-                                <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-pink-500/20 bg-pink-500/10 -mx-1 px-2.5 py-1.5 rounded-t-lg">
-                                  <div className="flex items-center gap-1.5 text-pink-400 text-xs font-semibold">
-                                    <Hash className="w-3.5 h-3.5 shrink-0" />
-                                    <span>Directorio de Hashtags</span>
-                                  </div>
-                                  <button
-                                    type="button"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setViewState((prev) => ({
-                                        ...prev,
-                                        hashtagModalOpen: true,
-                                        hashtagModalTargetMsgId: msg.id,
-                                      }));
-                                    }}
-                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-pink-600 hover:bg-pink-500 text-white transition-colors cursor-pointer shadow-xs border border-pink-400/30"
-                                    title="Re-escanear canal y actualizar este mensaje"
-                                  >
-                                    <RefreshCw className="w-2.5 h-2.5" />
-                                    <span>Re-escanear y editar</span>
-                                  </button>
-                                </div>
-                              )}
-                              {/* Sender Name (only on incoming messages in multi-user groups) */}
-                              {Boolean(!msg.is_outgoing && activeChat?.type === "group" && msg.sender_name) && (
-                                <div className="text-xs font-semibold text-primary font-mono truncate select-none leading-none mb-1">
-                                  {msg.sender_name}
-                                </div>
-                              )}
-
-                              {msg.media_type === "document" && (
-                                <div className="flex items-center gap-1.5 px-2 py-1 mb-1 rounded bg-secondary/70 border border-border text-amber-500 dark:text-amber-300 text-[11px] font-mono w-fit">
-                                  <FileText className="w-3.5 h-3.5 text-amber-500" />
-                                  <span>Documento / Archivo</span>
-                                </div>
-                              )}
-
-                              {/* Message content or inline editing with floating timestamp */}
-                              {isEditingThis ? (
-                                <div className="space-y-1.5 mt-0.5">
-                                  <input
-                                    type="text"
-                                    value={viewState.editText}
-                                    onChange={(e) =>
-                                      setViewState((s) => ({ ...s, editText: e.target.value }))
-                                    }
-                                    className="w-full bg-secondary/70 border border-primary/50 rounded px-2.5 py-1.5 text-sm text-foreground focus:outline-none"
-                                    autoFocus
-                                    onKeyDown={(e) => {
-                                      if (e.key === "Enter") {
-                                        handleSaveEdit(msg.id);
-                                      } else if (e.key === "Escape") {
-                                        setEditingMessage(null);
-                                      }
-                                    }}
-                                  />
-                                  <div className="flex items-center justify-end gap-1.5">
-                                    <button
-                                      type="button"
-                                      onClick={() => setEditingMessage(null)}
-                                      className="p-1 px-2 rounded text-xs text-muted-foreground hover:text-foreground bg-secondary hover:bg-secondary/80 flex items-center gap-1 border border-border cursor-pointer"
-                                    >
-                                      <X className="w-3 h-3" />
-                                      Cancelar
-                                    </button>
-                                    <button
-                                      type="button"
-                                      onClick={() => handleSaveEdit(msg.id)}
-                                      className="p-1 px-2 rounded text-xs text-primary-foreground bg-primary hover:bg-primary/90 font-semibold flex items-center gap-1 cursor-pointer"
-                                    >
-                                      <Check className="w-3 h-3" />
-                                      Guardar
-                                    </button>
-                                  </div>
-                                </div>
-                              ) : (
-                                <div className="leading-relaxed break-words whitespace-pre-wrap font-sans text-[13.5px] sm:text-sm text-foreground dark:text-slate-100">
-                                  {msg.text && (
-                                    <span>
-                                      {renderFormattedMessageText(
-                                        msg.text,
-                                        (url) => handleTelegramActionClick(url),
-                                        handleMessagePermalinkClick,
-                                        handleHashtagClick,
-                                        msg.id
-                                      )}
-                                    </span>
-                                  )}
-                                  {/* Floating Telegram Timestamp & Checkmarks */}
-                                  <span className="float-right ml-3 mt-1.5 -mb-0.5 inline-flex items-center gap-1 text-[11px] font-mono opacity-70 leading-none select-none">
-                                    <span>{msg.date}</span>
-                                    {msg.is_outgoing && !isEditingThis && (
-                                      isOutgoingRead ? (
-                                        <CheckCheck className="w-3.5 h-3.5 text-primary ml-0.5 shrink-0" />
-                                      ) : (
-                                        <Check className="w-3.5 h-3.5 text-muted-foreground ml-0.5 shrink-0" />
-                                      )
-                                    )}
-                                  </span>
-                                </div>
-                              )}
-                            </div>
-
-                            {/* Bot Interactive Buttons (reply_markup) */}
-                            {msg.buttons && msg.buttons.length > 0 && (
-                              <div className="px-2.5 pb-2.5 space-y-1 w-full">
-                                {msg.buttons.map((row, rowIdx) => (
-                                  <div key={rowIdx} className="flex items-center gap-1.5 flex-wrap w-full">
-                                    {row.map((btn, colIdx) => {
-                                      if (btn.url) {
-                                        const isTgLink =
-                                          btn.url.includes("t.me/") ||
-                                          btn.url.includes("telegram.me/") ||
-                                          btn.url.startsWith("+");
-
-                                        return (
-                                          <button
-                                            key={colIdx}
-                                            type="button"
-                                            onClick={(e) => {
-                                              e.stopPropagation();
-                                              if (isTgLink) {
-                                                handleTelegramActionClick(btn.url!);
-                                              } else {
-                                                window.open(btn.url!, "_blank", "noopener,noreferrer");
-                                              }
-                                            }}
-                                            className="flex-1 min-w-[120px] text-center px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-secondary/90 hover:bg-secondary text-primary border border-border/80 hover:border-primary/40 transition-colors shadow-xs cursor-pointer"
-                                            title={isTgLink ? "Abrir en Telegram Hub" : "Abrir enlace externo"}
-                                          >
-                                            {btn.text} {isTgLink ? "↗" : "🌐"}
-                                          </button>
-                                        );
-                                      }
-                                      return (
-                                        <button
-                                          key={colIdx}
-                                          type="button"
-                                          onClick={async () => {
-                                            try {
-                                              await chatApi.clickMessageButton(msg.chat_id, msg.id, {
-                                                button_text: btn.text,
-                                                row: btn.row ?? rowIdx,
-                                                col: btn.col ?? colIdx,
-                                                account_id: selectedAccountId || activeChat.account_id,
-                                              });
-                                              await refreshActiveMessages();
-                                            } catch (err: any) {
-                                              console.error("Bot button click error:", err);
-                                            }
-                                          }}
-                                          className="flex-1 min-w-[120px] text-center px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-secondary/90 hover:bg-primary/20 text-foreground hover:text-primary border border-border/80 hover:border-primary/40 transition-colors shadow-xs cursor-pointer active:scale-95"
-                                        >
-                                          {btn.text}
-                                        </button>
-                                      );
-                                    })}
-                                  </div>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                      </div>
+                        <MessageBubble
+                          msg={msg}
+                          chatType={activeChat?.type}
+                          readOutboxMaxId={activeChat?.read_outbox_max_id}
+                          accountId={selectedAccountId}
+                          isHighlighted={viewState.highlightedMessageId === msg.id}
+                          isSelectionMode={viewState.isSelectionMode}
+                          isSelected={viewState.selectedMessageIds.includes(msg.id)}
+                          isEditing={isEditingThis}
+                          editText={viewState.editText}
+                          onToggleSelect={(id) =>
+                            setViewState((prev) => {
+                              const exists = prev.selectedMessageIds.includes(id);
+                              return {
+                                ...prev,
+                                selectedMessageIds: exists
+                                  ? prev.selectedMessageIds.filter((x) => x !== id)
+                                  : [...prev.selectedMessageIds, id],
+                              };
+                            })
+                          }
+                          onLongPressStart={handleStartLongPress}
+                          onLongPressCancel={handleCancelLongPress}
+                          onForward={(id) =>
+                            setViewState((prev) => ({ ...prev, forwardModalOpen: true, forwardMessageIds: [id] }))
+                          }
+                          onPin={(target) => setViewState((prev) => ({ ...prev, pinConfirmTargetMsg: target }))}
+                          onStartEdit={handleStartEdit}
+                          onOpenHashtagIndex={(id) =>
+                            setViewState((prev) => ({ ...prev, hashtagModalOpen: true, hashtagModalTargetMsgId: id }))
+                          }
+                          onDelete={(id) => setViewState((prev) => ({ ...prev, deleteMessageTargetId: id }))}
+                          onOpenPreview={(target) => setViewState((prev) => ({ ...prev, previewModalMsg: target }))}
+                          onEditTextChange={(value) => setViewState((prev) => ({ ...prev, editText: value }))}
+                          onSaveEdit={handleSaveEdit}
+                          onCancelEdit={() => setEditingMessage(null)}
+                          onTelegramAction={handleTelegramActionClick}
+                          onMessagePermalink={handleMessagePermalinkClick}
+                          onHashtagClick={handleHashtagClick}
+                          onBotButtonClick={handleBotButtonClick}
+                        />
                     </React.Fragment>
                     );
                   })
