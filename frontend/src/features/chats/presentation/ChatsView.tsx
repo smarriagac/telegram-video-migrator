@@ -9,7 +9,6 @@ import {
   ShieldAlert,
   Loader2,
   RefreshCw,
-  Trash2,
   X,
   Check,
   Lock,
@@ -17,7 +16,6 @@ import {
   ChevronUp,
   ChevronLeft,
   ChevronRight,
-  UserPlus,
   Key,
   CheckSquare,
   Square,
@@ -45,6 +43,9 @@ import { ForwardMessagesModal } from "./components/ForwardMessagesModal";
 import { JoinInviteModal } from "./components/JoinInviteModal";
 import { ChatProfileModal } from "./components/ChatProfileModal";
 import { HashtagDirectoryModal } from "./components/HashtagDirectoryModal";
+import { VipAccessDialog, type VipModalState } from "./components/VipAccessDialog";
+import { UserVipMembershipsDialog } from "./components/UserVipMembershipsDialog";
+import { DeleteMessageDialog } from "./components/DeleteMessageDialog";
 import { MessageBubble } from "./components/MessageBubble";
 import { FileAttachmentBanner } from "./components/FileAttachmentBanner";
 import { MessageComposer } from "./components/MessageComposer";
@@ -52,33 +53,9 @@ import { ChatListSidebar } from "./components/ChatListSidebar";
 import { ChannelMessageItem, Channel } from "@/features/migration/domain/types";
 import { cn } from "@/shared/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/components/ui/popover";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from "@/shared/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/select";
 import { channelApi, ManagedChannel, VipMembership } from "@/features/channels/infrastructure/channelApi";
 import { ChatMessagesSkeleton } from "@/shared/components/ui/skeleton";
 
-
-interface VipModalState {
-  isOpen: boolean;
-  channelId: number;
-  durationDays: number;
-  directInvite: boolean;
-  autoSendDm: boolean;
-  feedback: { message: string; type: "success" | "error" } | null;
-}
 
 interface ExtraViewState {
   editText: string;
@@ -1679,318 +1656,37 @@ export const ChatsView: React.FC = () => {
         </section>
       </div>
 
-      {/* Shadcn UI Dialog: Agregar a Canal o Grupo / Pase VIP */}
-      <Dialog
-        open={!!viewState.vipModal?.isOpen}
-        onOpenChange={(open) => {
-          if (!open) setViewState((s) => ({ ...s, vipModal: null }));
-        }}
-      >
-        <DialogContent className="max-w-[calc(100vw-2rem)] sm:max-w-md border-border bg-card max-h-[88dvh] overflow-y-auto p-3.5 sm:p-6">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 text-base text-foreground">
-              <Key className="w-4 h-4 text-primary" />
-              Agregar a Canal o Grupo / Pase VIP
-            </DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground pt-1">
-              Asigná acceso a <strong>{activeChat?.title}</strong> en una de tus comunidades administradas.
-            </DialogDescription>
-          </DialogHeader>
+      <VipAccessDialog
+        modal={viewState.vipModal}
+        chat={activeChat}
+        channels={viewState.channels}
+        isSubmitting={viewState.isSubmitting}
+        onChange={(patch) =>
+          setViewState((s) => ({ ...s, vipModal: s.vipModal ? { ...s.vipModal, ...patch } : null }))
+        }
+        onClose={() => setViewState((s) => ({ ...s, vipModal: null }))}
+        onConfirm={handleConfirmVipModal}
+      />
 
-          {/* User Preview Mini-Card */}
-          {activeChat && (
-            <div className="p-2.5 rounded border border-border bg-secondary/40 text-xs flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs">
-                  {(activeChat.title || "U").charAt(0).toUpperCase()}
-                </div>
-                <div>
-                  <div className="font-semibold text-foreground text-xs leading-none">
-                    {activeChat.title}
-                  </div>
-                  <div className="text-[11px] text-muted-foreground mt-0.5 font-mono">
-                    {activeChat.username ? `@${activeChat.username}` : `ID: ${activeChat.id}`}
-                  </div>
-                </div>
-              </div>
-              <Badge variant="outline" className="text-[11px] bg-background">
-                Chat Activo
-              </Badge>
-            </div>
-          )}
-
-          <div className="space-y-3 py-1 text-xs">
-            {/* Channel/Group selector */}
-            <div className="space-y-1.5">
-              <label className="font-semibold text-foreground block">
-                Canal o Grupo Destino (Comunidades Propias)
-              </label>
-              <Select
-                value={String(viewState.vipModal?.channelId || "")}
-                onValueChange={(val) =>
-                  setViewState((s) => ({
-                    ...s,
-                    vipModal: s.vipModal ? { ...s.vipModal, channelId: Number(val) } : null,
-                  }))
-                }
-              >
-                <SelectTrigger className="w-full h-8 text-xs bg-background">
-                  <SelectValue placeholder="Seleccionar canal o grupo" />
-                </SelectTrigger>
-                <SelectContent>
-                  {viewState.channels.map((c) => (
-                    <SelectItem key={c.id} value={String(c.id)}>
-                      {c.type === "supergroup" || c.type === "group" ? "[Grupo] " : "[Canal] "}
-                      {c.title}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* Duration selector */}
-            <div className="space-y-1.5">
-              <label className="font-semibold text-foreground block">Duración del Acceso</label>
-              <Select
-                value={String(viewState.vipModal?.durationDays || 30)}
-                onValueChange={(val) =>
-                  setViewState((s) => ({
-                    ...s,
-                    vipModal: s.vipModal ? { ...s.vipModal, durationDays: Number(val) } : null,
-                  }))
-                }
-              >
-                <SelectTrigger className="w-full h-8 text-xs bg-background">
-                  <SelectValue placeholder="Seleccionar duración" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="1">1 Día (Acceso 24h)</SelectItem>
-                  <SelectItem value="3">3 Días (Fin de semana)</SelectItem>
-                  <SelectItem value="7">7 Días (Acceso de Prueba)</SelectItem>
-                  <SelectItem value="15">15 Días</SelectItem>
-                  <SelectItem value="30">30 Días (Mensual)</SelectItem>
-                  <SelectItem value="60">60 Días (Bimestral)</SelectItem>
-                  <SelectItem value="90">90 Días (Trimestral)</SelectItem>
-                  <SelectItem value="180">180 Días (Semestral)</SelectItem>
-                  <SelectItem value="365">365 Días (Anual)</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* Entry Mode Toggle */}
-            <div className="space-y-1.5 pt-1">
-              <label className="font-semibold text-foreground block">Método de Asignación</label>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setViewState((s) => ({
-                      ...s,
-                      vipModal: s.vipModal ? { ...s.vipModal, directInvite: false } : null,
-                    }))
-                  }
-                  className={cn(
-                    "p-2 rounded border text-left transition-colors flex flex-col gap-0.5",
-                    !viewState.vipModal?.directInvite
-                      ? "border-primary bg-primary/10 text-foreground"
-                      : "border-border bg-card/60 text-muted-foreground hover:border-muted-foreground/40"
-                  )}
-                >
-                  <span className="font-semibold text-[11px] flex items-center gap-1">
-                    <Key className="w-3 h-3 text-primary" /> Pase VIP (Recomendado)
-                  </span>
-                  <span className="text-[11px] text-muted-foreground leading-tight">
-                    Enlace efímero con aprobación y temporizador
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setViewState((s) => ({
-                      ...s,
-                      vipModal: s.vipModal ? { ...s.vipModal, directInvite: true } : null,
-                    }))
-                  }
-                  className={cn(
-                    "p-2 rounded border text-left transition-colors flex flex-col gap-0.5",
-                    viewState.vipModal?.directInvite
-                      ? "border-primary bg-primary/10 text-foreground"
-                      : "border-border bg-card/60 text-muted-foreground hover:border-muted-foreground/40"
-                  )}
-                >
-                  <span className="font-semibold text-[11px] flex items-center gap-1">
-                    <UserPlus className="w-3 h-3 text-cyan-400" /> Ingreso Directo
-                  </span>
-                  <span className="text-[11px] text-muted-foreground leading-tight">
-                    Agrega al usuario inmediatamente vía MTProto
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            {/* Feedback message */}
-            {viewState.vipModal?.feedback && (
-              <div
-                className={cn(
-                  "p-2.5 rounded text-xs border flex items-center gap-2",
-                  viewState.vipModal.feedback.type === "success"
-                    ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
-                    : "bg-destructive/10 border-destructive/30 text-destructive"
-                )}
-              >
-                {viewState.vipModal.feedback.type === "success" ? (
-                  <Check className="w-4 h-4 shrink-0" />
-                ) : (
-                  <ShieldAlert className="w-4 h-4 shrink-0" />
-                )}
-                <span>{viewState.vipModal.feedback.message}</span>
-              </div>
-            )}
-          </div>
-
-          <DialogFooter className="gap-2 sm:gap-0 pt-2 border-t border-border">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setViewState((s) => ({ ...s, vipModal: null }))}
-              disabled={viewState.isSubmitting}
-              className="h-8 text-xs"
-            >
-              Cerrar
-            </Button>
-            <Button
-              variant="default"
-              size="sm"
-              onClick={handleConfirmVipModal}
-              disabled={viewState.isSubmitting || !viewState.vipModal?.channelId}
-              className="h-8 text-xs gap-1.5 font-semibold"
-            >
-              {viewState.isSubmitting && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
-              {!viewState.vipModal?.directInvite ? "Generar y Enviar Enlace" : "Agregar Directamente"}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      {/* User VIP Memberships Dialog */}
-      <Dialog
+      <UserVipMembershipsDialog
         open={viewState.showUserVipPopover}
+        chatTitle={activeChat?.title || ""}
+        memberships={viewState.userMemberships}
+        channels={viewState.channels}
         onOpenChange={(open) => setViewState((s) => ({ ...s, showUserVipPopover: open }))}
-      >
-        <DialogContent className="max-w-[calc(100vw-2rem)] sm:max-w-md border-border bg-card max-h-[88dvh] overflow-y-auto p-3.5 sm:p-6">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 text-base text-foreground">
-              <Key className="w-4 h-4 text-cyan-400" />
-              <span>Canales VIP de {activeChat?.title || "Usuario"}</span>
-            </DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground">
-              Canales y grupos a los que este usuario tiene pase o invitación VIP asociada.
-            </DialogDescription>
-          </DialogHeader>
+      />
 
-          <div className="space-y-2 py-2 max-h-64 overflow-y-auto">
-            {viewState.userMemberships.map((m) => {
-              const ch = viewState.channels.find((c) => c.id === m.channel_id);
-              return (
-                <div
-                  key={m.id}
-                  className="p-2.5 rounded-md border border-border bg-secondary/30 space-y-1.5 text-xs"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-foreground">
-                      {ch?.title || `Canal ${m.channel_id}`}
-                    </span>
-                    {m.status === "ACTIVE" ? (
-                      <Badge variant="outline" className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-[11px]">
-                        Activo
-                      </Badge>
-                    ) : m.status === "INVITED" ? (
-                      <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30 text-[11px]">
-                        Invitación Enviada
-                      </Badge>
-                    ) : (
-                      <Badge variant="outline" className="bg-amber-500/10 text-amber-400 border-amber-500/30 text-[11px]">
-                        {m.status}
-                      </Badge>
-                    )}
-                  </div>
-                  {m.invite_link && (
-                    <div className="flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
-                      <span className="truncate flex-1 select-all">{m.invite_link}</span>
-                    </div>
-                  )}
-                  <div className="text-[11px] text-muted-foreground font-mono flex justify-between">
-                    <span>Vence: {new Date(m.expires_at).toLocaleDateString()}</span>
-                    {m.joined_at && <span>Unido: {new Date(m.joined_at).toLocaleDateString()}</span>}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <DialogFooter>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setViewState((s) => ({ ...s, showUserVipPopover: false }))}
-              className="text-xs"
-            >
-              Cerrar
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      {/* Delete Message Confirmation Dialog (Replaces browser window.confirm alert) */}
-      <Dialog
+      <DeleteMessageDialog
         open={viewState.deleteMessageTargetId !== null}
-        onOpenChange={(open) => {
-          if (!open) {
-            setViewState((prev) => ({ ...prev, deleteMessageTargetId: null }));
+        onCancel={() => setViewState((prev) => ({ ...prev, deleteMessageTargetId: null }))}
+        onConfirm={async () => {
+          const targetId = viewState.deleteMessageTargetId;
+          setViewState((prev) => ({ ...prev, deleteMessageTargetId: null }));
+          if (targetId !== null) {
+            await deleteMessage(targetId);
           }
         }}
-      >
-        <DialogContent className="max-w-[calc(100vw-2rem)] sm:max-w-md bg-card border-border shadow-2xl p-4 sm:p-6">
-          <DialogHeader className="space-y-2">
-            <div className="w-10 h-10 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-500">
-              <Trash2 className="w-5 h-5" />
-            </div>
-            <DialogTitle className="text-base font-semibold text-foreground">
-              ¿Eliminar mensaje de Telegram?
-            </DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground leading-relaxed">
-              Esta acción eliminará el mensaje permanentemente de la conversación o canal de Telegram tanto para vos como para todos los participantes. Esta acción no se puede deshacer.
-            </DialogDescription>
-          </DialogHeader>
-
-          <DialogFooter className="flex flex-row items-center justify-end gap-2 pt-2 border-t border-border mt-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setViewState((prev) => ({ ...prev, deleteMessageTargetId: null }))}
-              className="h-8 text-xs px-3"
-            >
-              Cancelar
-            </Button>
-            <Button
-              variant="destructive"
-              size="sm"
-              onClick={async () => {
-                const targetId = viewState.deleteMessageTargetId;
-                setViewState((prev) => ({ ...prev, deleteMessageTargetId: null }));
-                if (targetId !== null) {
-                  await deleteMessage(targetId);
-                }
-              }}
-              className="h-8 text-xs px-4 gap-1.5 font-medium"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-              <span>Eliminar mensaje</span>
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      />
 
       {/* Organize / Batch Tagging & Album Repack Modal */}
       {activeChat && viewState.organizeModalOpen && (
