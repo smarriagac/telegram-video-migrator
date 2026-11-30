@@ -15,7 +15,7 @@ Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-
 - [x] T4 (S4) [DONE for main views: Settings, Audit, Jobs, Drip, Webhooks, Backups, LiveSync; ~30 secondary/modal empties and DLQ/Jobs-sanitizer tinted ones left as-is]: EmptyState component + adoption in main views [inline] — component + tests + Settings adoption DONE; other views PENDING
 - [~] T5 (S5): ChatsView decomposition [branch ux/hardening-4-chats, inline, sequential same-file units]
   - [x] T5a: move ChatMediaThumbnail + renderFormattedMessageText to own files, shadcn buttons, aria-labels, 6 characterization tests (ChatsView 3336 -> 2879 lines)
-  - [ ] T5b: ChatListItem + ChatListSidebar (L1457-1648 of original)
+  - [x] T5b: ChatListSidebar (item inline) with shadcn controls, aria-pressed/aria-current, 6 tests; ChatsView 2879 -> 2692 lines, raw elements 38 -> 31
   - [ ] T5c: MessageComposer + FileAttachmentBanner
   - [ ] T5d: MessageBubble (+ BubbleHoverActions, BotReplyMarkup)
   - [ ] T5e: VIP/memberships/delete dialogs + cinema viewer
@@ -35,3 +35,4 @@ Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-
 - L11: Replaced all text-[8|9|10px] (648 uses, 56 files) with text-[11px]. Deviation from S3 ("no text below 12px"): 11px chosen as safe floor; 12px would need layout rework. 92 tests, tsc clean. No visual verification done.
 - L12: EmptyState adopted in 8 main-view sites. 92 tests, tsc clean.
 - L13: Explorer map of ChatsView received. Keep together: scroll cluster (onScroll + container ref + loadOlderMessages), scroll effect with its odd deps, preview keyboard effect, long-press timer. T5a done: 98 tests, tsc clean.
+- L14: T5b done (RED->GREEN). 104 tests, tsc clean. ChatListItem kept inside the sidebar (single use); split later only if reused.

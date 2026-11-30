@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Search,
   Send,
   Users,
   Radio,
@@ -50,6 +49,7 @@ import { ForwardMessagesModal } from "./components/ForwardMessagesModal";
 import { JoinInviteModal } from "./components/JoinInviteModal";
 import { ChatProfileModal } from "./components/ChatProfileModal";
 import { HashtagDirectoryModal } from "./components/HashtagDirectoryModal";
+import { ChatListSidebar } from "./components/ChatListSidebar";
 import { ChatMediaThumbnail } from "./components/ChatMediaThumbnail";
 import { renderFormattedMessageText } from "./components/renderFormattedMessageText";
 import { ChannelMessageItem, Channel } from "@/features/migration/domain/types";
@@ -71,7 +71,7 @@ import {
   SelectValue,
 } from "@/shared/components/ui/select";
 import { channelApi, ManagedChannel, VipMembership } from "@/features/channels/infrastructure/channelApi";
-import { ChatListSkeleton, ChatMessagesSkeleton } from "@/shared/components/ui/skeleton";
+import { ChatMessagesSkeleton } from "@/shared/components/ui/skeleton";
 
 
 interface VipModalState {
@@ -356,9 +356,6 @@ export const ChatsView: React.FC = () => {
     return matchesSearch && matchesCategory;
   });
 
-  const channelCount = chats.filter((c) => c.type === "channel").length;
-  const groupCount = chats.filter((c) => c.type === "group").length;
-  const userCount = chats.filter((c) => c.type === "user").length;
 
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -916,17 +913,6 @@ export const ChatsView: React.FC = () => {
     }
   };
 
-  const getChatIcon = (type: "user" | "group" | "channel") => {
-    switch (type) {
-      case "group":
-        return <Users className="w-3.5 h-3.5" />;
-      case "channel":
-        return <Radio className="w-3.5 h-3.5" />;
-      default:
-        return <UserIcon className="w-3.5 h-3.5" />;
-    }
-  };
-
   return (
     <div
       className={cn(
@@ -998,196 +984,23 @@ export const ChatsView: React.FC = () => {
         )}
       >
         {/* Left Column: Chat List (4 cols on lg, 3 cols on xl) */}
-        <aside
-          className={cn(
-            "md:col-span-5 lg:col-span-4 xl:col-span-3 border-r border-border flex flex-col bg-card h-full min-h-0 overflow-hidden",
-            activeChatId ? "hidden md:flex" : "flex"
-          )}
-        >
-          {/* Search Bar (shrink-0) */}
-          <div className="p-2.5 border-b border-border shrink-0">
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchFilter}
-                onChange={(e) => setSearchFilter(e.target.value)}
-                placeholder="Buscar chats o canales..."
-                className="w-full bg-secondary/60 border border-border rounded-md pl-8 pr-2.5 py-1.5 h-8 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
-                aria-label="Buscar chats"
-              />
-            </div>
-          </div>
-
-          {/* Category Filter Pills (shrink-0) */}
-          <div className="flex items-center gap-1 p-2 px-2.5 border-b border-border shrink-0 bg-secondary/30 overflow-x-auto text-[11px] no-scrollbar">
-            <button
-              type="button"
-              onClick={() => setCategoryFilter("all")}
-              className={cn(
-                "px-2 py-0.5 rounded font-medium transition-colors shrink-0",
-                categoryFilter === "all"
-                  ? "bg-primary text-primary-foreground font-semibold shadow-sm"
-                  : "text-muted-foreground hover:text-foreground bg-secondary/60"
-              )}
-            >
-              Todos ({chats.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setCategoryFilter("channel")}
-              className={cn(
-                "px-2 py-0.5 rounded font-medium transition-colors shrink-0 flex items-center gap-1",
-                categoryFilter === "channel"
-                  ? "bg-primary text-primary-foreground font-semibold shadow-sm"
-                  : "text-muted-foreground hover:text-foreground bg-secondary/60"
-              )}
-            >
-              <Radio className="w-3 h-3" />
-              Canales ({channelCount})
-            </button>
-            <button
-              type="button"
-              onClick={() => setCategoryFilter("group")}
-              className={cn(
-                "px-2 py-0.5 rounded font-medium transition-colors shrink-0 flex items-center gap-1",
-                categoryFilter === "group"
-                  ? "bg-primary text-primary-foreground font-semibold shadow-sm"
-                  : "text-muted-foreground hover:text-foreground bg-secondary/60"
-              )}
-            >
-              <Users className="w-3 h-3" />
-              Grupos ({groupCount})
-            </button>
-            <button
-              type="button"
-              onClick={() => setCategoryFilter("user")}
-              className={cn(
-                "px-2 py-0.5 rounded font-medium transition-colors shrink-0 flex items-center gap-1",
-                categoryFilter === "user"
-                  ? "bg-primary text-primary-foreground font-semibold shadow-sm"
-                  : "text-muted-foreground hover:text-foreground bg-secondary/60"
-              )}
-            >
-              <UserIcon className="w-3 h-3" />
-              Directos ({userCount})
-            </button>
-          </div>
-
-          {/* List of Chats (flex-1 min-h-0 overflow-y-auto for flawless scrolling) */}
-          <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-border/40">
-            {isLoadingDialogs && chats.length === 0 ? (
-              <ChatListSkeleton count={8} />
-            ) : filteredChats.length === 0 ? (
-              <div className="p-6 text-center text-xs text-muted-foreground">
-                No se encontraron conversaciones
-              </div>
-            ) : (
-              <>
-                {filteredChats.map((chat) => {
-                  const isActive = chat.id === activeChat?.id;
-                  return (
-                    <button
-                      key={chat.id}
-                      onClick={() => selectChat(chat.id)}
-                      className={cn(
-                        "w-full text-left p-2.5 px-3 transition-all flex items-start gap-2.5 hover:bg-muted/50",
-                        isActive && "bg-primary/10 border-l-2 border-primary"
-                      )}
-                    >
-                      <ChatAvatar
-                        id={chat.id}
-                        title={chat.title}
-                        avatarColor={chat.avatar_color}
-                        accountId={selectedAccountId || chat.account_id}
-                        className="w-8 h-8 rounded-md"
-                      />
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-1.5">
-                          <span className="text-xs font-semibold text-foreground truncate flex-1 min-w-0">
-                            {chat.title || "Sin título"}
-                          </span>
-                          <span className="text-[11px] text-muted-foreground font-mono shrink-0 ml-1">
-                            {chat.last_message_date}
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between mt-0.5 gap-2">
-                          <p className="text-[11px] text-muted-foreground truncate flex-1 min-w-0">
-                            {chat.last_message || "Sin mensajes"}
-                          </p>
-                          {chat.unread_count > 0 && (
-                            <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-primary text-primary-foreground font-bold shrink-0">
-                              {chat.unread_count}
-                            </span>
-                          )}
-                        </div>
-                        <div className="mt-0.5 flex items-center justify-between gap-1">
-                          <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-                            <div className="flex items-center gap-1 text-[11px] text-muted-foreground font-mono uppercase shrink-0">
-                              {getChatIcon(chat.type)}
-                              <span>{chat.type}</span>
-                            </div>
-                            {chat.is_creator && (
-                              <span className="px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-500 dark:text-amber-300 border border-amber-500/30 flex items-center gap-1 shrink-0">
-                                <Crown className="w-2.5 h-2.5 shrink-0" />
-                                <span>{chat.type === "channel" ? "Canal Propio" : "Grupo Propio"}</span>
-                              </span>
-                            )}
-                            {!chat.is_creator && chat.is_admin && (
-                              <span className="px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-primary/15 text-primary border border-primary/30 shrink-0">
-                                Admin
-                              </span>
-                            )}
-                          </div>
-                          {chat.can_post === false && (
-                            <span className="px-1.5 py-0.2 rounded text-[11px] font-mono font-medium bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 shrink-0">
-                              Solo Lectura
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
-
-                {/* Load More Button inside scroll container */}
-                {hasMoreDialogs && (
-                  <div className="p-2.5 text-center bg-secondary/30 border-t border-border">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={loadMoreDialogs}
-                      disabled={isLoadingMoreDialogs}
-                      className="w-full text-xs text-primary hover:text-primary hover:bg-primary/10 h-7"
-                    >
-                      {isLoadingMoreDialogs ? (
-                        <>
-                          <Loader2 className="w-3 h-3 animate-spin mr-1.5" />
-                          Cargando más...
-                        </>
-                      ) : (
-                        "Cargar más conversaciones (+50)"
-                      )}
-                    </Button>
-                  </div>
-                )}
-              </>
-            )}
-          </div>
-
-          {/* Aside Footer info (shrink-0) */}
-          <div className="p-2 px-3 border-t border-border text-[11px] text-muted-foreground font-mono flex items-center justify-between shrink-0 bg-secondary/30">
-            <span>{filteredChats.length} conversaciones</span>
-            <button
-              type="button"
-              onClick={() => loadDialogs(true)}
-              className="hover:text-primary flex items-center gap-1 transition-colors"
-            >
-              <RefreshCw className={cn("w-3 h-3", isLoadingDialogs && "animate-spin text-primary")} />
-              Recargar
-            </button>
-          </div>
-        </aside>
+        <ChatListSidebar
+          chats={chats}
+          filteredChats={filteredChats}
+          activeChatId={activeChat?.id ?? null}
+          accountId={selectedAccountId}
+          searchFilter={searchFilter}
+          categoryFilter={categoryFilter}
+          isLoadingDialogs={isLoadingDialogs}
+          hasMoreDialogs={hasMoreDialogs}
+          isLoadingMoreDialogs={isLoadingMoreDialogs}
+          isChatOpen={Boolean(activeChatId)}
+          onSearchChange={setSearchFilter}
+          onCategoryChange={setCategoryFilter}
+          onSelectChat={selectChat}
+          onLoadMore={loadMoreDialogs}
+          onReload={() => loadDialogs(true)}
+        />
 
         {/* Right Column: Active Conversation (7-8 cols on lg, 9 cols on xl) */}
         <section
