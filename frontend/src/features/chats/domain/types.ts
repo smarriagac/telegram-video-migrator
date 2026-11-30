@@ -86,3 +86,12 @@ export interface ChatHashtagReport {
   suggested_message: string;
   error?: string;
 }
+
+export interface VipModalState {
+  isOpen: boolean;
+  channelId: number;
+  durationDays: number;
+  directInvite: boolean;
+  autoSendDm: boolean;
+  feedback: { message: string; type: "success" | "error" } | null;
+}
