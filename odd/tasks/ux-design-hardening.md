@@ -10,7 +10,7 @@ Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-
 
 ## Tasks
 - [x] T1 (S2): Migrate raw elements in SettingsView to shadcn [inline] — RED→GREEN, tsc clean, 78 tests pass
-- [~] T2 (S2): [PipelineModulesView DONE: 0 raw buttons; generic TabBar shared with SettingsTabs; native radio left (no shadcn radio)] Migrate raw elements in migration modals/views [inline] — OptionCard primitive + MediaIngestionModal (0 raw left) + VideoSanitizerModal cards DONE; 4 toggle pills in VideoSanitizer, OrganizeChannelModal, MigrationControlPanel, MessageSelector, ChatsView PENDING
+- [x] T2 (S2) [COMPLETE incl. ChatsView]: [PipelineModulesView DONE: 0 raw buttons; generic TabBar shared with SettingsTabs; native radio left (no shadcn radio)] Migrate raw elements in migration modals/views [inline] — OptionCard primitive + MediaIngestionModal (0 raw left) + VideoSanitizerModal cards DONE; 4 toggle pills in VideoSanitizer, OrganizeChannelModal, MigrationControlPanel, MessageSelector, ChatsView PENDING
 - [x] T3 (S3) [DONE: floor raised to 11px, not 12px — 12px would break dense layouts; needs visual check]: aria-labels, min text size, reduced-motion [inline] — reduced-motion DONE (index.css); aria-labels done in Settings; min text size (635 uses) PENDING
 - [x] T4 (S4) [DONE for main views: Settings, Audit, Jobs, Drip, Webhooks, Backups, LiveSync; ~30 secondary/modal empties and DLQ/Jobs-sanitizer tinted ones left as-is]: EmptyState component + adoption in main views [inline] — component + tests + Settings adoption DONE; other views PENDING
 - [~] T5 (S5): ChatsView decomposition [branch ux/hardening-4-chats, inline, sequential same-file units]
@@ -39,3 +39,4 @@ Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-
 - L15: T5c done (RED->GREEN). 114 tests, tsc clean. inputText/handleSend stay in ChatsView (messagesEndRef coupling).
 - L16: T5d done (RED->GREEN). 128 tests, tsc clean. Edit input gained aria-label; selection toggle gained aria-pressed.
 - L17: T5e done (RED->GREEN). 147 tests, tsc clean. ChatsView 3336 -> 1855 lines overall. Remaining raw in ChatsView: toolbar, header actions, banners, scroll-to-bottom.
+- L18: Migrated the last 14 raw buttons in ChatsView (account tabs aria-pressed, header menu items, banners, scroll-to-bottom; icon-only ones labelled from their titles). 147 tests, tsc clean. No new test: mechanical swap with no extractable unit; covered by tsc and existing suites (exception recorded). Raw elements outside ui/ now 7, all native file/radio inputs kept on purpose. S2 complete.

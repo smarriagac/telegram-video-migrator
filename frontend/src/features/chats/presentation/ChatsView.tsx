@@ -900,18 +900,19 @@ export const ChatsView: React.FC = () => {
               {accounts.map((acc) => {
                 const isActive = selectedAccountId === acc.id;
                 return (
-                  <button
+                  <Button type="button" variant="ghost" aria-pressed={isActive}
                     key={acc.id}
                     onClick={() => setSelectedAccountId(acc.id)}
                     className={cn(
+"h-auto hover:bg-transparent",
                       "px-2.5 py-1 text-xs rounded-md font-medium transition-all cursor-pointer",
                       isActive
-                        ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                        ? "bg-primary text-primary-foreground font-semibold shadow-xs hover:bg-primary"
                         : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
                     )}
                   >
                     {acc.name}
-                  </button>
+                  </Button>
                 );
               })}
             </div>
@@ -986,15 +987,15 @@ export const ChatsView: React.FC = () => {
               {/* Conversation Header (shrink-0) */}
               <div className="p-2.5 px-3 border-b border-border flex items-center justify-between bg-card shrink-0 gap-2">
                 <div className="flex items-center gap-2 min-w-0 flex-1">
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     onClick={() => selectChat(0)}
-                    className="md:hidden p-1.5 -ml-1 text-muted-foreground hover:text-foreground rounded-md hover:bg-muted transition-colors shrink-0"
+                    className="h-auto hover:bg-transparent md:hidden p-1.5 -ml-1 text-muted-foreground hover:text-foreground rounded-md hover:bg-muted transition-colors shrink-0"
                     title="Volver a la lista de chats"
                     aria-label="Volver a la lista de chats"
                   >
                     <ChevronLeft className="w-5 h-5" />
-                  </button>
+                  </Button>
                   <div
                     onClick={() => setViewState((prev) => ({ ...prev, profileModalOpen: true }))}
                     className="flex items-center gap-2 cursor-pointer group/header hover:opacity-90 transition-opacity min-w-0"
@@ -1069,7 +1070,7 @@ export const ChatsView: React.FC = () => {
                         )}
 
                         {viewState.userMemberships.length > 0 && (
-                          <button
+                          <Button variant="ghost"
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
@@ -1078,12 +1079,12 @@ export const ChatsView: React.FC = () => {
                                 showUserVipPopover: !s.showUserVipPopover,
                               }));
                             }}
-                            className="hidden sm:inline-flex text-[11px] text-primary font-mono items-center gap-1 px-1.5 py-0.2 rounded bg-primary/15 border border-primary/30 hover:bg-primary/25 transition-colors font-semibold cursor-pointer shrink-0"
+                            className="h-auto hover:bg-transparent hidden sm:inline-flex text-[11px] text-primary font-mono items-center gap-1 px-1.5 py-0.2 rounded bg-primary/15 border border-primary/30 hover:bg-primary/25 transition-colors font-semibold cursor-pointer shrink-0"
                             title="Click para ver los canales/grupos VIP asociados a este usuario"
                           >
                             <Key className="w-2.5 h-2.5 text-primary" />
                             <span>{viewState.userMemberships.length} VIP</span>
-                          </button>
+                          </Button>
                         )}
                       </div>
                     </div>
@@ -1208,49 +1209,49 @@ export const ChatsView: React.FC = () => {
                       align="end"
                       className="w-56 p-1.5 bg-[#0e121a]/95 backdrop-blur-md border border-border shadow-2xl rounded-xl space-y-0.5 z-50"
                     >
-                      <button
+                      <Button variant="ghost"
                         type="button"
                         onClick={() => setViewState((prev) => ({ ...prev, profileModalOpen: true }))}
-                        className="w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs rounded-lg text-foreground hover:bg-secondary/60 transition-colors text-left font-medium cursor-pointer"
+                        className="h-auto hover:bg-transparent justify-start w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs rounded-lg text-foreground hover:bg-secondary/60 transition-colors text-left font-medium cursor-pointer"
                       >
                         <UserIcon className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                         <span>Perfil del Chat & Info</span>
-                      </button>
+                      </Button>
 
                       {activeChat.type === "user" && (
-                        <button
+                        <Button variant="ghost"
                           type="button"
                           onClick={openVipModal}
-                          className="w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs rounded-lg text-cyan-400 hover:bg-cyan-500/10 transition-colors text-left font-medium cursor-pointer"
+                          className="h-auto hover:bg-transparent justify-start w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs rounded-lg text-cyan-400 hover:bg-cyan-500/10 transition-colors text-left font-medium cursor-pointer"
                         >
                           <Key className="w-3.5 h-3.5 shrink-0" />
                           <span>Pase VIP / Invitar a Canal</span>
-                        </button>
+                        </Button>
                       )}
 
-                      <button
+                      <Button variant="ghost"
                         type="button"
                         onClick={() =>
                           setViewState((prev) => ({ ...prev, isIngestionModalOpen: true }))
                         }
-                        className="w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs rounded-lg text-pink-400 hover:bg-pink-500/10 transition-colors text-left font-medium cursor-pointer"
+                        className="h-auto hover:bg-transparent justify-start w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs rounded-lg text-pink-400 hover:bg-pink-500/10 transition-colors text-left font-medium cursor-pointer"
                       >
                         <DownloadCloud className="w-3.5 h-3.5 shrink-0" />
                         <span>Ingestar TikTok / Reels</span>
-                      </button>
+                      </Button>
 
-                      <button
+                      <Button variant="ghost"
                         type="button"
                         onClick={() =>
                           setViewState((prev) => ({ ...prev, isFeedWatcherModalOpen: true }))
                         }
-                        className="w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs rounded-lg text-violet-400 hover:bg-violet-500/10 transition-colors text-left font-medium cursor-pointer"
+                        className="h-auto hover:bg-transparent justify-start w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs rounded-lg text-violet-400 hover:bg-violet-500/10 transition-colors text-left font-medium cursor-pointer"
                       >
                         <Radio className="w-3.5 h-3.5 shrink-0" />
                         <span>Monitor Auto-Pilot Feeds</span>
-                      </button>
+                      </Button>
 
-                      <button
+                      <Button variant="ghost"
                         type="button"
                         onClick={() =>
                           setViewState((prev) => ({
@@ -1259,13 +1260,13 @@ export const ChatsView: React.FC = () => {
                             hashtagModalTargetMsgId: null,
                           }))
                         }
-                        className="w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors text-left font-medium cursor-pointer"
+                        className="h-auto hover:bg-transparent justify-start w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors text-left font-medium cursor-pointer"
                       >
                         <Hash className="w-3.5 h-3.5 text-pink-400 shrink-0" />
                         <span>Directorio de #Hashtags</span>
-                      </button>
+                      </Button>
 
-                      <button
+                      <Button variant="ghost"
                         type="button"
                         onClick={() =>
                           setViewState((prev) => ({
@@ -1274,13 +1275,13 @@ export const ChatsView: React.FC = () => {
                             selectedMessageIds: prev.isSelectionMode ? [] : prev.selectedMessageIds,
                           }))
                         }
-                        className="w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors text-left font-medium cursor-pointer sm:hidden"
+                        className="h-auto hover:bg-transparent justify-start w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors text-left font-medium cursor-pointer sm:hidden"
                       >
                         <CheckSquare className="w-3.5 h-3.5 shrink-0" />
                         <span>
                           {viewState.isSelectionMode ? "Cancelar Selección" : "Seleccionar Mensajes"}
                         </span>
-                      </button>
+                      </Button>
                     </PopoverContent>
                   </Popover>
                 </div>
@@ -1293,13 +1294,13 @@ export const ChatsView: React.FC = () => {
                     <Badge variant="outline" className="border-primary/40 text-primary bg-primary/10 text-xs font-mono">
                       {viewState.selectedMessageIds.length} seleccionados
                     </Badge>
-                    <button
+                    <Button variant="ghost"
                       type="button"
                       onClick={() => setViewState((prev) => ({ ...prev, selectedMessageIds: [] }))}
-                      className="text-[11px] text-muted-foreground hover:text-foreground underline cursor-pointer"
+                      className="h-auto hover:bg-transparent text-[11px] text-muted-foreground hover:text-foreground underline cursor-pointer"
                     >
                       Desmarcar
-                    </button>
+                    </Button>
                   </div>
 
                   <div className="flex items-center gap-2">
@@ -1336,14 +1337,14 @@ export const ChatsView: React.FC = () => {
               {error && (
                 <div className="mx-3 mt-2 p-2 px-3 rounded bg-red-500/10 border border-red-500/20 text-red-300 text-xs flex items-center justify-between shrink-0">
                   <span>{error}</span>
-                  <button
+                  <Button aria-label="Cerrar advertencia" variant="ghost"
                     type="button"
                     onClick={clearError}
-                    className="p-0.5 hover:text-white"
+                    className="h-auto hover:bg-transparent p-0.5 hover:text-white"
                     title="Cerrar advertencia"
                   >
                     <X className="w-3.5 h-3.5" />
-                  </button>
+                  </Button>
                 </div>
               )}
 
@@ -1391,14 +1392,14 @@ export const ChatsView: React.FC = () => {
                       <ChevronDown className="w-3.5 h-3.5" />
                     </Button>
                     <div className="w-[1px] h-4 bg-slate-800 mx-1" />
-                    <button
+                    <Button aria-label="Cerrar búsqueda" variant="ghost"
                       type="button"
                       onClick={handleCloseInChatSearch}
-                      className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-rose-400 transition-colors"
+                      className="h-auto hover:bg-transparent p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-rose-400 transition-colors"
                       title="Cerrar búsqueda"
                     >
                       <X className="w-3.5 h-3.5" />
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}
@@ -1435,14 +1436,14 @@ export const ChatsView: React.FC = () => {
                       </p>
                     </div>
                   </div>
-                  <button
+                  <Button aria-label="Desfijar mensaje" variant="ghost"
                     type="button"
                     onClick={handleUnpinMessage}
-                    className="p-1 text-muted-foreground hover:text-rose-400 hover:bg-rose-500/10 rounded transition-colors shrink-0 cursor-pointer"
+                    className="h-auto hover:bg-transparent p-1 text-muted-foreground hover:text-rose-400 hover:bg-rose-500/10 rounded transition-colors shrink-0 cursor-pointer"
                     title="Desfijar mensaje"
                   >
                     <X className="w-3.5 h-3.5" />
-                  </button>
+                  </Button>
                 </div>
               )}
 
@@ -1584,7 +1585,7 @@ export const ChatsView: React.FC = () => {
 
                 {/* Floating Scroll-to-Bottom Button */}
                 {isScrolledUp && (
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     onClick={() => {
                       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -1593,7 +1594,7 @@ export const ChatsView: React.FC = () => {
                       }
                       setIsScrolledUp(false);
                     }}
-                    className="sticky bottom-2 self-end mr-2 z-20 p-2 rounded-full bg-card border border-primary/40 text-primary shadow-2xl hover:bg-muted transition-all flex items-center gap-1.5 backdrop-blur-md group"
+                    className="h-auto hover:bg-transparent sticky bottom-2 self-end mr-2 z-20 p-2 rounded-full bg-card border border-primary/40 text-primary shadow-2xl hover:bg-muted transition-all flex items-center gap-1.5 backdrop-blur-md group"
                     title="Ir a los mensajes más recientes"
                   >
                     <ChevronDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
@@ -1602,7 +1603,7 @@ export const ChatsView: React.FC = () => {
                         {activeChat.unread_count}
                       </span>
                     )}
-                  </button>
+                  </Button>
                 )}
               </div>
 
