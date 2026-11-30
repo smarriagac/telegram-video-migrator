@@ -9,11 +9,9 @@ import {
   ShieldAlert,
   Loader2,
   RefreshCw,
-  Paperclip,
   Trash2,
   Pencil,
   X,
-  FileVideo,
   FileText,
   Check,
   Lock,
@@ -49,6 +47,8 @@ import { ForwardMessagesModal } from "./components/ForwardMessagesModal";
 import { JoinInviteModal } from "./components/JoinInviteModal";
 import { ChatProfileModal } from "./components/ChatProfileModal";
 import { HashtagDirectoryModal } from "./components/HashtagDirectoryModal";
+import { FileAttachmentBanner } from "./components/FileAttachmentBanner";
+import { MessageComposer } from "./components/MessageComposer";
 import { ChatListSidebar } from "./components/ChatListSidebar";
 import { ChatMediaThumbnail } from "./components/ChatMediaThumbnail";
 import { renderFormattedMessageText } from "./components/renderFormattedMessageText";
@@ -146,7 +146,6 @@ export const ChatsView: React.FC = () => {
     pinConfirmTargetMsg: null,
   });
 
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const unreadDividerRef = useRef<HTMLDivElement>(null);
@@ -1908,127 +1907,26 @@ export const ChatsView: React.FC = () => {
                 )}
               </div>
 
-              {/* File Attachment Banner (shrink-0) */}
               {selectedFile && (
-                <div className="p-2 px-3 bg-secondary/50 border-t border-border flex items-center justify-between gap-3 shrink-0">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    {filePreviewUrl ? (
-                      selectedFile.type.startsWith("image/") ? (
-                        <img
-                          src={filePreviewUrl}
-                          alt="Preview"
-                          className="w-9 h-9 object-cover rounded border border-border shrink-0"
-                        />
-                      ) : (
-                        <div className="w-9 h-9 rounded bg-primary/20 border border-primary/30 flex items-center justify-center shrink-0">
-                          <FileVideo className="w-4 h-4 text-primary" />
-                        </div>
-                      )
-                    ) : (
-                      <div className="w-9 h-9 rounded bg-secondary border border-border flex items-center justify-center shrink-0">
-                        <FileText className="w-4 h-4 text-muted-foreground" />
-                      </div>
-                    )}
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-foreground truncate">{selectedFile.name}</p>
-                      <p className="text-[11px] text-muted-foreground font-mono">
-                        {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB • {selectedFile.type || "Archivo local"}
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedFile(null)}
-                    className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted"
-                    title="Quitar archivo adjunto"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
+                <FileAttachmentBanner
+                  file={selectedFile}
+                  previewUrl={filePreviewUrl}
+                  onRemove={() => setSelectedFile(null)}
+                />
               )}
 
-              {/* Message Input Footer or Read-Only Notice (shrink-0) */}
-              {activeChat.can_post === false ? (
-                <div className="p-3 border-t border-border bg-secondary/40 flex items-center justify-center gap-2 text-muted-foreground text-xs shrink-0 font-medium">
-                  <Lock className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span>Este canal o grupo es de solo lectura. No tenés permisos para publicar mensajes aquí.</span>
-                </div>
-              ) : (
-                <form
-                  onSubmit={handleSend}
-                  className="p-2.5 border-t border-border bg-card flex items-center gap-2 shrink-0"
-                >
-                  <input
-                    type="file"
-                    ref={fileInputRef}
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) {
-                        setSelectedFile(file);
-                      }
-                      e.target.value = "";
-                    }}
-                    accept="video/*,image/*,.pdf,.doc,.docx,.zip,.tar,.gz,.txt"
-                    className="hidden"
-                  />
-                  <Button aria-label="Adjuntar video, foto o archivo local"
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => fileInputRef.current?.click()}
-                    disabled={isUploading}
-                    className="h-8 px-2 text-muted-foreground hover:text-primary hover:bg-muted shrink-0"
-                    title="Adjuntar video, foto o archivo local"
-                  >
-                    <Paperclip className="w-4 h-4" />
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() =>
-                      setViewState((prev) => ({ ...prev, isIngestionModalOpen: true }))
-                    }
-                    disabled={isUploading}
-                    className="h-8 px-2 text-pink-400 hover:text-pink-300 hover:bg-pink-500/10 shrink-0 flex items-center gap-1 font-mono text-[11px] cursor-pointer"
-                    title="Ingestar video desde TikTok, Instagram Reels o YouTube Shorts directo a este chat"
-                  >
-                    <DownloadCloud className="w-4 h-4" />
-                    <span className="hidden sm:inline">TikTok/Reels</span>
-                  </Button>
-                  <input
-                    type="text"
-                    value={inputText}
-                    onChange={(e) => setInputText(e.target.value)}
-                    placeholder={
-                      selectedFile
-                        ? "Añadir un comentario o caption al archivo..."
-                        : "Escribí un mensaje..."
-                    }
-                    disabled={isUploading}
-                    className="flex-1 bg-secondary/60 border border-border rounded-md px-3 py-1.5 h-8 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
-                    aria-label="Mensaje a enviar"
-                  />
-                  <Button
-                    type="submit"
-                    size="sm"
-                    disabled={isUploading || (!inputText.trim() && !selectedFile)}
-                    className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-md px-2.5 sm:px-3.5 h-8 flex items-center gap-1.5 shrink-0 shadow-sm"
-                  >
-                    {isUploading ? (
-                      <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span className="hidden sm:inline">Subiendo...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-3.5 h-3.5" />
-                        <span className="hidden sm:inline">{selectedFile ? "Publicar" : "Enviar"}</span>
-                      </>
-                    )}
-                  </Button>
-                </form>
-              )}
+              <MessageComposer
+                canPost={activeChat.can_post !== false}
+                text={inputText}
+                selectedFile={selectedFile}
+                isUploading={isUploading}
+                onTextChange={setInputText}
+                onSubmit={handleSend}
+                onFileSelected={setSelectedFile}
+                onOpenIngestion={() =>
+                  setViewState((prev) => ({ ...prev, isIngestionModalOpen: true }))
+                }
+              />
             </>
           ) : (
             <div className="flex-1 flex flex-col items-center justify-center text-center p-6 text-zinc-500">

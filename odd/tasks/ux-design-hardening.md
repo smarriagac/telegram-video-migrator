@@ -16,7 +16,7 @@ Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-
 - [~] T5 (S5): ChatsView decomposition [branch ux/hardening-4-chats, inline, sequential same-file units]
   - [x] T5a: move ChatMediaThumbnail + renderFormattedMessageText to own files, shadcn buttons, aria-labels, 6 characterization tests (ChatsView 3336 -> 2879 lines)
   - [x] T5b: ChatListSidebar (item inline) with shadcn controls, aria-pressed/aria-current, 6 tests; ChatsView 2879 -> 2692 lines, raw elements 38 -> 31
-  - [ ] T5c: MessageComposer + FileAttachmentBanner
+  - [x] T5c: MessageComposer + FileAttachmentBanner, fileInputRef moved inside, submit button aria-label (text hidden on mobile), 10 tests; ChatsView 2692 -> 2590 lines, raw elements 31 -> 28
   - [ ] T5d: MessageBubble (+ BubbleHoverActions, BotReplyMarkup)
   - [ ] T5e: VIP/memberships/delete dialogs + cinema viewer
   - [ ] T5f: move viewState (25 fields) to Zustand slices; navigation handlers to useChatNavigation hook
@@ -36,3 +36,4 @@ Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-
 - L12: EmptyState adopted in 8 main-view sites. 92 tests, tsc clean.
 - L13: Explorer map of ChatsView received. Keep together: scroll cluster (onScroll + container ref + loadOlderMessages), scroll effect with its odd deps, preview keyboard effect, long-press timer. T5a done: 98 tests, tsc clean.
 - L14: T5b done (RED->GREEN). 104 tests, tsc clean. ChatListItem kept inside the sidebar (single use); split later only if reused.
+- L15: T5c done (RED->GREEN). 114 tests, tsc clean. inputText/handleSend stay in ChatsView (messagesEndRef coupling).
