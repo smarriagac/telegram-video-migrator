@@ -18,7 +18,7 @@ Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-
   - [x] T5b: ChatListSidebar (item inline) with shadcn controls, aria-pressed/aria-current, 6 tests; ChatsView 2879 -> 2692 lines, raw elements 38 -> 31
   - [x] T5c: MessageComposer + FileAttachmentBanner, fileInputRef moved inside, submit button aria-label (text hidden on mobile), 10 tests; ChatsView 2692 -> 2590 lines, raw elements 31 -> 28
   - [x] T5d: MessageBubble (presentational, 18 callbacks; bot-button click handler moved to ChatsView.handleBotButtonClick; unread divider + scroll cluster untouched), 14 tests; ChatsView 2590 -> 2332 lines, raw elements 28 -> 16
-  - [ ] T5e: VIP/memberships/delete dialogs + cinema viewer
+  - [x] T5e: VipAccessDialog, UserVipMembershipsDialog, DeleteMessageDialog, CinemaMediaViewer (keyboard effect moved inside, listener cleanup tested); 19 tests; ChatsView 2332 -> 1855 lines, raw elements 16 -> 14
   - [ ] T5f: move viewState (25 fields) to Zustand slices; navigation handlers to useChatNavigation hook
 
 ## Log
@@ -38,3 +38,4 @@ Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-
 - L14: T5b done (RED->GREEN). 104 tests, tsc clean. ChatListItem kept inside the sidebar (single use); split later only if reused.
 - L15: T5c done (RED->GREEN). 114 tests, tsc clean. inputText/handleSend stay in ChatsView (messagesEndRef coupling).
 - L16: T5d done (RED->GREEN). 128 tests, tsc clean. Edit input gained aria-label; selection toggle gained aria-pressed.
+- L17: T5e done (RED->GREEN). 147 tests, tsc clean. ChatsView 3336 -> 1855 lines overall. Remaining raw in ChatsView: toolbar, header actions, banners, scroll-to-bottom.
