@@ -113,14 +113,14 @@ export const InlineDirectUpload: React.FC<Props> = ({
             {targetChannelTitle || `#${targetChannelId}`}
           </span>
         </div>
-        <button
+        <Button aria-label="Limpiar" variant="ghost"
           type="button"
           onClick={onClose}
-          className="text-muted-foreground hover:text-foreground p-1 rounded hover:bg-muted transition-colors cursor-pointer"
+          className="h-auto hover:bg-transparent text-muted-foreground hover:text-foreground p-1 rounded hover:bg-muted transition-colors cursor-pointer"
           title="Cerrar panel de subida"
         >
           <X className="w-4 h-4" />
-        </button>
+        </Button>
       </div>
 
       <div className="p-5 space-y-4">

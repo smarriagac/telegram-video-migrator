@@ -387,10 +387,10 @@ export const AppLayout: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-1 shrink-0 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-1">
-                <button
+                <Button variant="ghost"
                   type="button"
                   onClick={toggleTheme}
-                  className="p-1.5 rounded-md hover:bg-sidebar-accent text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  className="h-auto hover:bg-transparent p-1.5 rounded-md hover:bg-sidebar-accent text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                   title={theme === "dark" ? "Cambiar a Modo Claro" : "Cambiar a Modo Oscuro"}
                   aria-label="Toggle theme"
                 >
@@ -399,16 +399,16 @@ export const AppLayout: React.FC = () => {
                   ) : (
                     <Moon className="w-3.5 h-3.5 text-primary" />
                   )}
-                </button>
-                <button
+                </Button>
+                <Button variant="ghost"
                   type="button"
                   onClick={handleLogout}
-                  className="p-1.5 rounded-md hover:bg-rose-500/10 hover:text-rose-400 text-muted-foreground transition-colors cursor-pointer group-data-[collapsible=icon]:hidden"
+                  className="h-auto hover:bg-transparent p-1.5 rounded-md hover:bg-rose-500/10 hover:text-rose-400 text-muted-foreground transition-colors cursor-pointer group-data-[collapsible=icon]:hidden"
                   title="Cerrar sesión"
                   aria-label="Cerrar sesión"
                 >
                   <LogOut className="w-3.5 h-3.5" />
-                </button>
+                </Button>
               </div>
             </div>
           </SidebarFooter>
@@ -451,10 +451,10 @@ export const AppLayout: React.FC = () => {
                 </Button>
               )}
               <NotificationBell />
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={toggleTheme}
-                className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors md:hidden cursor-pointer"
+                className="h-auto hover:bg-transparent p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors md:hidden cursor-pointer"
                 title="Cambiar tema"
               >
                 {theme === "dark" ? (
@@ -462,7 +462,7 @@ export const AppLayout: React.FC = () => {
                 ) : (
                   <Moon className="w-3.5 h-3.5 text-primary" />
                 )}
-              </button>
+              </Button>
             </div>
           </header>
 

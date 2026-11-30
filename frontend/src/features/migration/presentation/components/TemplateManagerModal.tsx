@@ -373,14 +373,14 @@ export const TemplateManagerModal: React.FC<TemplateManagerModalProps> = ({
                     <div className="flex items-center gap-1">
                       <span className="text-[10px] text-muted-foreground">Tokens:</span>
                       {["{title}", "{channel}", "{year}", "{date}", "{quality}"].map((token) => (
-                        <button
+                        <Button variant="ghost"
                           key={token}
                           type="button"
                           onClick={() => insertToken(token)}
-                          className="px-1.5 py-0.5 rounded bg-secondary text-[10px] font-mono text-primary hover:bg-secondary/80 border border-border"
+                          className="h-auto hover:bg-transparent px-1.5 py-0.5 rounded bg-secondary text-[10px] font-mono text-primary hover:bg-secondary/80 border border-border"
                         >
                           {token}
-                        </button>
+                        </Button>
                       ))}
                     </div>
                   </div>
@@ -438,6 +438,7 @@ export const TemplateManagerModal: React.FC<TemplateManagerModalProps> = ({
                     <Button
                       variant="outline"
                       size="sm"
+                      aria-label="Eliminar plantilla"
                       onClick={() => handleDelete(selectedTemplate.id)}
                       className="h-8 text-xs text-rose-400 hover:text-rose-500 hover:bg-rose-500/10"
                     >

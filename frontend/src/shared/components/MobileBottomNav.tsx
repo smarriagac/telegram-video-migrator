@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { MessageSquare, Video, Tv, Clock, Menu } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
 import { useSidebar } from '@/shared/components/ui/sidebar';
+import { Button } from "@/shared/components/ui/button";
 
 export const MobileBottomNav: React.FC = () => {
   const location = useLocation();
@@ -75,10 +76,11 @@ export const MobileBottomNav: React.FC = () => {
         })}
 
         {/* More / Menu Drawer Trigger */}
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={toggleSidebar}
           className={cn(
+"h-auto hover:bg-transparent",
             'flex flex-col items-center justify-center h-full w-full py-1 text-[10px] font-medium transition-colors cursor-pointer select-none',
             isMoreActive
               ? 'text-cyan-400 font-semibold'
@@ -93,7 +95,7 @@ export const MobileBottomNav: React.FC = () => {
             )}
           </div>
           <span className="mt-1 truncate">Más</span>
-        </button>
+        </Button>
       </div>
     </nav>
   );

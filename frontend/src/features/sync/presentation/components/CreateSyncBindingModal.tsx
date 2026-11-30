@@ -119,7 +119,7 @@ export const CreateSyncBindingModal: React.FC = () => {
                 <label className="text-xs font-semibold text-foreground">
                   Canal Origen <span className="text-red-500">*</span>
                 </label>
-                <button
+                <Button variant="ghost"
                   type="button"
                   onClick={() =>
                     setFormData((prev) => ({
@@ -127,10 +127,10 @@ export const CreateSyncBindingModal: React.FC = () => {
                       isManualSource: !prev.isManualSource,
                     }))
                   }
-                  className="text-[10px] font-mono text-primary hover:underline"
+                  className="h-auto hover:bg-transparent text-[10px] font-mono text-primary hover:underline"
                 >
                   {formData.isManualSource ? "Buscar en lista" : "ID manual"}
-                </button>
+                </Button>
               </div>
 
               {formData.isManualSource ? (
@@ -168,7 +168,7 @@ export const CreateSyncBindingModal: React.FC = () => {
                 <label className="text-xs font-semibold text-foreground">
                   Canal Destino <span className="text-red-500">*</span>
                 </label>
-                <button
+                <Button variant="ghost"
                   type="button"
                   onClick={() =>
                     setFormData((prev) => ({
@@ -176,10 +176,10 @@ export const CreateSyncBindingModal: React.FC = () => {
                       isManualTarget: !prev.isManualTarget,
                     }))
                   }
-                  className="text-[10px] font-mono text-primary hover:underline"
+                  className="h-auto hover:bg-transparent text-[10px] font-mono text-primary hover:underline"
                 >
                   {formData.isManualTarget ? "Buscar en lista" : "ID manual"}
-                </button>
+                </Button>
               </div>
 
               {formData.isManualTarget ? (

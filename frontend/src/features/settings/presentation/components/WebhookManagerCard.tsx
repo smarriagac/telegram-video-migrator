@@ -368,6 +368,7 @@ export const WebhookManagerCard: React.FC = () => {
               size="sm"
               variant="outline"
               onClick={() => loadData()}
+              aria-label="Actualizar entregas"
               className="text-xs h-8 px-2.5"
             >
               <RefreshCw className="w-3 h-3" />
@@ -398,13 +399,13 @@ export const WebhookManagerCard: React.FC = () => {
                 <span className="text-xs font-semibold text-foreground font-mono">
                   Configurar Nuevo Destino de Notificación
                 </span>
-                <button
+                <Button variant="ghost"
                   type="button"
                   onClick={() => setFormState((prev) => ({ ...prev, isOpen: false }))}
-                  className="text-muted-foreground hover:text-foreground text-xs"
+                  className="h-auto hover:bg-transparent text-muted-foreground hover:text-foreground text-xs"
                 >
                   ✕
-                </button>
+                </Button>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -614,6 +615,7 @@ export const WebhookManagerCard: React.FC = () => {
                     <Button
                       variant="ghost"
                       size="sm"
+                      aria-label="Eliminar webhook"
                       onClick={() => handleDeleteWebhook(wh.id)}
                       className="h-7 w-7 p-0 text-rose-400 hover:text-rose-500 hover:bg-rose-500/10"
                     >
@@ -653,20 +655,23 @@ export const WebhookManagerCard: React.FC = () => {
           {/* Filter Bar */}
           <div className="flex items-center gap-2">
             <span className="text-xs text-muted-foreground">Filtrar estado:</span>
-            <select
+            <Select
               value={listState.deliveryStatusFilter}
-              onChange={(e) => {
-                const newFilter = e.target.value;
+              onValueChange={(newFilter) => {
                 setListState((prev) => ({ ...prev, deliveryStatusFilter: newFilter }));
                 loadData(newFilter);
               }}
-              className="text-xs px-2.5 py-1.5 rounded-lg border border-border bg-background text-foreground focus:outline-none"
             >
-              <option value="ALL">Todas las Entregas</option>
-              <option value="DLQ">Solo DLQ (Agotados)</option>
-              <option value="PENDING">Solo Pendientes / En Reintento</option>
-              <option value="DELIVERED">Solo Entregados</option>
-            </select>
+              <SelectTrigger aria-label="Filtrar estado de entregas" className="h-8 w-auto gap-2 rounded-lg">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="ALL">Todas las Entregas</SelectItem>
+                <SelectItem value="DLQ">Solo DLQ (Agotados)</SelectItem>
+                <SelectItem value="PENDING">Solo Pendientes / En Reintento</SelectItem>
+                <SelectItem value="DELIVERED">Solo Entregados</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
           {/* Deliveries Ledger */}

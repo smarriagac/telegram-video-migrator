@@ -27,6 +27,7 @@ import {
 } from "../../infrastructure/rulesPlaygroundApi";
 import { useMigrationStore } from "../../application/useMigrationStore";
 import { cn } from "@/shared/lib/utils";
+import { Checkbox } from "@/shared/components/ui/checkbox";
 
 export const RulesPlaygroundCard: React.FC = () => {
   // STRICT ARCHITECTURAL CONSTRAINT: At most 2 useState hooks
@@ -178,19 +179,20 @@ export const RulesPlaygroundCard: React.FC = () => {
             </label>
             <div className="grid grid-cols-3 gap-2">
               {(["16:9", "9:16", "1:1"] as const).map((ratio) => (
-                <button
+                <Button variant="ghost"
                   key={ratio}
                   type="button"
                   onClick={() => setConfig((prev) => ({ ...prev, aspectRatio: ratio }))}
                   className={cn(
+"h-auto hover:bg-transparent",
                     "py-1.5 px-2 rounded-md text-xs font-mono font-medium border text-center transition-all",
                     config.aspectRatio === ratio
-                      ? "bg-primary text-primary-foreground border-primary shadow-sm font-semibold"
+                      ? "bg-primary text-primary-foreground border-primary shadow-sm font-semibold hover:bg-primary"
                       : "bg-secondary/50 border-border text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {ratio}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -337,8 +339,7 @@ export const RulesPlaygroundCard: React.FC = () => {
 
                 <div className="flex items-center justify-between pt-1 text-[11px] text-muted-foreground">
                   <label className="flex items-center gap-1.5 cursor-pointer">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={config.aiAutoHashtags}
                       onChange={(e) => setConfig((prev) => ({ ...prev, aiAutoHashtags: e.target.checked }))}
                       className="rounded border-border"
@@ -346,8 +347,7 @@ export const RulesPlaygroundCard: React.FC = () => {
                     <span>Hashtags automáticos (#)</span>
                   </label>
                   <label className="flex items-center gap-1.5 cursor-pointer">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={config.aiCleanSpam}
                       onChange={(e) => setConfig((prev) => ({ ...prev, aiCleanSpam: e.target.checked }))}
                       className="rounded border-border"

@@ -3,6 +3,7 @@ import { History, X, Search, Video, ImageIcon, FileText, MessageSquare } from "l
 import { useMigrationStore } from "../../application/useMigrationStore";
 import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
+import { Input } from "@/shared/components/ui/input";
 
 interface Props {
   onClose: () => void;
@@ -71,14 +72,14 @@ export const InlineCloningHistory: React.FC<Props> = ({ onClose }) => {
             </Badge>
           )}
         </div>
-        <button
+        <Button aria-label="Limpiar" variant="ghost"
           type="button"
           onClick={onClose}
-          className="text-muted-foreground hover:text-foreground p-1 rounded hover:bg-muted transition-colors cursor-pointer"
+          className="h-auto hover:bg-transparent text-muted-foreground hover:text-foreground p-1 rounded hover:bg-muted transition-colors cursor-pointer"
           title="Cerrar panel de historial"
         >
           <X className="w-4 h-4" />
-        </button>
+        </Button>
       </div>
 
       {/* Metrics Row */}
@@ -108,34 +109,34 @@ export const InlineCloningHistory: React.FC<Props> = ({ onClose }) => {
       {/* Sub Tabs: Trabajos vs Contenido */}
       <div className="px-4 pt-3 flex items-center justify-between border-b border-border pb-2">
         <div className="flex items-center gap-1.5 font-mono text-xs">
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={() => setFilterState((s) => ({ ...s, activeTab: "jobs" }))}
-            className={`px-3 py-1 rounded-md transition-colors cursor-pointer ${
+            className={`h-auto hover:bg-transparent px-3 py-1 rounded-md transition-colors cursor-pointer ${
               filterState.activeTab === "jobs"
-                ? "bg-primary text-primary-foreground font-semibold"
+                ? "bg-primary text-primary-foreground font-semibold hover:bg-primary"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted"
             }`}
           >
             Trabajos ({history?.jobs?.length ?? 0})
-          </button>
-          <button
+          </Button>
+          <Button variant="ghost"
             type="button"
             onClick={() => setFilterState((s) => ({ ...s, activeTab: "content" }))}
-            className={`px-3 py-1 rounded-md transition-colors cursor-pointer ${
+            className={`h-auto hover:bg-transparent px-3 py-1 rounded-md transition-colors cursor-pointer ${
               filterState.activeTab === "content"
-                ? "bg-primary text-primary-foreground font-semibold"
+                ? "bg-primary text-primary-foreground font-semibold hover:bg-primary"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted"
             }`}
           >
             Contenido Migrado ({clonedItems.length})
-          </button>
+          </Button>
         </div>
 
         {filterState.activeTab === "content" && (
           <div className="relative w-64">
             <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
-            <input
+            <Input
               type="text"
               placeholder="Buscar por texto o ID..."
               value={filterState.search}

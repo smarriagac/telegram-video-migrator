@@ -130,10 +130,10 @@ export const ScheduledSuccessModal: React.FC<ScheduledSuccessModalProps> = ({
           </div>
           <div className="flex items-center justify-between pt-1 border-t border-border">
             <span className="text-muted-foreground font-mono text-[11px]">ID DE TAREA:</span>
-            <button
+            <Button variant="ghost"
               type="button"
               onClick={handleCopyJobId}
-              className="flex items-center gap-1 font-mono text-[10px] text-muted-foreground hover:text-foreground bg-card px-2 py-0.5 rounded border border-border"
+              className="h-auto hover:bg-transparent flex items-center gap-1 font-mono text-[10px] text-muted-foreground hover:text-foreground bg-card px-2 py-0.5 rounded border border-border"
               title="Copiar ID de la tarea"
             >
               <span className="truncate max-w-[150px]">{jobId}</span>
@@ -142,7 +142,7 @@ export const ScheduledSuccessModal: React.FC<ScheduledSuccessModalProps> = ({
               ) : (
                 <Copy className="w-3 h-3 shrink-0" />
               )}
-            </button>
+            </Button>
           </div>
         </div>
 

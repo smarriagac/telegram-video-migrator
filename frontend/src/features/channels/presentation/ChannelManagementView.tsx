@@ -612,6 +612,7 @@ export const ChannelManagementView: React.FC = () => {
           <Button
             variant="ghost"
             size="sm"
+            aria-label="Cerrar notificación"
             onClick={() => setState((s) => ({ ...s, notification: null }))}
             className="h-5 w-5 p-0 hover:bg-transparent text-muted-foreground hover:text-foreground"
           >
@@ -1161,7 +1162,7 @@ export const ChannelManagementView: React.FC = () => {
                               value={member.invite_link}
                               className="h-7 text-[11px] font-mono select-all bg-secondary/80 w-44"
                             />
-                            <Button
+                            <Button aria-label="Copiar enlace"
                               variant="outline"
                               size="sm"
                               onClick={() => copyToClipboard(member.invite_link!)}
@@ -2178,7 +2179,7 @@ export const ChannelManagementView: React.FC = () => {
                                   value={m.invite_link}
                                   className="h-6 text-[10px] font-mono select-all bg-secondary/80 w-36 px-1.5"
                                 />
-                                <Button
+                                <Button aria-label="Copiar enlace"
                                   variant="ghost"
                                   size="sm"
                                   onClick={() => copyToClipboard(m.invite_link!)}

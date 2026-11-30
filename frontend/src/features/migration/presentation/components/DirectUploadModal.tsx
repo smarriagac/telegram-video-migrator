@@ -228,15 +228,15 @@ export const DirectUploadModal: React.FC<Props> = ({
                   </div>
                 </div>
 
-                <button
+                <Button aria-label="Limpiar" variant="ghost"
                   type="button"
                   onClick={handleRemoveFile}
                   disabled={isUploading}
-                  className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+                  className="h-auto hover:bg-transparent p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
                   title="Eliminar archivo seleccionado"
                 >
                   <X className="w-4 h-4" />
-                </button>
+                </Button>
               </div>
             )}
 

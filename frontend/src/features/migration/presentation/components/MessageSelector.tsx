@@ -421,7 +421,7 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
             </Button>
           </div>
 
-          <Button
+          <Button aria-label="Recargar mensajes"
             variant="ghost"
             size="sm"
             onClick={() => fetchSourceMessages(selectedSourceId)}
@@ -993,7 +993,7 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
                 <div className="w-[1px] h-5 bg-white/20 mx-0.5 sm:mx-1 hidden sm:block" />
 
                 {/* Close Button */}
-                <Button
+                <Button aria-label="Cerrar visor (Esc)"
                   type="button"
                   variant="ghost"
                   size="icon"
@@ -1013,7 +1013,7 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
             >
               {/* Left Floating Chevron */}
               {hasPrevPreview && (
-                <Button
+                <Button aria-label="Elemento anterior (Flecha Izquierda ←)"
                   type="button"
                   variant="ghost"
                   size="icon"
@@ -1027,7 +1027,7 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
 
               {/* Right Floating Chevron */}
               {hasNextPreview && (
-                <Button
+                <Button aria-label="Siguiente elemento (Flecha Derecha →)"
                   type="button"
                   variant="ghost"
                   size="icon"

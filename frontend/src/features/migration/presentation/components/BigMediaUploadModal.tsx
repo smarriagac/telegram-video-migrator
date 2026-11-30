@@ -312,6 +312,7 @@ export const BigMediaUploadModal: React.FC<Props> = ({
                 <Button
                   variant="ghost"
                   size="icon"
+                  aria-label="Quitar archivo"
                   onClick={() => setFormState((prev) => ({ ...prev, file: null }))}
                   className="h-8 w-8 text-muted-foreground hover:text-foreground"
                 >

@@ -16,6 +16,7 @@ import {
   PopoverTrigger,
 } from "@/shared/components/ui/popover";
 import { Channel } from "../../domain/types";
+import { Button } from "@/shared/components/ui/button";
 
 interface SearchableChannelSelectProps {
   value: number | null;
@@ -41,12 +42,13 @@ export const SearchableChannelSelect: React.FC<SearchableChannelSelectProps> = (
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button
+        <Button variant="ghost"
           type="button"
           disabled={disabled}
           role="combobox"
           aria-expanded={open}
           className={cn(
+"h-auto hover:bg-transparent",
             "w-full h-8 px-2.5 rounded-md bg-card border border-border text-left text-xs flex items-center justify-between transition-all select-none hover:border-border/80 focus:outline-none focus:border-primary",
             disabled && "opacity-50 cursor-not-allowed",
             open && "border-primary ring-1 ring-primary/20"
@@ -83,7 +85,7 @@ export const SearchableChannelSelect: React.FC<SearchableChannelSelectProps> = (
             )}
           </div>
           <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 opacity-50" />
-        </button>
+        </Button>
       </PopoverTrigger>
       <PopoverContent
         className="w-[max(var(--radix-popover-trigger-width),420px)] max-w-[95vw] p-0 border-border bg-popover shadow-2xl z-50 text-popover-foreground"

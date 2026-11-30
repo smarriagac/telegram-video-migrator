@@ -20,6 +20,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/components/ui/dialog";
+import { Button } from "@/shared/components/ui/button";
+import { Input } from "@/shared/components/ui/input";
 
 interface Props {
   isOpen: boolean;
@@ -138,32 +140,32 @@ export const ChannelCloningHistoryModal: React.FC<Props> = ({ isOpen, onClose })
         {/* Tab Switcher */}
         <div className="flex items-center justify-between border-b border-white/5 pb-2">
           <div className="flex items-center gap-2">
-            <button
+            <Button type="button" variant="ghost"
               onClick={() => setActiveTab("jobs")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`h-auto hover:bg-transparent px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 activeTab === "jobs"
-                  ? "bg-cyan-500 text-black shadow-sm"
+                  ? "bg-cyan-500 text-black shadow-sm hover:bg-cyan-500"
                   : "text-zinc-400 hover:text-white bg-zinc-900 border border-white/5"
               }`}
             >
               Historial de Ejecuciones ({history?.jobs.length ?? 0})
-            </button>
-            <button
+            </Button>
+            <Button type="button" variant="ghost"
               onClick={() => setActiveTab("content")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`h-auto hover:bg-transparent px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 activeTab === "content"
-                  ? "bg-cyan-500 text-black shadow-sm"
+                  ? "bg-cyan-500 text-black shadow-sm hover:bg-cyan-500"
                   : "text-zinc-400 hover:text-white bg-zinc-900 border border-white/5"
               }`}
             >
               Contenido Clonado ({clonedItems.length})
-            </button>
+            </Button>
           </div>
 
           {activeTab === "content" && (
             <div className="relative w-52">
               <Search className="w-3 h-3 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input
+              <Input
                 type="text"
                 placeholder="Filtrar por texto o #ID..."
                 value={contentSearch}

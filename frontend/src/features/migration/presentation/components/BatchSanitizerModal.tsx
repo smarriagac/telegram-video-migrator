@@ -221,12 +221,12 @@ export const BatchSanitizerModal: React.FC<BatchSanitizerModalProps> = ({
           <div className="space-y-1.5">
             <label className="font-semibold text-foreground">Método de Filtro FFmpeg:</label>
             <div className="grid grid-cols-2 gap-2">
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setFormState((prev) => ({ ...prev, filterType: "delogo" }))}
-                className={`p-2.5 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
+                className={`h-auto hover:bg-transparent p-2.5 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
                   formState.filterType === "delogo"
-                    ? "border-primary bg-primary/10 text-foreground"
+                    ? "border-primary bg-primary/10 text-foreground hover:bg-primary/10"
                     : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
                 }`}
               >
@@ -236,14 +236,14 @@ export const BatchSanitizerModal: React.FC<BatchSanitizerModalProps> = ({
                 <span className="text-[10px] text-muted-foreground">
                   Interpola bordes circundantes para remover el texto o logotipo.
                 </span>
-              </button>
+              </Button>
 
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setFormState((prev) => ({ ...prev, filterType: "blur" }))}
-                className={`p-2.5 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
+                className={`h-auto hover:bg-transparent p-2.5 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
                   formState.filterType === "blur"
-                    ? "border-primary bg-primary/10 text-foreground"
+                    ? "border-primary bg-primary/10 text-foreground hover:bg-primary/10"
                     : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
                 }`}
               >
@@ -253,7 +253,7 @@ export const BatchSanitizerModal: React.FC<BatchSanitizerModalProps> = ({
                 <span className="text-[10px] text-muted-foreground">
                   Aplica un filtro gaussiano difuso sobre la marca de agua.
                 </span>
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -277,13 +277,13 @@ export const BatchSanitizerModal: React.FC<BatchSanitizerModalProps> = ({
               ].map((res) => {
                 const selected = formState.resolutionPreset === res.id;
                 return (
-                  <button
+                  <Button variant="ghost"
                     key={res.id}
                     type="button"
                     onClick={() => setFormState((prev) => ({ ...prev, resolutionPreset: res.id as any }))}
-                    className={`p-2 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
+                    className={`h-auto hover:bg-transparent p-2 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
                       selected
-                        ? "border-emerald-500 bg-emerald-500/10 text-foreground"
+                        ? "border-emerald-500 bg-emerald-500/10 text-foreground hover:bg-emerald-500/10"
                         : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
                     }`}
                   >
@@ -296,7 +296,7 @@ export const BatchSanitizerModal: React.FC<BatchSanitizerModalProps> = ({
                       )}
                     </div>
                     <span className="text-[10px] text-muted-foreground">{res.desc}</span>
-                  </button>
+                  </Button>
                 );
               })}
             </div>
@@ -321,19 +321,19 @@ export const BatchSanitizerModal: React.FC<BatchSanitizerModalProps> = ({
               ].map((ar) => {
                 const selected = formState.aspectRatioMode === ar.id;
                 return (
-                  <button
+                  <Button variant="ghost"
                     key={ar.id}
                     type="button"
                     onClick={() => setFormState((prev) => ({ ...prev, aspectRatioMode: ar.id as any }))}
-                    className={`p-2 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
+                    className={`h-auto hover:bg-transparent p-2 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
                       selected
-                        ? "border-sky-500 bg-sky-500/10 text-foreground"
+                        ? "border-sky-500 bg-sky-500/10 text-foreground hover:bg-sky-500/10"
                         : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
                     }`}
                   >
                     <span className="font-semibold text-xs text-foreground font-mono">{ar.label}</span>
                     <span className="text-[10px] text-muted-foreground">{ar.desc}</span>
-                  </button>
+                  </Button>
                 );
               })}
             </div>

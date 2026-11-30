@@ -29,6 +29,7 @@ import {
   ChannelThrottle,
 } from "../../infrastructure/rateGovernorApi";
 import { cn } from "@/shared/lib/utils";
+import { Input } from "@/shared/components/ui/input";
 
 export const RateGovernorCard: React.FC = () => {
   // STRICT ARCHITECTURAL CONSTRAINT: At most 2 useState hooks
@@ -304,22 +305,23 @@ export const RateGovernorCard: React.FC = () => {
                   !governorState.data?.bandwidth?.is_unlimited;
 
             return (
-              <button
+              <Button variant="ghost"
                 key={preset.label}
                 type="button"
                 disabled={governorState.isUpdatingBandwidth}
                 onClick={() => handleSetBandwidthLimit(preset.val)}
                 className={cn(
+"h-auto hover:bg-transparent",
                   "px-2.5 py-1 rounded text-[11px] font-mono border transition-all flex items-center gap-1",
                   isSelected
-                    ? "bg-primary/20 border-primary text-primary font-bold shadow-xs"
+                    ? "bg-primary/20 border-primary text-primary font-bold shadow-xs hover:bg-primary/20"
                     : "bg-secondary/40 border-border text-muted-foreground hover:text-foreground hover:border-muted-foreground/50",
                   governorState.isUpdatingBandwidth && "opacity-50 cursor-not-allowed"
                 )}
               >
                 <span>{preset.label}</span>
                 {isSelected && <CheckCircle2 className="w-3 h-3 text-primary inline" />}
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -348,7 +350,7 @@ export const RateGovernorCard: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
         <div className="relative flex-1 max-w-xs">
           <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-muted-foreground" />
-          <input
+          <Input
             type="text"
             placeholder="Buscar por ID canal o cuenta..."
             value={filterState.query}
@@ -359,19 +361,20 @@ export const RateGovernorCard: React.FC = () => {
 
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
           {(["ALL", "HEALTHY", "THROTTLED", "FROZEN"] as const).map((mode) => (
-            <button
+            <Button variant="ghost"
               key={mode}
               type="button"
               onClick={() => setFilterState((prev) => ({ ...prev, statusFilter: mode }))}
               className={cn(
+"h-auto hover:bg-transparent",
                 "px-2.5 py-1 rounded text-[11px] font-mono transition-all",
                 filterState.statusFilter === mode
-                  ? "bg-primary text-primary-foreground font-semibold"
+                  ? "bg-primary text-primary-foreground font-semibold hover:bg-primary"
                   : "text-muted-foreground hover:text-foreground bg-secondary/40"
               )}
             >
               {mode === "ALL" ? "Todos" : mode}
-            </button>
+            </Button>
           ))}
         </div>
       </div>

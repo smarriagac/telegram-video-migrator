@@ -246,12 +246,12 @@ export const BackupManagerCard: React.FC = () => {
               <ShieldCheck className="w-4 h-4" />
               <span>Verificación de Integridad Exitosa: {state.verifyResult.snapshot_id}</span>
             </div>
-            <button
+            <Button type="button" variant="ghost"
               onClick={() => setState((prev) => ({ ...prev, verifyResult: null }))}
-              className="text-muted-foreground hover:text-foreground text-[11px]"
+              className="h-auto hover:bg-transparent text-muted-foreground hover:text-foreground text-[11px]"
             >
               Cerrar
-            </button>
+            </Button>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-[11px] text-muted-foreground">
             <div>
@@ -410,7 +410,7 @@ export const BackupManagerCard: React.FC = () => {
                           <span className="ml-1 hidden sm:inline">Descargar</span>
                         </Button>
 
-                        <Button
+                        <Button aria-label="Eliminar snapshot"
                           variant="ghost"
                           size="sm"
                           onClick={() =>

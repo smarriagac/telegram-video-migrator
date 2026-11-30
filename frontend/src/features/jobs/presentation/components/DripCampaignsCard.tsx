@@ -522,7 +522,7 @@ export const DripCampaignsCard: React.FC = () => {
                           />
                         </Button>
 
-                        <Button
+                        <Button aria-label="Eliminar campaña"
                           variant="ghost"
                           size="sm"
                           onClick={() => handleDeleteCampaign(camp.id)}
@@ -641,7 +641,7 @@ export const DripCampaignsCard: React.FC = () => {
                                 Liberar Ya
                               </Button>
 
-                              <Button
+                              <Button aria-label="Editar caption"
                                 variant="ghost"
                                 size="sm"
                                 onClick={() =>
@@ -659,7 +659,7 @@ export const DripCampaignsCard: React.FC = () => {
                                 <Edit3 className="w-3 h-3" />
                               </Button>
 
-                              <Button
+                              <Button aria-label="Omitir elemento"
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => handleSkipItem(item.id)}

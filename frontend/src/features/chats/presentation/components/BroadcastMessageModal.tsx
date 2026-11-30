@@ -34,6 +34,7 @@ import { Switch } from "@/shared/components/ui/switch";
 import { ChatAvatar } from "@/shared/components/ui/chat-avatar";
 import { channelApi, ScheduledBroadcastCampaign } from "@/features/channels/infrastructure/channelApi";
 import { cn } from "@/shared/lib/utils";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/components/ui/select";
 
 export interface BroadcastTargetItem {
   id: number;
@@ -903,22 +904,26 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                           <label className="text-[10px] text-muted-foreground font-mono block mb-1">
                             Frecuencia de Repetición
                           </label>
-                          <select
+                          <Select
                             value={formState.recurrence}
-                            onChange={(e) =>
+                            onValueChange={(value) =>
                               setFormState((s) => ({
                                 ...s,
-                                recurrence: e.target.value as any,
+                                recurrence: value as any,
                               }))
                             }
-                            className="w-full bg-secondary/70 border border-border rounded p-1.5 text-xs text-foreground font-mono"
                           >
-                            <option value="ONCE">Una sola vez (Sin repetición)</option>
-                            <option value="EVERY_6_HOURS">Cada 6 horas</option>
-                            <option value="EVERY_12_HOURS">Cada 12 horas</option>
-                            <option value="DAILY">Diario (Misma hora)</option>
-                            <option value="WEEKLY">Semanal</option>
-                          </select>
+                            <SelectTrigger aria-label="Frecuencia de repetición" className="h-8 font-mono">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="ONCE">Una sola vez (Sin repetición)</SelectItem>
+                              <SelectItem value="EVERY_6_HOURS">Cada 6 horas</SelectItem>
+                              <SelectItem value="EVERY_12_HOURS">Cada 12 horas</SelectItem>
+                              <SelectItem value="DAILY">Diario (Misma hora)</SelectItem>
+                              <SelectItem value="WEEKLY">Semanal</SelectItem>
+                            </SelectContent>
+                          </Select>
                         </div>
                       </div>
 

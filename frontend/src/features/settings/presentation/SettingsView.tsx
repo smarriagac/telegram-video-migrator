@@ -675,6 +675,7 @@ export const SettingsView: React.FC = () => {
                             size="sm"
                             className="h-7 w-7 p-0 text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 transition-colors"
                             title={u.id === user?.id ? "No puedes eliminar tu propia cuenta" : "Eliminar usuario"}
+                            aria-label={`Eliminar usuario ${u.email}`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </Button>

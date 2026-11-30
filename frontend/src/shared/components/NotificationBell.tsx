@@ -143,9 +143,9 @@ export const NotificationBell: React.FC = () => {
   return (
     <Popover open={notificationsState.isOpen} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
-        <button
+        <Button variant="ghost"
           type="button"
-          className="relative p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          className="h-auto hover:bg-transparent relative p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
           title="Centro de Notificaciones"
           aria-label="Abrir notificaciones"
         >
@@ -155,7 +155,7 @@ export const NotificationBell: React.FC = () => {
               {notificationsState.unreadCount > 99 ? "99+" : notificationsState.unreadCount}
             </span>
           )}
-        </button>
+        </Button>
       </PopoverTrigger>
 
       <PopoverContent
@@ -195,28 +195,28 @@ export const NotificationBell: React.FC = () => {
 
         {/* Filter Pills */}
         <div className="px-3 py-1.5 border-b border-border bg-background flex items-center gap-1">
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={() => setFilter("all")}
-            className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${
+            className={`h-auto hover:bg-transparent px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${
               filter === "all"
-                ? "bg-primary text-primary-foreground font-semibold"
+                ? "bg-primary text-primary-foreground font-semibold hover:bg-primary"
                 : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
             }`}
           >
             Todas
-          </button>
-          <button
+          </Button>
+          <Button variant="ghost"
             type="button"
             onClick={() => setFilter("unread")}
-            className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${
+            className={`h-auto hover:bg-transparent px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${
               filter === "unread"
-                ? "bg-primary text-primary-foreground font-semibold"
+                ? "bg-primary text-primary-foreground font-semibold hover:bg-primary"
                 : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
             }`}
           >
             No leídas
-          </button>
+          </Button>
         </div>
 
         {/* List Body */}
@@ -270,14 +270,14 @@ export const NotificationBell: React.FC = () => {
                     ) : <span />}
 
                     {!item.is_read && (
-                      <button
+                      <Button variant="ghost"
                         type="button"
                         onClick={(e) => handleMarkAsRead(item.id, e)}
-                        className="text-[10px] text-muted-foreground hover:text-foreground font-mono"
+                        className="h-auto hover:bg-transparent text-[10px] text-muted-foreground hover:text-foreground font-mono"
                         title="Marcar como leída"
                       >
                         ✓ Leída
-                      </button>
+                      </Button>
                     )}
                   </div>
                 </div>

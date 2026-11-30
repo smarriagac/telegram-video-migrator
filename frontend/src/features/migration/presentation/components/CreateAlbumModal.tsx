@@ -296,14 +296,14 @@ export const CreateAlbumModal: React.FC<CreateAlbumModalProps> = ({
                 Atajos:
               </span>
               {["#ejemplo1", "#pack", "#galeria", "#destacado", "#temporada1"].map((t) => (
-                <button
+                <Button variant="ghost"
                   key={t}
                   type="button"
                   onClick={() => addTagPreset(t)}
-                  className="px-2 py-0.5 rounded text-[10px] font-mono bg-secondary/70 border border-border text-muted-foreground hover:text-cyan-300 hover:border-cyan-500/30 hover:bg-cyan-500/10 transition-colors"
+                  className="h-auto hover:bg-transparent px-2 py-0.5 rounded text-[10px] font-mono bg-secondary/70 border border-border text-muted-foreground hover:text-cyan-300 hover:border-cyan-500/30 hover:bg-cyan-500/10 transition-colors"
                 >
                   {t}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -336,7 +336,7 @@ export const CreateAlbumModal: React.FC<CreateAlbumModalProps> = ({
                 <Clock className="w-3.5 h-3.5 text-cyan-400" />
                 <span className="font-semibold text-foreground">Programar Publicación (Smart Scheduler)</span>
               </div>
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() =>
                   setFormState((prev) => ({
@@ -345,14 +345,14 @@ export const CreateAlbumModal: React.FC<CreateAlbumModalProps> = ({
                     scheduledAt: !prev.isScheduled ? new Date(Date.now() + 15 * 60000).toISOString() : null,
                   }))
                 }
-                className={`text-[10px] px-2 py-0.5 rounded-full font-mono border transition-all ${
+                className={`h-auto hover:bg-transparent text-[10px] px-2 py-0.5 rounded-full font-mono border transition-all ${
                   formState.isScheduled
-                    ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/40 font-semibold"
+                    ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/40 font-semibold hover:bg-cyan-500/20"
                     : "bg-secondary text-muted-foreground border-border hover:text-foreground"
                 }`}
               >
                 {formState.isScheduled ? "Programación Activa" : "Publicar Inmediato"}
-              </button>
+              </Button>
             </div>
 
             {formState.isScheduled && (

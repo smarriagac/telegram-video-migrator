@@ -376,7 +376,7 @@ export const LiveSyncHubView: React.FC = () => {
                         </div>
 
                         <div className="flex items-center gap-1 shrink-0">
-                          <Button
+                          <Button aria-label="Configurar filtros y reglas"
                             variant="ghost"
                             size="sm"
                             onClick={() => handleOpenRules(binding)}
@@ -385,7 +385,7 @@ export const LiveSyncHubView: React.FC = () => {
                           >
                             <Sliders className="h-3.5 w-3.5" />
                           </Button>
-                          <Button
+                          <Button aria-label="Eliminar vinculación"
                             variant="ghost"
                             size="sm"
                             onClick={() => handleDelete(binding)}
@@ -574,7 +574,7 @@ export const LiveSyncHubView: React.FC = () => {
                                   <span className="hidden sm:inline">Cambiar Cuenta</span>
                                 </Button>
                               )}
-                              <Button
+                              <Button aria-label="Recomprobar acceso MTProto a este canal"
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => handleVerify(binding)}
@@ -583,7 +583,7 @@ export const LiveSyncHubView: React.FC = () => {
                               >
                                 <RefreshCw className="h-3.5 w-3.5" />
                               </Button>
-                              <Button
+                              <Button aria-label="Configurar filtros y reglas de este canal"
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => handleOpenRules(binding)}
@@ -592,7 +592,7 @@ export const LiveSyncHubView: React.FC = () => {
                               >
                                 <Sliders className="h-3.5 w-3.5" />
                               </Button>
-                              <Button
+                              <Button aria-label="Eliminar vinculación"
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => handleDelete(binding)}

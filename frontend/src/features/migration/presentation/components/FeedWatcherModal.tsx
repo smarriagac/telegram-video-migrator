@@ -523,11 +523,12 @@ export const FeedWatcherModal: React.FC<FeedWatcherModalProps> = ({
                             feed.is_active ? "text-emerald-400" : "text-muted-foreground"
                           }`}
                           title={feed.is_active ? "Pausar feed" : "Activar feed"}
+                          aria-label={feed.is_active ? "Pausar feed" : "Activar feed"}
                         >
                           <Power className="w-3.5 h-3.5" />
                         </Button>
 
-                        <Button
+                        <Button aria-label="Eliminar feed"
                           size="sm"
                           variant="ghost"
                           onClick={() => handleDelete(feed.id)}

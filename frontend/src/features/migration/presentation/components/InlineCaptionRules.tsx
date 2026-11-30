@@ -4,6 +4,7 @@ import { useMigrationStore } from "../../application/useMigrationStore";
 import { Button } from "@/shared/components/ui/button";
 import { Switch } from "@/shared/components/ui/switch";
 import { Badge } from "@/shared/components/ui/badge";
+import { Input } from "@/shared/components/ui/input";
 
 interface Props {
   onClose: () => void;
@@ -120,14 +121,14 @@ export const InlineCaptionRules: React.FC<Props> = ({ onClose }) => {
             </Badge>
           )}
         </div>
-        <button
+        <Button aria-label="Limpiar" variant="ghost"
           type="button"
           onClick={onClose}
-          className="text-muted-foreground hover:text-foreground p-1 rounded hover:bg-muted transition-colors cursor-pointer"
+          className="h-auto hover:bg-transparent text-muted-foreground hover:text-foreground p-1 rounded hover:bg-muted transition-colors cursor-pointer"
           title="Cerrar panel de reglas"
         >
           <X className="w-4 h-4" />
-        </button>
+        </Button>
       </div>
 
       {/* Grid: Settings on Left, Live Transformation Simulator on Right */}
@@ -178,14 +179,14 @@ export const InlineCaptionRules: React.FC<Props> = ({ onClose }) => {
                 Reemplazo de Mención / Canal Origen
               </span>
               <div className="grid grid-cols-2 gap-2">
-                <input
+                <Input
                   type="text"
                   placeholder="@canal_viejo"
                   value={formState.oldMention}
                   onChange={(e) => setFormState((s) => ({ ...s, oldMention: e.target.value }))}
                   className="bg-secondary/60 border border-border rounded px-2.5 py-1 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
                 />
-                <input
+                <Input
                   type="text"
                   placeholder="@mi_canal_nuevo"
                   value={formState.newMention}
@@ -201,7 +202,7 @@ export const InlineCaptionRules: React.FC<Props> = ({ onClose }) => {
             <label className="font-medium text-foreground text-xs block">
               Palabras a eliminar (separadas por coma)
             </label>
-            <input
+            <Input
               type="text"
               placeholder="promo, descuento, vip gratis..."
               value={formState.removeWords}
@@ -249,7 +250,7 @@ export const InlineCaptionRules: React.FC<Props> = ({ onClose }) => {
           <div className="space-y-2">
             <div>
               <span className="text-[10px] text-muted-foreground font-mono block mb-1">Texto Original (Ejemplo):</span>
-              <input
+              <Input
                 type="text"
                 value={formState.previewText}
                 onChange={(e) => setFormState((s) => ({ ...s, previewText: e.target.value }))}

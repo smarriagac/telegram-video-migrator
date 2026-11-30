@@ -437,13 +437,14 @@ export const JobsView: React.FC = () => {
 
       {/* Navigation Tab Bar */}
       <div className="flex items-center gap-1.5 sm:gap-2 border-b border-border pb-2 shrink-0 overflow-x-auto no-scrollbar">
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={() => setActiveTab("migrations")}
           className={cn(
+"h-auto hover:bg-transparent",
             "px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 sm:gap-2 transition-all shrink-0",
             activeTab === "migrations"
-              ? "bg-primary text-primary-foreground shadow-sm font-semibold"
+              ? "bg-primary text-primary-foreground shadow-sm font-semibold hover:bg-primary"
               : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
           )}
         >
@@ -459,15 +460,16 @@ export const JobsView: React.FC = () => {
           >
             {total}
           </Badge>
-        </button>
+        </Button>
 
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={() => setActiveTab("ffmpeg")}
           className={cn(
+"h-auto hover:bg-transparent",
             "px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 sm:gap-2 transition-all shrink-0",
             activeTab === "ffmpeg"
-              ? "bg-purple-600 text-white shadow-sm font-semibold"
+              ? "bg-purple-600 text-white shadow-sm font-semibold hover:bg-purple-600"
               : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
           )}
         >
@@ -486,37 +488,39 @@ export const JobsView: React.FC = () => {
           {ffmpegActiveCount > 0 && (
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" title="Procesando video activamente" />
           )}
-        </button>
+        </Button>
 
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={() => setActiveTab("dlq")}
           className={cn(
+"h-auto hover:bg-transparent",
             "px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 sm:gap-2 transition-all shrink-0",
             activeTab === "dlq"
-              ? "bg-rose-600 text-white shadow-sm font-semibold"
+              ? "bg-rose-600 text-white shadow-sm font-semibold hover:bg-rose-600"
               : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
           )}
         >
           <AlertTriangle className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Dead-Letter Queue (DLQ)</span>
           <span className="sm:hidden">DLQ</span>
-        </button>
+        </Button>
 
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={() => setActiveTab("drip")}
           className={cn(
+"h-auto hover:bg-transparent",
             "px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 sm:gap-2 transition-all shrink-0",
             activeTab === "drip"
-              ? "bg-cyan-600 text-white shadow-sm font-semibold"
+              ? "bg-cyan-600 text-white shadow-sm font-semibold hover:bg-cyan-600"
               : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
           )}
         >
           <Droplets className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Reservorio & Drip</span>
           <span className="sm:hidden">Drip</span>
-        </button>
+        </Button>
       </div>
 
       {/* Feedback Banner */}
@@ -805,7 +809,7 @@ export const JobsView: React.FC = () => {
                               )}
 
                               {job.status === "RUNNING" && (
-                                <Button
+                                <Button aria-label="Cancelar trabajo"
                                   variant="outline"
                                   size="sm"
                                   onClick={() => handleCancel(job.job_id)}
@@ -821,7 +825,7 @@ export const JobsView: React.FC = () => {
                                 job.status === "CANCELLED" ||
                                 job.status === "SCHEDULED" ||
                                 job.status === "PAUSED") && (
-                                <Button
+                                <Button aria-label="Eliminar historial"
                                   variant="ghost"
                                   size="sm"
                                   onClick={() => handleDelete(job.job_id)}
@@ -959,7 +963,7 @@ export const JobsView: React.FC = () => {
                                   Iniciar Ya
                                 </Button>
                               ) : job.status === "RUNNING" ? (
-                                <Button
+                                <Button aria-label="Pausar trabajo"
                                   variant="outline"
                                   size="sm"
                                   onClick={() => handlePause(job.job_id)}
@@ -969,7 +973,7 @@ export const JobsView: React.FC = () => {
                                   <Pause className="w-3 h-3" />
                                 </Button>
                               ) : job.status === "PAUSED" || job.status === "PAUSED_FLOOD_WAIT" ? (
-                                <Button
+                                <Button aria-label="Reanudar trabajo"
                                   variant="outline"
                                   size="sm"
                                   onClick={() => handleResume(job.job_id)}
@@ -982,7 +986,7 @@ export const JobsView: React.FC = () => {
 
                               {/* Reintentar si falló */}
                               {job.status === "FAILED" && (
-                                <Button
+                                <Button aria-label="Reintentar elementos fallidos"
                                   variant="outline"
                                   size="sm"
                                   onClick={() => handleRetry(job.job_id)}
@@ -995,7 +999,7 @@ export const JobsView: React.FC = () => {
 
                               {/* Cancelar si está en ejecución */}
                               {job.status === "RUNNING" && (
-                                <Button
+                                <Button aria-label="Cancelar trabajo"
                                   variant="outline"
                                   size="sm"
                                   onClick={() => handleCancel(job.job_id)}
@@ -1012,7 +1016,7 @@ export const JobsView: React.FC = () => {
                                 job.status === "CANCELLED" ||
                                 job.status === "SCHEDULED" ||
                                 job.status === "PAUSED") && (
-                                <Button
+                                <Button aria-label="Eliminar historial"
                                   variant="ghost"
                                   size="sm"
                                   onClick={() => handleDelete(job.job_id)}
@@ -1309,7 +1313,7 @@ export const JobsView: React.FC = () => {
                             </Button>
                           )}
                           {["COMPLETED", "FAILED", "CANCELLED"].includes(fjob.status) && (
-                            <Button
+                            <Button aria-label="Eliminar registro"
                               variant="ghost"
                               size="sm"
                               onClick={() => handleDeleteFfmpeg(fjob.id)}
@@ -1464,7 +1468,7 @@ export const JobsView: React.FC = () => {
                             )}
 
                             {["COMPLETED", "FAILED", "CANCELLED"].includes(fjob.status) && (
-                              <Button
+                              <Button aria-label="Eliminar registro"
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => handleDeleteFfmpeg(fjob.id)}

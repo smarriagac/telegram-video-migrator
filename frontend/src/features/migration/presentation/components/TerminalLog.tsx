@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { Terminal, Trash2 } from "lucide-react";
 import { useMigrationStore } from "../../application/useMigrationStore";
 import { LogEntry } from "../../domain/types";
+import { Button } from "@/shared/components/ui/button";
 
 export const TerminalLog: React.FC = () => {
   const logs = useMigrationStore((state) => state.logs);
@@ -45,14 +46,14 @@ export const TerminalLog: React.FC = () => {
             {logs.length} eventos
           </span>
         </div>
-        <button
+        <Button type="button" variant="ghost"
           onClick={clearLogs}
-          className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-md focus:outline-none focus:ring-1 focus:ring-primary"
+          className="h-auto hover:bg-transparent text-muted-foreground hover:text-foreground transition-colors p-1 rounded-md focus:outline-none focus:ring-1 focus:ring-primary"
           title="Limpiar logs"
           aria-label="Limpiar registro de logs"
         >
           <Trash2 className="w-3.5 h-3.5" />
-        </button>
+        </Button>
       </div>
 
       <div

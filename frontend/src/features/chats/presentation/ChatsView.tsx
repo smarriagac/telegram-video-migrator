@@ -2042,7 +2042,7 @@ export const ChatsView: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-1.5">
-                    <Button
+                    <Button aria-label="Coincidencia anterior"
                       variant="ghost"
                       size="sm"
                       disabled={viewState.inChatSearchMatches.length <= 1}
@@ -2052,7 +2052,7 @@ export const ChatsView: React.FC = () => {
                     >
                       <ChevronUp className="w-3.5 h-3.5" />
                     </Button>
-                    <Button
+                    <Button aria-label="Siguiente coincidencia"
                       variant="ghost"
                       size="sm"
                       disabled={viewState.inChatSearchMatches.length <= 1}
@@ -2615,7 +2615,7 @@ export const ChatsView: React.FC = () => {
                     accept="video/*,image/*,.pdf,.doc,.docx,.zip,.tar,.gz,.txt"
                     className="hidden"
                   />
-                  <Button
+                  <Button aria-label="Adjuntar video, foto o archivo local"
                     type="button"
                     variant="ghost"
                     size="sm"
@@ -3093,7 +3093,7 @@ export const ChatsView: React.FC = () => {
                 <div className="w-[1px] h-5 bg-white/20 mx-0.5 sm:mx-1 hidden sm:block" />
 
                 {/* Close Button */}
-                <Button
+                <Button aria-label="Cerrar visor (Esc)"
                   type="button"
                   variant="ghost"
                   size="icon"
@@ -3113,7 +3113,7 @@ export const ChatsView: React.FC = () => {
             >
               {/* Left Floating Chevron */}
               {hasPrevPreview && (
-                <Button
+                <Button aria-label="Elemento anterior (Flecha Izquierda ←)"
                   type="button"
                   variant="ghost"
                   size="icon"
@@ -3127,7 +3127,7 @@ export const ChatsView: React.FC = () => {
 
               {/* Right Floating Chevron */}
               {hasNextPreview && (
-                <Button
+                <Button aria-label="Siguiente elemento (Flecha Derecha →)"
                   type="button"
                   variant="ghost"
                   size="icon"
