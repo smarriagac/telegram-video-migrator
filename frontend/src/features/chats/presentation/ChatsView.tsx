@@ -40,7 +40,8 @@ import { ForwardMessagesModal } from "./components/ForwardMessagesModal";
 import { JoinInviteModal } from "./components/JoinInviteModal";
 import { ChatProfileModal } from "./components/ChatProfileModal";
 import { HashtagDirectoryModal } from "./components/HashtagDirectoryModal";
-import { VipAccessDialog, type VipModalState } from "./components/VipAccessDialog";
+import { VipAccessDialog } from "./components/VipAccessDialog";
+import { useChatUiStore } from "../application/useChatUiStore";
 import { UserVipMembershipsDialog } from "./components/UserVipMembershipsDialog";
 import { DeleteMessageDialog } from "./components/DeleteMessageDialog";
 import { CinemaMediaViewer } from "./components/CinemaMediaViewer";
@@ -51,72 +52,21 @@ import { ChatListSidebar } from "./components/ChatListSidebar";
 import { ChannelMessageItem, Channel } from "@/features/migration/domain/types";
 import { cn } from "@/shared/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/components/ui/popover";
-import { channelApi, ManagedChannel, VipMembership } from "@/features/channels/infrastructure/channelApi";
+import { channelApi } from "@/features/channels/infrastructure/channelApi";
 import { ChatMessagesSkeleton } from "@/shared/components/ui/skeleton";
 
 
-interface ExtraViewState {
-  editText: string;
-  vipModal: VipModalState | null;
-  channels: ManagedChannel[];
-  isSubmitting: boolean;
-  userMemberships: VipMembership[];
-  showUserVipPopover: boolean;
-  deleteMessageTargetId: number | null;
-  selectedMessageIds: number[];
-  isSelectionMode: boolean;
-  organizeModalOpen: boolean;
-  previewModalMsg: Message | null;
-  broadcastModalOpen: boolean;
-  isIngestionModalOpen: boolean;
-  isFeedWatcherModalOpen: boolean;
-  forwardModalOpen: boolean;
-  forwardMessageIds: number[];
-  profileModalOpen: boolean;
-  inviteUrlToJoin: string | null;
-  highlightedMessageId: number | null;
-  hashtagModalOpen: boolean;
-  hashtagModalTargetMsgId: number | null;
-  inChatSearchQuery: string | null;
-  inChatSearchMatches: number[];
-  inChatSearchIndex: number;
-  pinnedMessage: Message | null;
-  pinConfirmTargetMsg: Message | null;
-}
-
 export const ChatsView: React.FC = () => {
-  // STRICT ARCHITECTURAL CONSTRAINT: Exactly 2 useState hooks per view.
-  // 1: Local controlled input for typing messages / captions
+  // STRICT ARCHITECTURAL CONSTRAINT: max 2 useState hooks per view (1 used).
+  // Local controlled input for typing messages / captions
   const [inputText, setInputText] = useState<string>("");
-  // 2: Consolidated view state (inline edit, VIP modal, managed channels, submitting)
-  const [viewState, setViewState] = useState<ExtraViewState>({
-    editText: "",
-    vipModal: null,
-    channels: [],
-    isSubmitting: false,
-    userMemberships: [],
-    showUserVipPopover: false,
-    deleteMessageTargetId: null,
-    selectedMessageIds: [],
-    isSelectionMode: false,
-    organizeModalOpen: false,
-    previewModalMsg: null,
-    broadcastModalOpen: false,
-    isIngestionModalOpen: false,
-    isFeedWatcherModalOpen: false,
-    forwardModalOpen: false,
-    forwardMessageIds: [],
-    profileModalOpen: false,
-    inviteUrlToJoin: null,
-    highlightedMessageId: null,
-    hashtagModalOpen: false,
-    hashtagModalTargetMsgId: null,
-    inChatSearchQuery: null,
-    inChatSearchMatches: [],
-    inChatSearchIndex: 0,
-    pinnedMessage: null,
-    pinConfirmTargetMsg: null,
-  });
+  // Consolidated UI state (modals, selection, preview, search, pins) lives in a Zustand store.
+  const viewState = useChatUiStore();
+  const setViewState = useChatUiStore((state) => state.setViewState);
+  const resetUi = useChatUiStore((state) => state.resetUi);
+
+  // The former useState reset on unmount; keep that behavior with a global store.
+  useEffect(() => resetUi, [resetUi]);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
