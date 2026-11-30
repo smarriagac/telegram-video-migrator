@@ -58,7 +58,7 @@ export const MobileBottomNav: React.FC = () => {
               key={item.to}
               to={item.to}
               className={cn(
-                'flex flex-col items-center justify-center h-full w-full py-1 text-[10px] font-medium transition-colors cursor-pointer select-none',
+                'flex flex-col items-center justify-center h-full w-full py-1 text-[11px] font-medium transition-colors cursor-pointer select-none',
                 item.isActive
                   ? 'text-cyan-400 font-semibold'
                   : 'text-muted-foreground hover:text-foreground'
@@ -81,7 +81,7 @@ export const MobileBottomNav: React.FC = () => {
           onClick={toggleSidebar}
           className={cn(
 "h-auto hover:bg-transparent",
-            'flex flex-col items-center justify-center h-full w-full py-1 text-[10px] font-medium transition-colors cursor-pointer select-none',
+            'flex flex-col items-center justify-center h-full w-full py-1 text-[11px] font-medium transition-colors cursor-pointer select-none',
             isMoreActive
               ? 'text-cyan-400 font-semibold'
               : 'text-muted-foreground hover:text-foreground'

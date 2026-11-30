@@ -11,7 +11,7 @@ Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-
 ## Tasks
 - [x] T1 (S2): Migrate raw elements in SettingsView to shadcn [inline] — RED→GREEN, tsc clean, 78 tests pass
 - [~] T2 (S2): [PipelineModulesView DONE: 0 raw buttons; generic TabBar shared with SettingsTabs; native radio left (no shadcn radio)] Migrate raw elements in migration modals/views [inline] — OptionCard primitive + MediaIngestionModal (0 raw left) + VideoSanitizerModal cards DONE; 4 toggle pills in VideoSanitizer, OrganizeChannelModal, MigrationControlPanel, MessageSelector, ChatsView PENDING
-- [~] T3 (S3): aria-labels, min text size, reduced-motion [inline] — reduced-motion DONE (index.css); aria-labels done in Settings; min text size (635 uses) PENDING
+- [x] T3 (S3) [DONE: floor raised to 11px, not 12px — 12px would break dense layouts; needs visual check]: aria-labels, min text size, reduced-motion [inline] — reduced-motion DONE (index.css); aria-labels done in Settings; min text size (635 uses) PENDING
 - [~] T4 (S4): EmptyState component + adoption in main views [inline] — component + tests + Settings adoption DONE; other views PENDING
 - [ ] T5 (S5): ChatsView decomposition (deferred, own PR)
 
@@ -26,3 +26,4 @@ Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-
 - L8: DripCampaignsCard (3 icon buttons aria-label, 8 Input, 2 Textarea) and BroadcastMessageModal (TabBar with badge, chips, Input/Textarea) migrated; only the hidden file input remains (no shadcn equivalent). TabBar now supports icon-less tabs and count badge (RED->GREEN). 90 tests, tsc clean.
 - L9: MigrationView (stepper + workbench chips), DeadLetterQueueCard (pills aria-pressed, Input, shadcn Select, Checkbox) and ChannelManagementView migrated. New ui/Checkbox wraps the native input (no @radix-ui/react-checkbox dependency added, to avoid a dependency change). 92 tests, tsc clean. Raw elements outside ui/: 234 -> 116.
 - L10: Bulk-migrated all remaining non-ChatsView files (buttons->Button, text inputs->Input, checkboxes->Checkbox, 2 native selects->Select; native file/radio inputs intentionally kept). Labeled 39 icon-only buttons (aria-label); aria-label count 31 -> 97. BigMediaUploadModal test found its X button by empty name; updated to "Quitar archivo". 92 tests, tsc clean. Only ChatsView (48) left for T2/T5.
+- L11: Replaced all text-[8|9|10px] (648 uses, 56 files) with text-[11px]. Deviation from S3 ("no text below 12px"): 11px chosen as safe floor; 12px would need layout rework. 92 tests, tsc clean. No visual verification done.

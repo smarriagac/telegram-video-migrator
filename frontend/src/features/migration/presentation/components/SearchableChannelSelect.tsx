@@ -64,20 +64,20 @@ export const SearchableChannelSelect: React.FC<SearchableChannelSelectProps> = (
                   className="w-4 h-4 rounded-xs shrink-0"
                 />
                 {selectedChannel.account_name && (
-                  <span className="text-[9px] text-primary font-medium px-1 rounded bg-primary/10 border border-primary/20 shrink-0">
+                  <span className="text-[11px] text-primary font-medium px-1 rounded bg-primary/10 border border-primary/20 shrink-0">
                     {selectedChannel.account_name}
                   </span>
                 )}
                 {selectedChannel.can_post && (
-                  <span className="text-[10px] text-emerald-500 dark:text-emerald-400 font-bold px-1 rounded bg-emerald-500/10 border border-emerald-500/20 shrink-0">
+                  <span className="text-[11px] text-emerald-500 dark:text-emerald-400 font-bold px-1 rounded bg-emerald-500/10 border border-emerald-500/20 shrink-0">
                     ★ Admin
                   </span>
                 )}
                 <span className="text-foreground font-medium truncate">{selectedChannel.title}</span>
                 {selectedChannel.username ? (
-                  <span className="text-[10px] text-muted-foreground">(@{selectedChannel.username})</span>
+                  <span className="text-[11px] text-muted-foreground">(@{selectedChannel.username})</span>
                 ) : (
-                  <span className="text-[10px] text-muted-foreground font-mono">[{selectedChannel.id}]</span>
+                  <span className="text-[11px] text-muted-foreground font-mono">[{selectedChannel.id}]</span>
                 )}
               </span>
             ) : (
@@ -121,20 +121,20 @@ export const SearchableChannelSelect: React.FC<SearchableChannelSelectProps> = (
                         className="w-4 h-4 rounded-xs shrink-0"
                       />
                       {c.account_name && (
-                        <span className="text-[9px] text-primary font-medium px-1 py-0.2 rounded bg-primary/10 border border-primary/20 shrink-0">
+                        <span className="text-[11px] text-primary font-medium px-1 py-0.2 rounded bg-primary/10 border border-primary/20 shrink-0">
                           {c.account_name}
                         </span>
                       )}
                       {c.can_post && (
-                        <span className="text-[9px] text-emerald-500 dark:text-emerald-400 font-semibold px-1 py-0.2 rounded bg-emerald-500/10 border border-emerald-500/20 shrink-0">
+                        <span className="text-[11px] text-emerald-500 dark:text-emerald-400 font-semibold px-1 py-0.2 rounded bg-emerald-500/10 border border-emerald-500/20 shrink-0">
                           ★ Admin
                         </span>
                       )}
                       <span className="truncate text-foreground font-medium">{c.title}</span>
                       {c.username ? (
-                        <span className="text-[10px] text-muted-foreground shrink-0">@{c.username}</span>
+                        <span className="text-[11px] text-muted-foreground shrink-0">@{c.username}</span>
                       ) : (
-                        <span className="text-[10px] text-muted-foreground font-mono shrink-0">
+                        <span className="text-[11px] text-muted-foreground font-mono shrink-0">
                           [{c.id}]
                         </span>
                       )}

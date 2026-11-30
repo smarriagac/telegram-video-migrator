@@ -270,26 +270,26 @@ export const WebhookManagerCard: React.FC = () => {
   const getTargetBadge = (target: WebhookTargetType) => {
     switch (target) {
       case "DISCORD":
-        return <Badge className="bg-[#5865F2]/15 text-[#5865F2] border-[#5865F2]/30 text-[10px]">Discord</Badge>;
+        return <Badge className="bg-[#5865F2]/15 text-[#5865F2] border-[#5865F2]/30 text-[11px]">Discord</Badge>;
       case "SLACK":
-        return <Badge className="bg-[#4A154B]/15 text-[#E01E5A] border-[#4A154B]/30 text-[10px]">Slack</Badge>;
+        return <Badge className="bg-[#4A154B]/15 text-[#E01E5A] border-[#4A154B]/30 text-[11px]">Slack</Badge>;
       case "TELEGRAM_BOT":
-        return <Badge className="bg-sky-500/15 text-sky-400 border-sky-500/30 text-[10px]">Telegram Bot</Badge>;
+        return <Badge className="bg-sky-500/15 text-sky-400 border-sky-500/30 text-[11px]">Telegram Bot</Badge>;
       default:
-        return <Badge className="bg-primary/15 text-primary border-primary/30 text-[10px]">Generic HTTP</Badge>;
+        return <Badge className="bg-primary/15 text-primary border-primary/30 text-[11px]">Generic HTTP</Badge>;
     }
   };
 
   const getDeliveryStatusBadge = (status: string) => {
     switch (status) {
       case "DELIVERED":
-        return <Badge className="bg-emerald-500/15 text-emerald-400 border-emerald-500/30 text-[10px]">Entregado</Badge>;
+        return <Badge className="bg-emerald-500/15 text-emerald-400 border-emerald-500/30 text-[11px]">Entregado</Badge>;
       case "PENDING":
-        return <Badge className="bg-amber-500/15 text-amber-400 border-amber-500/30 text-[10px]">Reintentando</Badge>;
+        return <Badge className="bg-amber-500/15 text-amber-400 border-amber-500/30 text-[11px]">Reintentando</Badge>;
       case "DLQ":
-        return <Badge className="bg-rose-500/15 text-rose-400 border-rose-500/30 text-[10px]">DLQ Caído</Badge>;
+        return <Badge className="bg-rose-500/15 text-rose-400 border-rose-500/30 text-[11px]">DLQ Caído</Badge>;
       default:
-        return <Badge className="bg-secondary text-muted-foreground border-border text-[10px]">{status}</Badge>;
+        return <Badge className="bg-secondary text-muted-foreground border-border text-[11px]">{status}</Badge>;
     }
   };
 
@@ -324,7 +324,7 @@ export const WebhookManagerCard: React.FC = () => {
             className="text-xs h-8"
           >
             <span>Destinos Configurados</span>
-            <span className="ml-1.5 px-1.5 py-0.2 rounded-full text-[10px] bg-secondary text-foreground">
+            <span className="ml-1.5 px-1.5 py-0.2 rounded-full text-[11px] bg-secondary text-foreground">
               {listState.webhooks.length}
             </span>
           </Button>
@@ -344,7 +344,7 @@ export const WebhookManagerCard: React.FC = () => {
             <ShieldAlert className="w-3.5 h-3.5" />
             <span>Dead-Letter Queue</span>
             {listState.summary.dlq > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-rose-500 text-white font-bold animate-pulse">
+              <span className="px-1.5 py-0.2 rounded-full text-[11px] bg-rose-500 text-white font-bold animate-pulse">
                 {listState.summary.dlq}
               </span>
             )}
@@ -487,7 +487,7 @@ export const WebhookManagerCard: React.FC = () => {
                       >
                         <div>
                           <div className="font-semibold text-[11px]">{ev.label}</div>
-                          <div className="text-[10px] text-muted-foreground">{ev.desc}</div>
+                          <div className="text-[11px] text-muted-foreground">{ev.desc}</div>
                         </div>
                         <Switch
                           checked={checked}
@@ -550,7 +550,7 @@ export const WebhookManagerCard: React.FC = () => {
                       {getTargetBadge(wh.target_type)}
                       <span
                         className={cn(
-                          "text-[10px] font-mono px-1.5 py-0.5 rounded border",
+                          "text-[11px] font-mono px-1.5 py-0.5 rounded border",
                           wh.is_enabled
                             ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
                             : "bg-secondary border-border text-muted-foreground"
@@ -565,11 +565,11 @@ export const WebhookManagerCard: React.FC = () => {
                     </div>
 
                     <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
-                      <span className="text-[10px] text-muted-foreground">Eventos:</span>
+                      <span className="text-[11px] text-muted-foreground">Eventos:</span>
                       {wh.events.map((ev) => (
                         <span
                           key={ev}
-                          className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-secondary/80 border border-border text-foreground"
+                          className="text-[11px] font-mono px-1.5 py-0.2 rounded bg-secondary/80 border border-border text-foreground"
                         >
                           {ev}
                         </span>
@@ -582,7 +582,7 @@ export const WebhookManagerCard: React.FC = () => {
                     {wh.last_status_code && (
                       <div
                         className={cn(
-                          "text-[10px] font-mono px-2 py-1 rounded border flex items-center gap-1",
+                          "text-[11px] font-mono px-2 py-1 rounded border flex items-center gap-1",
                           wh.last_status_code >= 200 && wh.last_status_code < 300
                             ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
                             : "bg-rose-500/10 border-rose-500/30 text-rose-400"
@@ -635,19 +635,19 @@ export const WebhookManagerCard: React.FC = () => {
           {/* Summary Badges */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div className="p-3 rounded-lg border border-border bg-secondary/10 flex flex-col">
-              <span className="text-[10px] text-muted-foreground font-mono uppercase">En Cola DLQ</span>
+              <span className="text-[11px] text-muted-foreground font-mono uppercase">En Cola DLQ</span>
               <span className="text-xl font-bold font-mono text-rose-400">{listState.summary.dlq}</span>
             </div>
             <div className="p-3 rounded-lg border border-border bg-secondary/10 flex flex-col">
-              <span className="text-[10px] text-muted-foreground font-mono uppercase">Reintentos Pendientes</span>
+              <span className="text-[11px] text-muted-foreground font-mono uppercase">Reintentos Pendientes</span>
               <span className="text-xl font-bold font-mono text-amber-400">{listState.summary.pending}</span>
             </div>
             <div className="p-3 rounded-lg border border-border bg-secondary/10 flex flex-col">
-              <span className="text-[10px] text-muted-foreground font-mono uppercase">Entregados Exitosos</span>
+              <span className="text-[11px] text-muted-foreground font-mono uppercase">Entregados Exitosos</span>
               <span className="text-xl font-bold font-mono text-emerald-400">{listState.summary.delivered}</span>
             </div>
             <div className="p-3 rounded-lg border border-border bg-secondary/10 flex flex-col">
-              <span className="text-[10px] text-muted-foreground font-mono uppercase">Total Histórico</span>
+              <span className="text-[11px] text-muted-foreground font-mono uppercase">Total Histórico</span>
               <span className="text-xl font-bold font-mono text-foreground">{listState.summary.total}</span>
             </div>
           </div>
@@ -694,11 +694,11 @@ export const WebhookManagerCard: React.FC = () => {
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-mono font-semibold text-foreground">{deliv.event_type}</span>
                       {getDeliveryStatusBadge(deliv.status)}
-                      <span className="text-[10px] font-mono text-muted-foreground">
+                      <span className="text-[11px] font-mono text-muted-foreground">
                         Intentos: {deliv.attempts}/{deliv.max_attempts}
                       </span>
                       {deliv.last_status_code && (
-                        <span className="text-[10px] font-mono text-rose-400">
+                        <span className="text-[11px] font-mono text-rose-400">
                           HTTP {deliv.last_status_code}
                         </span>
                       )}
@@ -709,13 +709,13 @@ export const WebhookManagerCard: React.FC = () => {
                     </div>
 
                     {deliv.last_error && (
-                      <div className="text-[10px] font-mono text-rose-300 truncate max-w-lg">
+                      <div className="text-[11px] font-mono text-rose-300 truncate max-w-lg">
                         Error: {deliv.last_error}
                       </div>
                     )}
 
                     {deliv.next_retry_at && (
-                      <div className="text-[10px] font-mono text-amber-400 flex items-center gap-1">
+                      <div className="text-[11px] font-mono text-amber-400 flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         <span>Próximo reintento: {new Date(deliv.next_retry_at).toLocaleTimeString()}</span>
                       </div>

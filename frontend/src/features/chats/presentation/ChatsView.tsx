@@ -153,7 +153,7 @@ const ChatMediaThumbnail: React.FC<ChatMediaThumbnailProps> = ({
                     <span className="text-sm font-bold text-foreground font-mono">
                       Mensaje #{messageId}
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-primary/10 text-primary border border-primary/20 font-semibold">
+                    <span className="px-2 py-0.5 rounded text-[11px] font-mono uppercase bg-primary/10 text-primary border border-primary/20 font-semibold">
                       Video
                     </span>
                   </div>
@@ -180,7 +180,7 @@ const ChatMediaThumbnail: React.FC<ChatMediaThumbnailProps> = ({
 
                 {text && (
                   <div className="space-y-1">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
                       Texto / Descripción:
                     </span>
                     <p className="text-xs text-foreground bg-secondary/60 p-3 rounded-lg border border-border whitespace-pre-wrap max-h-36 overflow-y-auto">
@@ -227,7 +227,7 @@ const ChatMediaThumbnail: React.FC<ChatMediaThumbnailProps> = ({
           <span className="text-xs font-medium text-foreground">
             {mediaType === "video" ? "Video de Telegram" : "Foto de Telegram"}
           </span>
-          <span className="text-[10px] font-mono text-muted-foreground">
+          <span className="text-[11px] font-mono text-muted-foreground">
             Miniatura no provista por el remitente
           </span>
         </div>
@@ -255,7 +255,7 @@ const ChatMediaThumbnail: React.FC<ChatMediaThumbnailProps> = ({
       )}
 
       {/* Type badge overlay */}
-      <div className="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/70 backdrop-blur-md text-[10px] font-mono flex items-center gap-1.5 text-white border border-white/10 shadow-sm pointer-events-none">
+      <div className="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/70 backdrop-blur-md text-[11px] font-mono flex items-center gap-1.5 text-white border border-white/10 shadow-sm pointer-events-none">
         {mediaType === "video" ? (
           <>
             <FileVideo className="w-3 h-3 text-cyan-400" />
@@ -321,7 +321,7 @@ const ChatMediaThumbnail: React.FC<ChatMediaThumbnailProps> = ({
                   <span className="text-sm font-bold text-foreground font-mono">
                     Mensaje #{messageId}
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-primary/10 text-primary border border-primary/20 font-semibold">
+                  <span className="px-2 py-0.5 rounded text-[11px] font-mono uppercase bg-primary/10 text-primary border border-primary/20 font-semibold">
                     {mediaType}
                   </span>
                 </div>
@@ -356,7 +356,7 @@ const ChatMediaThumbnail: React.FC<ChatMediaThumbnailProps> = ({
 
               {text && (
                 <div className="space-y-1">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
                     Texto / Descripción:
                   </span>
                   <p className="text-xs text-foreground bg-secondary/60 p-3 rounded-lg border border-border whitespace-pre-wrap max-h-36 overflow-y-auto">
@@ -1564,7 +1564,7 @@ export const ChatsView: React.FC = () => {
                           <span className="text-xs font-semibold text-foreground truncate flex-1 min-w-0">
                             {chat.title || "Sin título"}
                           </span>
-                          <span className="text-[9px] text-muted-foreground font-mono shrink-0 ml-1">
+                          <span className="text-[11px] text-muted-foreground font-mono shrink-0 ml-1">
                             {chat.last_message_date}
                           </span>
                         </div>
@@ -1573,31 +1573,31 @@ export const ChatsView: React.FC = () => {
                             {chat.last_message || "Sin mensajes"}
                           </p>
                           {chat.unread_count > 0 && (
-                            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-primary text-primary-foreground font-bold shrink-0">
+                            <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-primary text-primary-foreground font-bold shrink-0">
                               {chat.unread_count}
                             </span>
                           )}
                         </div>
                         <div className="mt-0.5 flex items-center justify-between gap-1">
                           <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-                            <div className="flex items-center gap-1 text-[9px] text-muted-foreground font-mono uppercase shrink-0">
+                            <div className="flex items-center gap-1 text-[11px] text-muted-foreground font-mono uppercase shrink-0">
                               {getChatIcon(chat.type)}
                               <span>{chat.type}</span>
                             </div>
                             {chat.is_creator && (
-                              <span className="px-1.5 py-0.5 rounded text-[8px] font-mono font-semibold bg-amber-500/15 text-amber-500 dark:text-amber-300 border border-amber-500/30 flex items-center gap-1 shrink-0">
+                              <span className="px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-500 dark:text-amber-300 border border-amber-500/30 flex items-center gap-1 shrink-0">
                                 <Crown className="w-2.5 h-2.5 shrink-0" />
                                 <span>{chat.type === "channel" ? "Canal Propio" : "Grupo Propio"}</span>
                               </span>
                             )}
                             {!chat.is_creator && chat.is_admin && (
-                              <span className="px-1.5 py-0.5 rounded text-[8px] font-mono font-semibold bg-primary/15 text-primary border border-primary/30 shrink-0">
+                              <span className="px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-primary/15 text-primary border border-primary/30 shrink-0">
                                 Admin
                               </span>
                             )}
                           </div>
                           {chat.can_post === false && (
-                            <span className="px-1.5 py-0.2 rounded text-[8px] font-mono font-medium bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 shrink-0">
+                            <span className="px-1.5 py-0.2 rounded text-[11px] font-mono font-medium bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 shrink-0">
                               Solo Lectura
                             </span>
                           )}
@@ -1633,7 +1633,7 @@ export const ChatsView: React.FC = () => {
           </div>
 
           {/* Aside Footer info (shrink-0) */}
-          <div className="p-2 px-3 border-t border-border text-[10px] text-muted-foreground font-mono flex items-center justify-between shrink-0 bg-secondary/30">
+          <div className="p-2 px-3 border-t border-border text-[11px] text-muted-foreground font-mono flex items-center justify-between shrink-0 bg-secondary/30">
             <span>{filteredChats.length} conversaciones</span>
             <button
               type="button"
@@ -1687,22 +1687,22 @@ export const ChatsView: React.FC = () => {
                         {/* Presence / Member Count / Subscriber Count */}
                         {activeChat.type === "user" ? (
                           activeChat.is_online ? (
-                            <span className="text-[9px] text-emerald-400 font-mono flex items-center gap-1 shrink-0">
+                            <span className="text-[11px] text-emerald-400 font-mono flex items-center gap-1 shrink-0">
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
                               En línea
                             </span>
                           ) : (
-                            <span className="text-[9px] text-muted-foreground font-mono truncate">
+                            <span className="text-[11px] text-muted-foreground font-mono truncate">
                               {activeChat.status_text || "Desconectado"}
                             </span>
                           )
                         ) : activeChat.type === "channel" ? (
-                          <span className="text-[9px] text-muted-foreground font-mono flex items-center gap-1 truncate">
+                          <span className="text-[11px] text-muted-foreground font-mono flex items-center gap-1 truncate">
                             <Radio className="w-2.5 h-2.5 text-primary shrink-0" />
                             <span className="truncate">{activeChat.status_text || "Canal"}</span>
                           </span>
                         ) : (
-                          <span className="text-[9px] text-muted-foreground font-mono flex items-center gap-1 truncate">
+                          <span className="text-[11px] text-muted-foreground font-mono flex items-center gap-1 truncate">
                             <Users className="w-2.5 h-2.5 text-primary shrink-0" />
                             <span className="truncate">{activeChat.status_text || "Grupo"}</span>
                           </span>
@@ -1712,7 +1712,7 @@ export const ChatsView: React.FC = () => {
                         {activeChat.is_creator && (
                           <Badge
                             variant="outline"
-                            className="hidden sm:inline-flex text-[9px] font-mono px-1.5 py-0.2 rounded border-amber-500/35 text-amber-400 bg-amber-500/10 items-center gap-1 font-semibold shrink-0"
+                            className="hidden sm:inline-flex text-[11px] font-mono px-1.5 py-0.2 rounded border-amber-500/35 text-amber-400 bg-amber-500/10 items-center gap-1 font-semibold shrink-0"
                           >
                             <Crown className="w-2.5 h-2.5" />
                             <span>{activeChat.type === "channel" ? "Canal Propio" : "Grupo Propio"}</span>
@@ -1721,7 +1721,7 @@ export const ChatsView: React.FC = () => {
                         {!activeChat.is_creator && activeChat.is_admin && (
                           <Badge
                             variant="outline"
-                            className="hidden sm:inline-flex text-[9px] font-mono px-1.5 py-0.2 rounded border-primary/35 text-primary bg-primary/10 items-center gap-1 font-semibold shrink-0"
+                            className="hidden sm:inline-flex text-[11px] font-mono px-1.5 py-0.2 rounded border-primary/35 text-primary bg-primary/10 items-center gap-1 font-semibold shrink-0"
                           >
                             Admin
                           </Badge>
@@ -1729,12 +1729,12 @@ export const ChatsView: React.FC = () => {
 
                         {/* Permissions Badge (Tablets & Desktop) */}
                         {activeChat.can_post === false ? (
-                          <span className="hidden sm:inline-flex text-[9px] text-amber-400 font-mono items-center gap-1 px-1.5 py-0.2 rounded bg-amber-500/15 border border-amber-500/30 shrink-0">
+                          <span className="hidden sm:inline-flex text-[11px] text-amber-400 font-mono items-center gap-1 px-1.5 py-0.2 rounded bg-amber-500/15 border border-amber-500/30 shrink-0">
                             <Lock className="w-2.5 h-2.5" />
                             Solo Lectura
                           </span>
                         ) : (
-                          <span className="hidden sm:inline-flex text-[9px] text-cyan-400 font-mono items-center gap-1 px-1.5 py-0.2 rounded bg-cyan-500/10 border border-cyan-500/20 shrink-0">
+                          <span className="hidden sm:inline-flex text-[11px] text-cyan-400 font-mono items-center gap-1 px-1.5 py-0.2 rounded bg-cyan-500/10 border border-cyan-500/20 shrink-0">
                             <Check className="w-2.5 h-2.5" />
                             Envío Habilitado
                           </span>
@@ -1750,7 +1750,7 @@ export const ChatsView: React.FC = () => {
                                 showUserVipPopover: !s.showUserVipPopover,
                               }));
                             }}
-                            className="hidden sm:inline-flex text-[9px] text-primary font-mono items-center gap-1 px-1.5 py-0.2 rounded bg-primary/15 border border-primary/30 hover:bg-primary/25 transition-colors font-semibold cursor-pointer shrink-0"
+                            className="hidden sm:inline-flex text-[11px] text-primary font-mono items-center gap-1 px-1.5 py-0.2 rounded bg-primary/15 border border-primary/30 hover:bg-primary/25 transition-colors font-semibold cursor-pointer shrink-0"
                             title="Click para ver los canales/grupos VIP asociados a este usuario"
                           >
                             <Key className="w-2.5 h-2.5 text-primary" />
@@ -2093,7 +2093,7 @@ export const ChatsView: React.FC = () => {
                         {viewState.pinnedMessage.media_type && viewState.pinnedMessage.media_type !== "text" && (
                           <Badge
                             variant="outline"
-                            className="text-[9px] px-1 py-0 h-3.5 border-cyan-500/40 text-cyan-300 bg-cyan-950/40 uppercase font-mono"
+                            className="text-[11px] px-1 py-0 h-3.5 border-cyan-500/40 text-cyan-300 bg-cyan-950/40 uppercase font-mono"
                           >
                             {viewState.pinnedMessage.media_type}
                           </Badge>
@@ -2168,14 +2168,14 @@ export const ChatsView: React.FC = () => {
                   hasMoreOlderMessages[activeChat.id] === false &&
                   activeMessages.length > 0 && (
                     <div className="text-center my-2 shrink-0">
-                      <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-slate-900/60 border border-slate-800 text-slate-500">
+                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-slate-900/60 border border-slate-800 text-slate-500">
                         Inicio del historial de la conversación
                       </span>
                     </div>
                   )}
 
                 <div className="text-center my-1 shrink-0">
-                  <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-white/5 text-zinc-400">
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-white/5 text-zinc-400">
                     Cifrado y transmitido a través de Telegram MTProto
                   </span>
                 </div>
@@ -2212,7 +2212,7 @@ export const ChatsView: React.FC = () => {
                             className="flex items-center justify-center my-3 gap-3 shrink-0"
                           >
                             <div className="flex-1 border-t border-cyan-500/30" />
-                            <span className="px-3 py-0.5 text-[10px] font-mono font-medium text-cyan-300 bg-cyan-950/80 border border-cyan-500/40 rounded-full shadow-md flex items-center gap-1.5">
+                            <span className="px-3 py-0.5 text-[11px] font-mono font-medium text-cyan-300 bg-cyan-950/80 border border-cyan-500/40 rounded-full shadow-md flex items-center gap-1.5">
                               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
                               Mensajes no leídos
                             </span>
@@ -2544,7 +2544,7 @@ export const ChatsView: React.FC = () => {
                   >
                     <ChevronDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
                     {activeChat.unread_count > 0 && (
-                      <span className="px-1.5 py-0.2 rounded-full text-[9px] font-mono font-bold bg-primary text-primary-foreground">
+                      <span className="px-1.5 py-0.2 rounded-full text-[11px] font-mono font-bold bg-primary text-primary-foreground">
                         {activeChat.unread_count}
                       </span>
                     )}
@@ -2575,7 +2575,7 @@ export const ChatsView: React.FC = () => {
                     )}
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-foreground truncate">{selectedFile.name}</p>
-                      <p className="text-[10px] text-muted-foreground font-mono">
+                      <p className="text-[11px] text-muted-foreground font-mono">
                         {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB • {selectedFile.type || "Archivo local"}
                       </p>
                     </div>
@@ -2712,12 +2712,12 @@ export const ChatsView: React.FC = () => {
                   <div className="font-semibold text-foreground text-xs leading-none">
                     {activeChat.title}
                   </div>
-                  <div className="text-[10px] text-muted-foreground mt-0.5 font-mono">
+                  <div className="text-[11px] text-muted-foreground mt-0.5 font-mono">
                     {activeChat.username ? `@${activeChat.username}` : `ID: ${activeChat.id}`}
                   </div>
                 </div>
               </div>
-              <Badge variant="outline" className="text-[10px] bg-background">
+              <Badge variant="outline" className="text-[11px] bg-background">
                 Chat Activo
               </Badge>
             </div>
@@ -2803,7 +2803,7 @@ export const ChatsView: React.FC = () => {
                   <span className="font-semibold text-[11px] flex items-center gap-1">
                     <Key className="w-3 h-3 text-primary" /> Pase VIP (Recomendado)
                   </span>
-                  <span className="text-[10px] text-muted-foreground leading-tight">
+                  <span className="text-[11px] text-muted-foreground leading-tight">
                     Enlace efímero con aprobación y temporizador
                   </span>
                 </button>
@@ -2826,7 +2826,7 @@ export const ChatsView: React.FC = () => {
                   <span className="font-semibold text-[11px] flex items-center gap-1">
                     <UserPlus className="w-3 h-3 text-cyan-400" /> Ingreso Directo
                   </span>
-                  <span className="text-[10px] text-muted-foreground leading-tight">
+                  <span className="text-[11px] text-muted-foreground leading-tight">
                     Agrega al usuario inmediatamente vía MTProto
                   </span>
                 </button>
@@ -2906,25 +2906,25 @@ export const ChatsView: React.FC = () => {
                       {ch?.title || `Canal ${m.channel_id}`}
                     </span>
                     {m.status === "ACTIVE" ? (
-                      <Badge variant="outline" className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-[10px]">
+                      <Badge variant="outline" className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-[11px]">
                         Activo
                       </Badge>
                     ) : m.status === "INVITED" ? (
-                      <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30 text-[10px]">
+                      <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30 text-[11px]">
                         Invitación Enviada
                       </Badge>
                     ) : (
-                      <Badge variant="outline" className="bg-amber-500/10 text-amber-400 border-amber-500/30 text-[10px]">
+                      <Badge variant="outline" className="bg-amber-500/10 text-amber-400 border-amber-500/30 text-[11px]">
                         {m.status}
                       </Badge>
                     )}
                   </div>
                   {m.invite_link && (
-                    <div className="flex items-center gap-1 font-mono text-[10px] text-muted-foreground">
+                    <div className="flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
                       <span className="truncate flex-1 select-all">{m.invite_link}</span>
                     </div>
                   )}
-                  <div className="text-[10px] text-muted-foreground font-mono flex justify-between">
+                  <div className="text-[11px] text-muted-foreground font-mono flex justify-between">
                     <span>Vence: {new Date(m.expires_at).toLocaleDateString()}</span>
                     {m.joined_at && <span>Unido: {new Date(m.joined_at).toLocaleDateString()}</span>}
                   </div>
@@ -3039,11 +3039,11 @@ export const ChatsView: React.FC = () => {
                 <span className="text-xs sm:text-sm font-bold text-white font-mono tracking-wide truncate">
                   <span className="hidden sm:inline">Mensaje </span>#{viewState.previewModalMsg.id}
                 </span>
-                <span className="px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-mono uppercase bg-primary/20 text-primary border border-primary/30 font-semibold whitespace-nowrap shrink-0">
+                <span className="px-1.5 sm:px-2 py-0.5 rounded text-[11px] sm:text-[11px] font-mono uppercase bg-primary/20 text-primary border border-primary/30 font-semibold whitespace-nowrap shrink-0">
                   {viewState.previewModalMsg.media_type || "Media"}
                 </span>
                 {previewIndex >= 0 && (
-                  <span className="text-[10px] sm:text-xs font-mono text-zinc-300 bg-white/10 px-2 sm:px-2.5 py-0.5 rounded-full border border-white/15 whitespace-nowrap shrink-0">
+                  <span className="text-[11px] sm:text-xs font-mono text-zinc-300 bg-white/10 px-2 sm:px-2.5 py-0.5 rounded-full border border-white/15 whitespace-nowrap shrink-0">
                     {previewIndex + 1} / {previewableMessages.length}
                   </span>
                 )}
@@ -3177,15 +3177,15 @@ export const ChatsView: React.FC = () => {
                 {/* Metadata Row: Date & Shortcuts */}
                 <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
                   {viewState.previewModalMsg.date ? (
-                    <span className="text-zinc-400 font-mono text-[10px] sm:text-[11px]">
+                    <span className="text-zinc-400 font-mono text-[11px] sm:text-[11px]">
                       {viewState.previewModalMsg.date}
                     </span>
                   ) : (
-                    <span className="text-[10px] text-zinc-500 italic font-mono">
+                    <span className="text-[11px] text-zinc-500 italic font-mono">
                       Multimedia sin texto
                     </span>
                   )}
-                  <span className="hidden sm:inline-block text-[10px] text-zinc-500 bg-white/5 px-2 py-0.5 rounded border border-white/10">
+                  <span className="hidden sm:inline-block text-[11px] text-zinc-500 bg-white/5 px-2 py-0.5 rounded border border-white/10">
                     ← → Navegar | Esc Salir
                   </span>
                 </div>

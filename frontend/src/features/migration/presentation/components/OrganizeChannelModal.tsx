@@ -241,7 +241,7 @@ export const OrganizeChannelModal: React.FC<OrganizeChannelModalProps> = ({
               <div>
                 <DialogTitle className="text-sm font-semibold text-foreground flex items-center gap-2">
                   <span>Organizar Contenido del Canal</span>
-                  <Badge variant="outline" className="border-cyan-500/30 text-cyan-300 bg-cyan-500/10 text-[10px] font-mono">
+                  <Badge variant="outline" className="border-cyan-500/30 text-cyan-300 bg-cyan-500/10 text-[11px] font-mono">
                     {count} seleccionados
                   </Badge>
                 </DialogTitle>
@@ -289,7 +289,7 @@ export const OrganizeChannelModal: React.FC<OrganizeChannelModalProps> = ({
               <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
               {count} elementos en selección:
             </span>
-            <div className="flex items-center gap-1.5 font-mono text-[10px]">
+            <div className="flex items-center gap-1.5 font-mono text-[11px]">
               {selectedMessages.slice(0, 4).map((m) => (
                 <span key={m.id} className="px-1.5 py-0.5 rounded bg-secondary/60 border border-border text-foreground">
                   #{m.id}
@@ -325,7 +325,7 @@ export const OrganizeChannelModal: React.FC<OrganizeChannelModalProps> = ({
                       onClick={() => setFormState((prev) => ({ ...prev, tagMode: m.id as any }))}
                     >
                       <span className="font-medium text-xs block">{m.label}</span>
-                      <span className="text-[10px] text-muted-foreground block mt-0.5">{m.desc}</span>
+                      <span className="text-[11px] text-muted-foreground block mt-0.5">{m.desc}</span>
                     </OptionCard>
                   ))}
                 </div>
@@ -348,7 +348,7 @@ export const OrganizeChannelModal: React.FC<OrganizeChannelModalProps> = ({
 
                 {/* Quick Presets */}
                 <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                  <span className="text-[10px] text-muted-foreground mr-1">Atajos:</span>
+                  <span className="text-[11px] text-muted-foreground mr-1">Atajos:</span>
                   {["#ejemplo1", "#temporada1", "#pack", "#destacado", "#curso"].map((t) => (
                     <Button
                       key={t}
@@ -356,7 +356,7 @@ export const OrganizeChannelModal: React.FC<OrganizeChannelModalProps> = ({
                       variant="outline"
                       size="sm"
                       onClick={() => addTagPreset(t)}
-                      className="h-6 px-2 text-[10px] font-mono hover:text-cyan-300 hover:border-cyan-500/30"
+                      className="h-6 px-2 text-[11px] font-mono hover:text-cyan-300 hover:border-cyan-500/30"
                     >
                       {t}
                     </Button>
@@ -444,7 +444,7 @@ export const OrganizeChannelModal: React.FC<OrganizeChannelModalProps> = ({
                 />
 
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-[10px] text-muted-foreground mr-1">Atajos:</span>
+                  <span className="text-[11px] text-muted-foreground mr-1">Atajos:</span>
                   {["#ejemplo1", "#pack", "#galeria", "#destacado"].map((t) => (
                     <Button
                       key={t}
@@ -452,7 +452,7 @@ export const OrganizeChannelModal: React.FC<OrganizeChannelModalProps> = ({
                       variant="outline"
                       size="sm"
                       onClick={() => addTagPreset(t)}
-                      className="h-6 px-2 text-[10px] font-mono hover:text-cyan-300 hover:border-cyan-500/30"
+                      className="h-6 px-2 text-[11px] font-mono hover:text-cyan-300 hover:border-cyan-500/30"
                     >
                       {t}
                     </Button>
@@ -468,7 +468,7 @@ export const OrganizeChannelModal: React.FC<OrganizeChannelModalProps> = ({
                     <span className="font-semibold text-foreground">Programar Publicación</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono text-muted-foreground">
+                    <span className="text-[11px] font-mono text-muted-foreground">
                       {formState.isScheduled ? "Programado" : "Publicar Ya"}
                     </span>
                     <Switch

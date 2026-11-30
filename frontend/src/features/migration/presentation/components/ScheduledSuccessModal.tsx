@@ -80,7 +80,7 @@ export const ScheduledSuccessModal: React.FC<ScheduledSuccessModalProps> = ({
                 </DialogTitle>
                 <Badge
                   variant="outline"
-                  className="bg-cyan-500/10 text-cyan-400 border-cyan-500/30 text-[10px] px-1.5 py-0 font-mono"
+                  className="bg-cyan-500/10 text-cyan-400 border-cyan-500/30 text-[11px] px-1.5 py-0 font-mono"
                 >
                   SCHEDULED
                 </Badge>
@@ -133,7 +133,7 @@ export const ScheduledSuccessModal: React.FC<ScheduledSuccessModalProps> = ({
             <Button variant="ghost"
               type="button"
               onClick={handleCopyJobId}
-              className="h-auto hover:bg-transparent flex items-center gap-1 font-mono text-[10px] text-muted-foreground hover:text-foreground bg-card px-2 py-0.5 rounded border border-border"
+              className="h-auto hover:bg-transparent flex items-center gap-1 font-mono text-[11px] text-muted-foreground hover:text-foreground bg-card px-2 py-0.5 rounded border border-border"
               title="Copiar ID de la tarea"
             >
               <span className="truncate max-w-[150px]">{jobId}</span>

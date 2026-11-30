@@ -41,7 +41,7 @@ export const TerminalLog: React.FC = () => {
           </span>
           <span
             aria-label={`${logs.length} eventos registrados`}
-            className="text-[9px] bg-secondary text-muted-foreground px-1.5 py-0.5 rounded font-mono border border-border"
+            className="text-[11px] bg-secondary text-muted-foreground px-1.5 py-0.5 rounded font-mono border border-border"
           >
             {logs.length} eventos
           </span>

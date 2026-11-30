@@ -219,7 +219,7 @@ export const BillingPlansView: React.FC = () => {
             )}
           >
             Facturación Anual
-            <span className="bg-primary/20 text-primary text-[10px] px-1.5 py-0.5 rounded-full font-bold">
+            <span className="bg-primary/20 text-primary text-[11px] px-1.5 py-0.5 rounded-full font-bold">
               -20% OFF
             </span>
           </Button>
@@ -244,7 +244,7 @@ export const BillingPlansView: React.FC = () => {
               )}
             >
               {plan.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1 shadow-sm">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-[11px] font-bold px-3 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1 shadow-sm">
                   <Sparkles className="w-3 h-3" />
                   Recomendado
                 </div>
@@ -254,7 +254,7 @@ export const BillingPlansView: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <h3 className="text-base font-bold text-foreground">{plan.name}</h3>
                   {isCurrent && (
-                    <span className="bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 text-[10px] font-semibold px-2 py-0.5 rounded-full border border-emerald-500/30">
+                    <span className="bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 text-[11px] font-semibold px-2 py-0.5 rounded-full border border-emerald-500/30">
                       Plan Actual
                     </span>
                   )}

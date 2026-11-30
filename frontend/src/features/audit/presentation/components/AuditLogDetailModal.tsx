@@ -130,7 +130,7 @@ export const AuditLogDetailModal: React.FC<AuditLogDetailModalProps> = ({
           {/* Metadata Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 p-3 rounded-lg bg-secondary/50 border border-border text-xs">
             <div className="space-y-0.5">
-              <span className="text-[10px] text-muted-foreground uppercase font-mono flex items-center gap-1">
+              <span className="text-[11px] text-muted-foreground uppercase font-mono flex items-center gap-1">
                 <User className="w-3 h-3 text-primary" /> Usuario Responsable
               </span>
               <p className="font-medium text-foreground truncate">
@@ -139,21 +139,21 @@ export const AuditLogDetailModal: React.FC<AuditLogDetailModalProps> = ({
             </div>
 
             <div className="space-y-0.5">
-              <span className="text-[10px] text-muted-foreground uppercase font-mono flex items-center gap-1">
+              <span className="text-[11px] text-muted-foreground uppercase font-mono flex items-center gap-1">
                 <Globe className="w-3 h-3 text-emerald-500 dark:text-emerald-400" /> IP de Origen
               </span>
               <p className="font-mono text-foreground">{log.ip_address || "127.0.0.1"}</p>
             </div>
 
             <div className="space-y-0.5 col-span-2 sm:col-span-1">
-              <span className="text-[10px] text-muted-foreground uppercase font-mono flex items-center gap-1">
+              <span className="text-[11px] text-muted-foreground uppercase font-mono flex items-center gap-1">
                 <Clock className="w-3 h-3 text-amber-500 dark:text-amber-400" /> Fecha y Hora
               </span>
               <p className="text-foreground text-xs font-mono">{formatDate(log.created_at)}</p>
             </div>
 
             <div className="space-y-0.5 col-span-2 sm:col-span-3 pt-2 border-t border-border">
-              <span className="text-[10px] text-muted-foreground uppercase font-mono flex items-center gap-1">
+              <span className="text-[11px] text-muted-foreground uppercase font-mono flex items-center gap-1">
                 <Server className="w-3 h-3 text-purple-500 dark:text-purple-400" /> Recurso Afectado
               </span>
               <p className="font-mono text-primary text-xs break-all">{log.resource || "N/A"}</p>
@@ -186,7 +186,7 @@ export const AuditLogDetailModal: React.FC<AuditLogDetailModalProps> = ({
                 <div className="pt-2 border-t border-amber-500/15 flex items-center justify-between">
                   <span className="text-muted-foreground">Estado del Auto-Sync:</span>
                   <span
-                    className={`font-mono px-2 py-0.5 rounded text-[10px] font-semibold ${
+                    className={`font-mono px-2 py-0.5 rounded text-[11px] font-semibold ${
                       details.is_active
                         ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
                         : "bg-secondary text-muted-foreground"

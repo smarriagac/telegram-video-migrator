@@ -213,7 +213,7 @@ export const BigMediaUploadModal: React.FC<Props> = ({
               <DialogTitle className="text-base font-semibold text-foreground flex items-center gap-2">
                 Subida Chonkeada Resumible (&gt;2GB MTProto)
                 {isMegaFile && (
-                  <Badge variant="outline" className="text-[10px] bg-purple-500/10 text-purple-400 border-purple-500/30">
+                  <Badge variant="outline" className="text-[11px] bg-purple-500/10 text-purple-400 border-purple-500/30">
                     MTProto BigFile
                   </Badge>
                 )}
@@ -302,7 +302,7 @@ export const BigMediaUploadModal: React.FC<Props> = ({
                         {formatBytes(formState.file.size)}
                       </span>
                       {isBigFile && (
-                        <Badge variant="secondary" className="text-[9px] px-1.5 py-0 h-4">
+                        <Badge variant="secondary" className="text-[11px] px-1.5 py-0 h-4">
                           Chunking 5MB
                         </Badge>
                       )}
@@ -367,13 +367,13 @@ export const BigMediaUploadModal: React.FC<Props> = ({
             {/* Telemetry Grid */}
             <div className="grid grid-cols-3 gap-2 text-[11px] pt-1">
               <div className="p-2 rounded bg-background/60 border border-border/50 text-center">
-                <span className="text-muted-foreground block text-[10px]">Velocidad</span>
+                <span className="text-muted-foreground block text-[11px]">Velocidad</span>
                 <span className="font-mono font-semibold text-foreground">
                   {pipelineState.progress?.speedMbps ?? 0} Mbps
                 </span>
               </div>
               <div className="p-2 rounded bg-background/60 border border-border/50 text-center">
-                <span className="text-muted-foreground block text-[10px]">Tiempo Restante</span>
+                <span className="text-muted-foreground block text-[11px]">Tiempo Restante</span>
                 <span className="font-mono font-semibold text-foreground">
                   {pipelineState.progress?.etaSeconds
                     ? `${Math.floor(pipelineState.progress.etaSeconds / 60)}m ${pipelineState.progress.etaSeconds % 60}s`
@@ -381,7 +381,7 @@ export const BigMediaUploadModal: React.FC<Props> = ({
                 </span>
               </div>
               <div className="p-2 rounded bg-background/60 border border-border/50 text-center">
-                <span className="text-muted-foreground block text-[10px]">Bloques 5MB</span>
+                <span className="text-muted-foreground block text-[11px]">Bloques 5MB</span>
                 <span className="font-mono font-semibold text-foreground">
                   {pipelineState.progress?.currentChunk ?? 0} / {pipelineState.progress?.totalChunks ?? 0}
                 </span>

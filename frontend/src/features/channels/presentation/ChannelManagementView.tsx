@@ -524,7 +524,7 @@ export const ChannelManagementView: React.FC = () => {
         badge={
           <Badge
             variant="outline"
-            className="text-[10px] font-mono bg-cyan-500/15 text-cyan-500 dark:text-cyan-400 border-cyan-500/30"
+            className="text-[11px] font-mono bg-cyan-500/15 text-cyan-500 dark:text-cyan-400 border-cyan-500/30"
           >
             {adminChannels.length} Canales Propios Administrados
           </Badge>
@@ -625,7 +625,7 @@ export const ChannelManagementView: React.FC = () => {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5 shrink-0">
         <Card className="border-border bg-card shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between p-2.5 sm:p-3 pb-1">
-            <CardTitle className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold truncate">
+            <CardTitle className="text-[11px] sm:text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-semibold truncate">
               Canales y Grupos Propios
             </CardTitle>
             <Tv className="w-3.5 h-3.5 text-primary shrink-0" />
@@ -638,7 +638,7 @@ export const ChannelManagementView: React.FC = () => {
                 {adminChannels.length}
               </div>
             )}
-            <p className="text-[10px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">
+            <p className="text-[11px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">
               Con permisos de administración
             </p>
           </CardContent>
@@ -655,7 +655,7 @@ export const ChannelManagementView: React.FC = () => {
           }}
         >
           <CardHeader className="flex flex-row items-center justify-between p-2.5 sm:p-3 pb-1">
-            <CardTitle className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold truncate">
+            <CardTitle className="text-[11px] sm:text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-semibold truncate">
               Solicitudes por Aprobar
             </CardTitle>
             <Inbox
@@ -682,7 +682,7 @@ export const ChannelManagementView: React.FC = () => {
                 {pendingRequestsCount}
               </div>
             )}
-            <p className="text-[10px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">
+            <p className="text-[11px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">
               {pendingRequestsCount > 0
                 ? "Click para revisar y admitir"
                 : "Sin solicitudes pendientes"}
@@ -692,7 +692,7 @@ export const ChannelManagementView: React.FC = () => {
 
         <Card className="border-border bg-card shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between p-2.5 sm:p-3 pb-1">
-            <CardTitle className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold truncate">
+            <CardTitle className="text-[11px] sm:text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-semibold truncate">
               Pases VIP Activos
             </CardTitle>
             <ShieldCheck className="w-3.5 h-3.5 text-primary shrink-0" />
@@ -705,7 +705,7 @@ export const ChannelManagementView: React.FC = () => {
                 {activeVipCount}
               </div>
             )}
-            <p className="text-[10px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">
+            <p className="text-[11px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">
               Membresías vigentes
             </p>
           </CardContent>
@@ -713,7 +713,7 @@ export const ChannelManagementView: React.FC = () => {
 
         <Card className="border-border bg-card shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between p-2.5 sm:p-3 pb-1">
-            <CardTitle className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold truncate">
+            <CardTitle className="text-[11px] sm:text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-semibold truncate">
               Vencidos / Auto-Kick
             </CardTitle>
             <Clock className="w-3.5 h-3.5 text-destructive shrink-0" />
@@ -726,7 +726,7 @@ export const ChannelManagementView: React.FC = () => {
                 {expiredVipCount}
               </div>
             )}
-            <p className="text-[10px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">
+            <p className="text-[11px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">
               Listos para expulsión
             </p>
           </CardContent>
@@ -940,11 +940,11 @@ export const ChannelManagementView: React.FC = () => {
             <Table>
               <TableHeader className="bg-muted/40 sticky top-0 z-10">
                 <TableRow className="border-b border-border">
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase">Canal Destino</TableHead>
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase">Usuario Solicitante</TableHead>
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase">Fecha de Solicitud</TableHead>
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase">Duración a Conceder</TableHead>
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase text-right">
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase">Canal Destino</TableHead>
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase">Usuario Solicitante</TableHead>
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase">Fecha de Solicitud</TableHead>
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase">Duración a Conceder</TableHead>
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase text-right">
                     Decisión del Admin
                   </TableHead>
                 </TableRow>
@@ -998,9 +998,9 @@ export const ChannelManagementView: React.FC = () => {
                                   @{req.username}
                                 </span>
                               ) : (
-                                <span className="text-muted-foreground text-[10px]">Sin @alias</span>
+                                <span className="text-muted-foreground text-[11px]">Sin @alias</span>
                               )}
-                              <span className="text-[10px] text-muted-foreground font-mono">
+                              <span className="text-[11px] text-muted-foreground font-mono">
                                 [UID: {req.user_id}]
                               </span>
                             </div>
@@ -1089,13 +1089,13 @@ export const ChannelManagementView: React.FC = () => {
                       title="Seleccionar miembros elegibles de esta página"
                     />
                   </TableHead>
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase">Canal Destino</TableHead>
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase">Usuario VIP</TableHead>
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase">Enlace de Acceso</TableHead>
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase">Estado</TableHead>
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase">Fecha de Ingreso</TableHead>
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase">Fecha de Expiración</TableHead>
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase text-right">Acciones</TableHead>
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase">Canal Destino</TableHead>
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase">Usuario VIP</TableHead>
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase">Enlace de Acceso</TableHead>
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase">Estado</TableHead>
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase">Fecha de Ingreso</TableHead>
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase">Fecha de Expiración</TableHead>
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase text-right">Acciones</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -1148,7 +1148,7 @@ export const ChannelManagementView: React.FC = () => {
                             {member.telegram_username ? `@${member.telegram_username}` : "Pendiente de ingreso"}
                           </span>
                           {member.telegram_user_id && (
-                            <span className="text-[10px] text-muted-foreground font-mono">
+                            <span className="text-[11px] text-muted-foreground font-mono">
                               UID: {member.telegram_user_id}
                             </span>
                           )}
@@ -1180,7 +1180,7 @@ export const ChannelManagementView: React.FC = () => {
                         {member.status === "ACTIVE" && (
                           <Badge
                             variant="outline"
-                            className="bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border-emerald-500/30 text-[10px]"
+                            className="bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border-emerald-500/30 text-[11px]"
                           >
                             Activo
                           </Badge>
@@ -1188,7 +1188,7 @@ export const ChannelManagementView: React.FC = () => {
                         {member.status === "INVITED" && (
                           <Badge
                             variant="outline"
-                            className="bg-primary/10 text-primary border-primary/30 text-[10px]"
+                            className="bg-primary/10 text-primary border-primary/30 text-[11px]"
                           >
                             Invitado (Por aprobar)
                           </Badge>
@@ -1196,7 +1196,7 @@ export const ChannelManagementView: React.FC = () => {
                         {member.status === "EXPIRED" && (
                           <Badge
                             variant="outline"
-                            className="bg-amber-500/10 text-amber-500 dark:text-amber-400 border-amber-500/30 text-[10px]"
+                            className="bg-amber-500/10 text-amber-500 dark:text-amber-400 border-amber-500/30 text-[11px]"
                           >
                             Vencido
                           </Badge>
@@ -1205,13 +1205,13 @@ export const ChannelManagementView: React.FC = () => {
                           <div className="flex flex-col gap-0.5">
                             <Badge
                               variant="outline"
-                              className="bg-destructive/10 text-destructive border-destructive/30 text-[10px] w-fit"
+                              className="bg-destructive/10 text-destructive border-destructive/30 text-[11px] w-fit"
                             >
                               Expulsado
                             </Badge>
                             {member.kick_reason && (
                               <span
-                                className="text-[10px] text-muted-foreground truncate max-w-[150px]"
+                                className="text-[11px] text-muted-foreground truncate max-w-[150px]"
                                 title={`Motivo: ${member.kick_reason}`}
                               >
                                 {member.kick_reason}
@@ -1250,7 +1250,7 @@ export const ChannelManagementView: React.FC = () => {
                         ) : member.status === "KICKED" ? (
                           <Badge
                             variant="outline"
-                            className="text-[10px] text-destructive border-destructive/20 bg-destructive/5 font-mono"
+                            className="text-[11px] text-destructive border-destructive/20 bg-destructive/5 font-mono"
                           >
                             Expulsado
                           </Badge>
@@ -1268,11 +1268,11 @@ export const ChannelManagementView: React.FC = () => {
             <Table>
               <TableHeader className="bg-muted/40 sticky top-0 z-10">
                 <TableRow className="border-b border-border">
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase">Canal / Comunidad</TableHead>
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase">Cuenta MTProto</TableHead>
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase">Permisos de Publicación</TableHead>
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase">Estado</TableHead>
-                  <TableHead className="py-2.5 px-4 font-mono text-[10px] uppercase text-right">Acciones Directas</TableHead>
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase">Canal / Comunidad</TableHead>
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase">Cuenta MTProto</TableHead>
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase">Permisos de Publicación</TableHead>
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase">Estado</TableHead>
+                  <TableHead className="py-2.5 px-4 font-mono text-[11px] uppercase text-right">Acciones Directas</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -1320,11 +1320,11 @@ export const ChannelManagementView: React.FC = () => {
                               {channel.title}
                             </span>
                             {channel.type === "supergroup" || channel.type === "group" ? (
-                              <Badge variant="outline" className="text-[9px] px-1.5 py-0 bg-purple-500/10 text-purple-400 border-purple-500/30">
+                              <Badge variant="outline" className="text-[11px] px-1.5 py-0 bg-purple-500/10 text-purple-400 border-purple-500/30">
                                 Grupo
                               </Badge>
                             ) : (
-                              <Badge variant="outline" className="text-[9px] px-1.5 py-0 bg-primary/10 text-primary border-primary/30">
+                              <Badge variant="outline" className="text-[11px] px-1.5 py-0 bg-primary/10 text-primary border-primary/30">
                                 Canal
                               </Badge>
                             )}
@@ -1341,7 +1341,7 @@ export const ChannelManagementView: React.FC = () => {
                                   : "Canal Privado"}
                               </span>
                             )}
-                            <span className="text-[10px] text-muted-foreground font-mono">
+                            <span className="text-[11px] text-muted-foreground font-mono">
                               [ID: {channel.id}]
                             </span>
                           </div>
@@ -1359,7 +1359,7 @@ export const ChannelManagementView: React.FC = () => {
                                       channelMembersModal: channel,
                                     }))
                                   }
-                                  className="h-auto hover:bg-transparent inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/25 hover:bg-cyan-500/20 hover:border-cyan-500/40 transition-all font-medium"
+                                  className="h-auto hover:bg-transparent inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/25 hover:bg-cyan-500/20 hover:border-cyan-500/40 transition-all font-medium"
                                   title="Ver los usuarios que tienen pase o invitación VIP a este canal/grupo"
                                 >
                                   <Users className="w-3 h-3 text-cyan-400" />
@@ -1383,13 +1383,13 @@ export const ChannelManagementView: React.FC = () => {
                         {channel.can_post ? (
                           <Badge
                             variant="outline"
-                            className="bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border-emerald-500/30 text-[10px] gap-1"
+                            className="bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border-emerald-500/30 text-[11px] gap-1"
                           >
                             <Check className="w-3 h-3" />
                             Admin / Puede Publicar
                           </Badge>
                         ) : (
-                          <Badge variant="secondary" className="text-[10px] text-muted-foreground">
+                          <Badge variant="secondary" className="text-[11px] text-muted-foreground">
                             Solo Lectura
                           </Badge>
                         )}
@@ -1593,7 +1593,7 @@ export const ChannelManagementView: React.FC = () => {
                   <Play className="w-3.5 h-3.5 text-primary" />
                   Simulador de Compra en Vivo
                 </span>
-                <Badge variant="outline" className="text-[10px] font-mono border-primary/30 text-primary">
+                <Badge variant="outline" className="text-[11px] font-mono border-primary/30 text-primary">
                   Test Sandbox
                 </Badge>
               </div>
@@ -1812,12 +1812,12 @@ export const ChannelManagementView: React.FC = () => {
                   </span>
                   {state.modalAutoSendDm && state.modalUsername && (
                     state.lastDmSent ? (
-                      <Badge variant="outline" className="text-[10px] bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 border-emerald-500/30 gap-1">
+                      <Badge variant="outline" className="text-[11px] bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 border-emerald-500/30 gap-1">
                         <CheckCircle2 className="w-3 h-3" />
                         Enviado por DM
                       </Badge>
                     ) : (
-                      <Badge variant="outline" className="text-[10px] bg-amber-500/15 text-amber-500 border-amber-500/30 gap-1" title={state.lastDmError || "No se pudo entregar por DM"}>
+                      <Badge variant="outline" className="text-[11px] bg-amber-500/15 text-amber-500 border-amber-500/30 gap-1" title={state.lastDmError || "No se pudo entregar por DM"}>
                         <AlertCircle className="w-3 h-3" />
                         No entregado por DM
                       </Badge>
@@ -1851,7 +1851,7 @@ export const ChannelManagementView: React.FC = () => {
                     ⚠️ Telegram no permitió enviar el DM a {state.modalUsername} ({state.lastDmError}). Copiá el enlace manualmente.
                   </p>
                 ) : (
-                  <p className="text-[10px] text-muted-foreground">
+                  <p className="text-[11px] text-muted-foreground">
                     Este enlace activa una solicitud de unión. Cuando el usuario lo use, te llegará la solicitud a la pestaña "Solicitudes de Ingreso" para aprobarlo.
                   </p>
                 )}
@@ -1918,7 +1918,7 @@ export const ChannelManagementView: React.FC = () => {
                         ? `@${state.actionModal.member.telegram_username}`
                         : `UID ${state.actionModal.member.telegram_user_id}`}
                     </span>
-                    <Badge variant="outline" className="text-[10px] bg-background font-mono">
+                    <Badge variant="outline" className="text-[11px] bg-background font-mono">
                       UID: {state.actionModal.member.telegram_user_id}
                     </Badge>
                   </div>
@@ -1945,7 +1945,7 @@ export const ChannelManagementView: React.FC = () => {
                       }
                       className={cn(
 "h-auto hover:bg-transparent",
-                        "text-[10px] px-2 py-0.5 rounded-full border transition-colors cursor-pointer",
+                        "text-[11px] px-2 py-0.5 rounded-full border transition-colors cursor-pointer",
                         state.actionModal?.reason === preset
                           ? "bg-destructive/20 border-destructive text-destructive font-medium hover:bg-destructive/20"
                           : "bg-secondary text-muted-foreground border-border hover:border-muted-foreground/50"
@@ -1989,9 +1989,9 @@ export const ChannelManagementView: React.FC = () => {
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {state.actionModal.batchMembers.map((bm) => (
-                      <Badge key={bm.id} variant="secondary" className="text-[10px] font-mono gap-1">
+                      <Badge key={bm.id} variant="secondary" className="text-[11px] font-mono gap-1">
                         {bm.telegram_username ? `@${bm.telegram_username}` : `UID ${bm.telegram_user_id}`}
-                        <span className="text-muted-foreground text-[9px]">
+                        <span className="text-muted-foreground text-[11px]">
                           ({state.channels.find((c) => c.id === bm.channel_id)?.title || bm.channel_id})
                         </span>
                       </Badge>
@@ -2017,7 +2017,7 @@ export const ChannelManagementView: React.FC = () => {
                       }
                       className={cn(
 "h-auto hover:bg-transparent",
-                        "text-[10px] px-2 py-0.5 rounded-full border transition-colors cursor-pointer",
+                        "text-[11px] px-2 py-0.5 rounded-full border transition-colors cursor-pointer",
                         state.actionModal?.reason === preset
                           ? "bg-destructive/20 border-destructive text-destructive font-medium hover:bg-destructive/20"
                           : "bg-secondary text-muted-foreground border-border hover:border-muted-foreground/50"
@@ -2129,7 +2129,7 @@ export const ChannelManagementView: React.FC = () => {
                 <div className="rounded-md border border-border overflow-hidden">
                   <Table>
                     <TableHeader className="bg-muted/40">
-                      <TableRow className="border-b border-border text-[10px] font-mono uppercase">
+                      <TableRow className="border-b border-border text-[11px] font-mono uppercase">
                         <TableHead className="py-2 px-3">Usuario</TableHead>
                         <TableHead className="py-2 px-3">Estado</TableHead>
                         <TableHead className="py-2 px-3">Enlace VIP</TableHead>
@@ -2146,7 +2146,7 @@ export const ChannelManagementView: React.FC = () => {
                                 {m.telegram_username ? `@${m.telegram_username}` : "Usuario por ingresar"}
                               </span>
                               {m.telegram_user_id && (
-                                <span className="text-[10px] text-muted-foreground font-mono">
+                                <span className="text-[11px] text-muted-foreground font-mono">
                                   UID: {m.telegram_user_id}
                                 </span>
                               )}
@@ -2154,19 +2154,19 @@ export const ChannelManagementView: React.FC = () => {
                           </TableCell>
                           <TableCell className="py-2 px-3">
                             {m.status === "ACTIVE" ? (
-                              <Badge variant="outline" className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-[10px]">
+                              <Badge variant="outline" className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-[11px]">
                                 Activo
                               </Badge>
                             ) : m.status === "INVITED" ? (
-                              <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30 text-[10px]">
+                              <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30 text-[11px]">
                                 Invitación Enviada
                               </Badge>
                             ) : m.status === "EXPIRED" ? (
-                              <Badge variant="outline" className="bg-amber-500/10 text-amber-400 border-amber-500/30 text-[10px]">
+                              <Badge variant="outline" className="bg-amber-500/10 text-amber-400 border-amber-500/30 text-[11px]">
                                 Vencido
                               </Badge>
                             ) : (
-                              <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/30 text-[10px]">
+                              <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/30 text-[11px]">
                                 Expulsado
                               </Badge>
                             )}
@@ -2177,7 +2177,7 @@ export const ChannelManagementView: React.FC = () => {
                                 <Input
                                   readOnly
                                   value={m.invite_link}
-                                  className="h-6 text-[10px] font-mono select-all bg-secondary/80 w-36 px-1.5"
+                                  className="h-6 text-[11px] font-mono select-all bg-secondary/80 w-36 px-1.5"
                                 />
                                 <Button aria-label="Copiar enlace"
                                   variant="ghost"
@@ -2205,12 +2205,12 @@ export const ChannelManagementView: React.FC = () => {
                                   setState((s) => ({ ...s, channelMembersModal: null }));
                                   openKickMemberModal(m);
                                 }}
-                                className="h-6 px-2 text-[10px] text-destructive hover:bg-destructive/10 border-destructive/30"
+                                className="h-6 px-2 text-[11px] text-destructive hover:bg-destructive/10 border-destructive/30"
                               >
                                 Expulsar
                               </Button>
                             ) : (
-                              <span className="text-muted-foreground text-[10px] font-mono">—</span>
+                              <span className="text-muted-foreground text-[11px] font-mono">—</span>
                             )}
                           </TableCell>
                         </TableRow>

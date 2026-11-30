@@ -151,7 +151,7 @@ export const NotificationBell: React.FC = () => {
         >
           <Bell className="w-4 h-4" />
           {notificationsState.unreadCount > 0 && (
-            <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-rose-600 text-[9px] font-bold text-white shadow-sm ring-2 ring-background animate-pulse font-mono">
+            <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-rose-600 text-[11px] font-bold text-white shadow-sm ring-2 ring-background animate-pulse font-mono">
               {notificationsState.unreadCount > 99 ? "99+" : notificationsState.unreadCount}
             </span>
           )}
@@ -171,7 +171,7 @@ export const NotificationBell: React.FC = () => {
               Notificaciones
             </span>
             {notificationsState.unreadCount > 0 && (
-              <Badge variant="outline" className="text-[10px] px-1.5 py-0 bg-rose-500/10 text-rose-400 border-rose-500/30 font-mono">
+              <Badge variant="outline" className="text-[11px] px-1.5 py-0 bg-rose-500/10 text-rose-400 border-rose-500/30 font-mono">
                 {notificationsState.unreadCount} sin leer
               </Badge>
             )}
@@ -183,7 +183,7 @@ export const NotificationBell: React.FC = () => {
                 variant="ghost"
                 size="sm"
                 onClick={handleMarkAllAsRead}
-                className="h-6 px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary font-medium"
+                className="h-6 px-2 text-[11px] gap-1 text-muted-foreground hover:text-primary font-medium"
                 title="Marcar todas como leídas"
               >
                 <CheckCheck className="w-3 h-3" />
@@ -198,7 +198,7 @@ export const NotificationBell: React.FC = () => {
           <Button variant="ghost"
             type="button"
             onClick={() => setFilter("all")}
-            className={`h-auto hover:bg-transparent px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${
+            className={`h-auto hover:bg-transparent px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
               filter === "all"
                 ? "bg-primary text-primary-foreground font-semibold hover:bg-primary"
                 : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
@@ -209,7 +209,7 @@ export const NotificationBell: React.FC = () => {
           <Button variant="ghost"
             type="button"
             onClick={() => setFilter("unread")}
-            className={`h-auto hover:bg-transparent px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${
+            className={`h-auto hover:bg-transparent px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
               filter === "unread"
                 ? "bg-primary text-primary-foreground font-semibold hover:bg-primary"
                 : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
@@ -252,7 +252,7 @@ export const NotificationBell: React.FC = () => {
                     <p className={`text-xs font-medium truncate ${item.is_read ? "text-foreground" : "text-foreground font-semibold"}`}>
                       {item.title}
                     </p>
-                    <span className="text-[9px] font-mono text-muted-foreground shrink-0">
+                    <span className="text-[11px] font-mono text-muted-foreground shrink-0">
                       {formatRelativeTime(item.created_at)}
                     </span>
                   </div>
@@ -263,7 +263,7 @@ export const NotificationBell: React.FC = () => {
 
                   <div className="flex items-center justify-between gap-2 mt-1.5">
                     {item.link ? (
-                      <span className="text-[10px] text-primary flex items-center gap-1 font-medium hover:underline">
+                      <span className="text-[11px] text-primary flex items-center gap-1 font-medium hover:underline">
                         <span>Ver detalle</span>
                         <ExternalLink className="w-2.5 h-2.5" />
                       </span>
@@ -273,7 +273,7 @@ export const NotificationBell: React.FC = () => {
                       <Button variant="ghost"
                         type="button"
                         onClick={(e) => handleMarkAsRead(item.id, e)}
-                        className="h-auto hover:bg-transparent text-[10px] text-muted-foreground hover:text-foreground font-mono"
+                        className="h-auto hover:bg-transparent text-[11px] text-muted-foreground hover:text-foreground font-mono"
                         title="Marcar como leída"
                       >
                         ✓ Leída

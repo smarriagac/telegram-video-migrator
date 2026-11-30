@@ -159,7 +159,7 @@ export const LiveSyncHubView: React.FC = () => {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">
         <Card className="border-border bg-card shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between p-2 sm:p-2.5 pb-1">
-            <CardTitle className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold truncate">
+            <CardTitle className="text-[11px] sm:text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-semibold truncate">
               Estado del Motor MTProto
             </CardTitle>
             <div className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5 shrink-0">
@@ -172,7 +172,7 @@ export const LiveSyncHubView: React.FC = () => {
               <CheckCircle2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-emerald-500 dark:text-emerald-400 shrink-0" />
               <span className="truncate">{health?.is_running ? "DAEMON ACTIVO" : "INICIANDO"}</span>
             </div>
-            <p className="text-[10px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">
+            <p className="text-[11px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">
               Escucha pasiva MTProto
             </p>
           </CardContent>
@@ -180,7 +180,7 @@ export const LiveSyncHubView: React.FC = () => {
 
         <Card className="border-border bg-card shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between p-2 sm:p-2.5 pb-1">
-            <CardTitle className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold truncate">
+            <CardTitle className="text-[11px] sm:text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-semibold truncate">
               Clientes Conectados
             </CardTitle>
             <Radio className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-primary shrink-0" />
@@ -189,7 +189,7 @@ export const LiveSyncHubView: React.FC = () => {
             <div className="text-base sm:text-xl font-bold font-mono text-foreground">
               {health?.attached_clients_count || 1}
             </div>
-            <p className="text-[10px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">
+            <p className="text-[11px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">
               Pool MTProto cuentas
             </p>
           </CardContent>
@@ -197,7 +197,7 @@ export const LiveSyncHubView: React.FC = () => {
 
         <Card className="border-border bg-card shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between p-2 sm:p-2.5 pb-1">
-            <CardTitle className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold truncate">
+            <CardTitle className="text-[11px] sm:text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-semibold truncate">
               Rutas Activas
             </CardTitle>
             <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-primary shrink-0" />
@@ -206,7 +206,7 @@ export const LiveSyncHubView: React.FC = () => {
             <div className="text-base sm:text-xl font-bold font-mono text-foreground">
               {bindings.filter((b) => b.is_active).length} / {bindings.length}
             </div>
-            <p className="text-[10px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">
+            <p className="text-[11px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">
               Pares en escucha
             </p>
           </CardContent>
@@ -214,7 +214,7 @@ export const LiveSyncHubView: React.FC = () => {
 
         <Card className="border-border bg-card shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between p-2 sm:p-2.5 pb-1">
-            <CardTitle className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold truncate">
+            <CardTitle className="text-[11px] sm:text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-semibold truncate">
               Cola de Despacho
             </CardTitle>
             <ShieldAlert className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-amber-500 dark:text-amber-400 shrink-0" />
@@ -223,7 +223,7 @@ export const LiveSyncHubView: React.FC = () => {
             <div className="text-base sm:text-xl font-bold font-mono text-foreground">
               {health?.queue_depth || 0}
             </div>
-            <p className="text-[10px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">
+            <p className="text-[11px] sm:text-[11px] text-muted-foreground mt-0.5 truncate">
               En tránsito inmediato
             </p>
           </CardContent>
@@ -295,12 +295,12 @@ export const LiveSyncHubView: React.FC = () => {
                           {/* Source */}
                           <div className="flex flex-col min-w-0">
                             <div className="flex items-center gap-1.5 text-xs text-foreground font-medium">
-                              <span className="text-[10px] text-muted-foreground font-mono shrink-0">DE:</span>
+                              <span className="text-[11px] text-muted-foreground font-mono shrink-0">DE:</span>
                               <span className="truncate">{binding.source_channel_title || "Canal Origen"}</span>
-                              <span className="text-[9px] font-mono text-muted-foreground shrink-0">[{binding.source_channel_id}]</span>
+                              <span className="text-[11px] font-mono text-muted-foreground shrink-0">[{binding.source_channel_id}]</span>
                             </div>
                             {binding.status === "ACCESS_REVOKED" && (
-                              <span className="text-[9px] text-destructive font-mono flex items-center gap-1 font-semibold mt-0.5">
+                              <span className="text-[11px] text-destructive font-mono flex items-center gap-1 font-semibold mt-0.5">
                                 <AlertTriangle className="w-2.5 h-2.5 shrink-0" />
                                 <span>Expulsado de Telegram</span>
                               </span>
@@ -309,9 +309,9 @@ export const LiveSyncHubView: React.FC = () => {
                           {/* Arrow & Target */}
                           <div className="flex items-center gap-1.5 text-xs text-primary font-medium">
                             <ArrowRight className="h-3 w-3 text-primary shrink-0" />
-                            <span className="text-[10px] text-muted-foreground font-mono shrink-0">A:</span>
+                            <span className="text-[11px] text-muted-foreground font-mono shrink-0">A:</span>
                             <span className="truncate">{binding.target_channel_title || "Canal Destino"}</span>
-                            <span className="text-[9px] font-mono text-muted-foreground shrink-0">[{binding.target_channel_id}]</span>
+                            <span className="text-[11px] font-mono text-muted-foreground shrink-0">[{binding.target_channel_id}]</span>
                           </div>
                         </div>
 
@@ -320,7 +320,7 @@ export const LiveSyncHubView: React.FC = () => {
                           {binding.status === "ACCESS_REVOKED" ? (
                             <Badge
                               variant="destructive"
-                              className="text-[9px] font-mono gap-1 px-1.5 py-0.5 bg-destructive/15 text-destructive border-destructive/30"
+                              className="text-[11px] font-mono gap-1 px-1.5 py-0.5 bg-destructive/15 text-destructive border-destructive/30"
                               title={binding.last_error || "Fuiste expulsado del grupo en Telegram"}
                             >
                               <AlertTriangle className="w-2.5 h-2.5 shrink-0" />
@@ -333,7 +333,7 @@ export const LiveSyncHubView: React.FC = () => {
                                 onCheckedChange={() => toggleActive(binding)}
                               />
                               <span
-                                className={`text-[9px] font-semibold uppercase font-mono ${
+                                className={`text-[11px] font-semibold uppercase font-mono ${
                                   binding.is_active ? "text-emerald-500 dark:text-emerald-400" : "text-muted-foreground"
                                 }`}
                               >
@@ -348,29 +348,29 @@ export const LiveSyncHubView: React.FC = () => {
                       <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-border">
                         <div className="flex flex-wrap items-center gap-1 min-w-0">
                           {allowVideo && (
-                            <Badge variant="outline" className="gap-1 border-primary/25 bg-primary/10 text-primary text-[9px] px-1.5 py-0.5">
+                            <Badge variant="outline" className="gap-1 border-primary/25 bg-primary/10 text-primary text-[11px] px-1.5 py-0.5">
                               <FileVideo className="h-2.5 w-2.5 shrink-0" />
                               <span>Video</span>
                             </Badge>
                           )}
                           {allowPhoto && (
-                            <Badge variant="outline" className="gap-1 border-amber-500/25 bg-amber-500/10 text-amber-500 dark:text-amber-400 text-[9px] px-1.5 py-0.5">
+                            <Badge variant="outline" className="gap-1 border-amber-500/25 bg-amber-500/10 text-amber-500 dark:text-amber-400 text-[11px] px-1.5 py-0.5">
                               <Image className="h-2.5 w-2.5 shrink-0" />
                               <span>Foto</span>
                             </Badge>
                           )}
                           {allowDoc && (
-                            <Badge variant="outline" className="gap-1 border-purple-500/25 bg-purple-500/10 text-purple-500 dark:text-purple-400 text-[9px] px-1.5 py-0.5">
+                            <Badge variant="outline" className="gap-1 border-purple-500/25 bg-purple-500/10 text-purple-500 dark:text-purple-400 text-[11px] px-1.5 py-0.5">
                               <File className="h-2.5 w-2.5 shrink-0" />
                               <span>Doc</span>
                             </Badge>
                           )}
                           {stripLinks && (
-                            <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 text-[9px] px-1.5 py-0.5">
+                            <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 text-[11px] px-1.5 py-0.5">
                               <span>Anti-Spam</span>
                             </Badge>
                           )}
-                          <Badge variant="outline" className="border-border bg-secondary font-mono text-[9px] text-muted-foreground px-1.5 py-0.5">
+                          <Badge variant="outline" className="border-border bg-secondary font-mono text-[11px] text-muted-foreground px-1.5 py-0.5">
                             <span>Msg #{binding.last_synced_message_id}</span>
                           </Badge>
                         </div>
@@ -463,11 +463,11 @@ export const LiveSyncHubView: React.FC = () => {
                               <span className="font-medium text-foreground text-xs truncate max-w-[180px]">
                                 {binding.source_channel_title || "Canal Origen"}
                               </span>
-                              <span className="font-mono text-[10px] text-muted-foreground">
+                              <span className="font-mono text-[11px] text-muted-foreground">
                                 {binding.source_channel_id}
                               </span>
                               {binding.status === "ACCESS_REVOKED" && (
-                                <span className="text-[10px] text-destructive font-mono flex items-center gap-1 font-semibold mt-0.5">
+                                <span className="text-[11px] text-destructive font-mono flex items-center gap-1 font-semibold mt-0.5">
                                   <AlertTriangle className="w-2.5 h-2.5 shrink-0" />
                                   <span>Expulsado de Telegram</span>
                                 </span>
@@ -486,7 +486,7 @@ export const LiveSyncHubView: React.FC = () => {
                               <span className="font-medium text-foreground text-xs truncate max-w-[180px]">
                                 {binding.target_channel_title || "Canal Destino"}
                               </span>
-                              <span className="font-mono text-[10px] text-muted-foreground">
+                              <span className="font-mono text-[11px] text-muted-foreground">
                                 {binding.target_channel_id}
                               </span>
                             </div>
@@ -496,25 +496,25 @@ export const LiveSyncHubView: React.FC = () => {
                           <TableCell className="py-2 px-3">
                             <div className="flex flex-wrap items-center gap-1">
                               {allowVideo && (
-                                <Badge variant="outline" className="gap-1 border-primary/25 bg-primary/10 text-primary text-[10px]">
+                                <Badge variant="outline" className="gap-1 border-primary/25 bg-primary/10 text-primary text-[11px]">
                                   <FileVideo className="h-3 w-3 shrink-0" />
                                   <span>Video</span>
                                 </Badge>
                               )}
                               {allowPhoto && (
-                                <Badge variant="outline" className="gap-1 border-amber-500/25 bg-amber-500/10 text-amber-500 dark:text-amber-400 text-[10px]">
+                                <Badge variant="outline" className="gap-1 border-amber-500/25 bg-amber-500/10 text-amber-500 dark:text-amber-400 text-[11px]">
                                   <Image className="h-3 w-3 shrink-0" />
                                   <span>Foto</span>
                                 </Badge>
                               )}
                               {allowDoc && (
-                                <Badge variant="outline" className="gap-1 border-purple-500/25 bg-purple-500/10 text-purple-500 dark:text-purple-400 text-[10px]">
+                                <Badge variant="outline" className="gap-1 border-purple-500/25 bg-purple-500/10 text-purple-500 dark:text-purple-400 text-[11px]">
                                   <File className="h-3 w-3 shrink-0" />
                                   <span>Doc</span>
                                 </Badge>
                               )}
                               {stripLinks && (
-                                <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 text-[10px]">
+                                <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 text-[11px]">
                                   <span>Anti-Spam</span>
                                 </Badge>
                               )}
@@ -523,7 +523,7 @@ export const LiveSyncHubView: React.FC = () => {
 
                           {/* Last Synced Message ID */}
                           <TableCell className="py-2 px-3 whitespace-nowrap">
-                            <Badge variant="outline" className="border-border bg-secondary font-mono text-[10px] text-muted-foreground">
+                            <Badge variant="outline" className="border-border bg-secondary font-mono text-[11px] text-muted-foreground">
                               <span>Msg #{binding.last_synced_message_id}</span>
                             </Badge>
                           </TableCell>
@@ -534,13 +534,13 @@ export const LiveSyncHubView: React.FC = () => {
                               <div className="flex flex-col items-center gap-0.5">
                                 <Badge
                                   variant="destructive"
-                                  className="bg-destructive/15 text-destructive border-destructive/30 font-mono text-[9px] gap-1 px-1.5 py-0.5"
+                                  className="bg-destructive/15 text-destructive border-destructive/30 font-mono text-[11px] gap-1 px-1.5 py-0.5"
                                   title={binding.last_error || "Fuiste expulsado del canal en Telegram"}
                                 >
                                   <AlertTriangle className="w-2.5 h-2.5 shrink-0" />
                                   <span>SIN ACCESO</span>
                                 </Badge>
-                                <span className="text-[8px] font-mono text-muted-foreground">Expulsado</span>
+                                <span className="text-[11px] font-mono text-muted-foreground">Expulsado</span>
                               </div>
                             ) : (
                               <div className="flex items-center justify-center gap-1.5">
@@ -549,7 +549,7 @@ export const LiveSyncHubView: React.FC = () => {
                                   onCheckedChange={() => toggleActive(binding)}
                                 />
                                 <span
-                                  className={`text-[9px] font-semibold uppercase font-mono ${
+                                  className={`text-[11px] font-semibold uppercase font-mono ${
                                     binding.is_active ? "text-emerald-500 dark:text-emerald-400" : "text-muted-foreground"
                                   }`}
                                 >

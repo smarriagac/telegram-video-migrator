@@ -259,7 +259,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
             <div>
               <DialogTitle className="text-base font-bold text-foreground flex items-center gap-2">
                 <span>Sanitizador de Video FFmpeg</span>
-                <Badge variant="outline" className="text-[10px] bg-purple-500/10 text-purple-400 border-purple-500/30 font-mono">
+                <Badge variant="outline" className="text-[11px] bg-purple-500/10 text-purple-400 border-purple-500/30 font-mono">
                   Quitar Marca de Agua
                 </Badge>
               </DialogTitle>
@@ -305,7 +305,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                   size="sm"
                   onClick={handleAutoDetect}
                   disabled={asyncState.isDetecting || asyncState.isSubmitting}
-                  className="h-6 px-2 text-[10px] gap-1 font-mono border-purple-500/40 text-purple-300 hover:bg-purple-500/10"
+                  className="h-6 px-2 text-[11px] gap-1 font-mono border-purple-500/40 text-purple-300 hover:bg-purple-500/10"
                   title="Detectar automáticamente coordenadas del logo con visión por computadora"
                 >
                   {asyncState.isDetecting ? (
@@ -325,7 +325,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 {message.text ? message.text : "(Sin texto adjunto)"}
               </p>
               {asyncState.detectionInfo && (
-                <div className="mt-1 flex items-center gap-1.5 text-[10px] text-amber-400 font-mono">
+                <div className="mt-1 flex items-center gap-1.5 text-[11px] text-amber-400 font-mono">
                   <Sparkles className="w-3 h-3" />
                   <span>
                     Detección: {(asyncState.detectionInfo.confidence * 100).toFixed(0)}%
@@ -364,7 +364,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
             <div className="flex items-center justify-between">
               <label className="font-semibold text-foreground">Ubicación de la Marca de Agua:</label>
               {formState.normalizedBox && (
-                <span className="text-[10px] text-amber-400 font-mono">
+                <span className="text-[11px] text-amber-400 font-mono">
                   ✓ Coordenadas IA aplicadas
                 </span>
               )}
@@ -397,7 +397,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
           {formState.preset === "custom" && (
             <div className="grid grid-cols-4 gap-2 p-2.5 rounded-lg border border-border bg-secondary/20">
               <div className="space-y-1">
-                <label className="text-[10px] font-mono text-muted-foreground">Pos X (px):</label>
+                <label className="text-[11px] font-mono text-muted-foreground">Pos X (px):</label>
                 <Input
                   type="number"
                   value={formState.customBox.x}
@@ -411,7 +411,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] font-mono text-muted-foreground">Pos Y (px):</label>
+                <label className="text-[11px] font-mono text-muted-foreground">Pos Y (px):</label>
                 <Input
                   type="number"
                   value={formState.customBox.y}
@@ -425,7 +425,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] font-mono text-muted-foreground">Ancho (px):</label>
+                <label className="text-[11px] font-mono text-muted-foreground">Ancho (px):</label>
                 <Input
                   type="number"
                   value={formState.customBox.w}
@@ -439,7 +439,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] font-mono text-muted-foreground">Alto (px):</label>
+                <label className="text-[11px] font-mono text-muted-foreground">Alto (px):</label>
                 <Input
                   type="number"
                   value={formState.customBox.h}
@@ -468,7 +468,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 <span className="font-semibold flex items-center gap-1.5 text-primary text-xs">
                   <Sparkles className="w-3.5 h-3.5" /> Quitar Marca (Delogo)
                 </span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-[11px] text-muted-foreground">
                   Interpola bordes para eliminar el logotipo original.
                 </span>
               </OptionCard>
@@ -482,7 +482,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 <span className="font-semibold flex items-center gap-1.5 text-purple-400 text-xs">
                   <Stamp className="w-3.5 h-3.5" /> Limpiar + Branding
                 </span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-[11px] text-muted-foreground">
                   Borra el logo previo y estampa tu @Canal en 1 paso.
                 </span>
               </OptionCard>
@@ -496,7 +496,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 <span className="font-semibold flex items-center gap-1.5 text-emerald-400 text-xs">
                   <Type className="w-3.5 h-3.5" /> Solo Estampar Branding
                 </span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-[11px] text-muted-foreground">
                   Inyecta tu marca de agua / @Canal sin modificar el video base.
                 </span>
               </OptionCard>
@@ -510,7 +510,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 <span className="font-semibold flex items-center gap-1.5 text-amber-400 text-xs">
                   <Layers className="w-3.5 h-3.5" /> Desenfoque (BoxBlur)
                 </span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-[11px] text-muted-foreground">
                   Aplica un filtro difuso sobre la marca de agua.
                 </span>
               </OptionCard>
@@ -525,14 +525,14 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                   <Stamp className="w-3.5 h-3.5 text-purple-400" />
                   Configuración de Marca / Branding
                 </span>
-                <span className="text-[10px] font-mono text-muted-foreground">
+                <span className="text-[11px] font-mono text-muted-foreground">
                   FFmpeg drawtext
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div className="space-y-1">
-                  <label className="text-[10px] font-mono text-muted-foreground">Texto de Marca (@Canal / Firma):</label>
+                  <label className="text-[11px] font-mono text-muted-foreground">Texto de Marca (@Canal / Firma):</label>
                   <Input
                     type="text"
                     value={formState.watermarkText}
@@ -545,7 +545,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] font-mono text-muted-foreground">Posición en Pantalla:</label>
+                  <label className="text-[11px] font-mono text-muted-foreground">Posición en Pantalla:</label>
                   <Select
                     value={formState.watermarkPosition}
                     onValueChange={(val: any) =>
@@ -575,7 +575,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 <SlidersVertical className="w-3.5 h-3.5 text-primary" />
                 <span>Resolución y Transcodificación:</span>
               </label>
-              <span className="text-[10px] font-mono text-muted-foreground">
+              <span className="text-[11px] font-mono text-muted-foreground">
                 H.264 / AAC Adaptativo
               </span>
             </div>
@@ -598,12 +598,12 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-xs text-foreground font-mono">{res.label}</span>
                       {res.isH265 && (
-                        <Badge variant="outline" className="text-[8px] px-1 py-0 border-emerald-500/40 text-emerald-400 bg-emerald-500/10">
+                        <Badge variant="outline" className="text-[11px] px-1 py-0 border-emerald-500/40 text-emerald-400 bg-emerald-500/10">
                           HEVC
                         </Badge>
                       )}
                     </div>
-                    <span className="text-[10px] text-muted-foreground">{res.desc}</span>
+                    <span className="text-[11px] text-muted-foreground">{res.desc}</span>
                   </OptionCard>
                 );
               })}
@@ -617,7 +617,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 <Layers className="w-3.5 h-3.5 text-primary" />
                 <span>Formato / Telegram Stories (9:16):</span>
               </label>
-              <span className="text-[10px] font-mono text-muted-foreground">
+              <span className="text-[11px] font-mono text-muted-foreground">
                 Vertical 9:16
               </span>
             </div>
@@ -637,7 +637,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                     onClick={() => setFormState((prev) => ({ ...prev, aspectRatioMode: ar.id as any }))}
                   >
                     <span className="font-semibold text-xs text-foreground font-mono">{ar.label}</span>
-                    <span className="text-[10px] text-muted-foreground">{ar.desc}</span>
+                    <span className="text-[11px] text-muted-foreground">{ar.desc}</span>
                   </OptionCard>
                 );
               })}
@@ -650,12 +650,12 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
               <span className="text-xs font-semibold text-foreground">
                 Story Slicer 60s (Telegram Stories):
               </span>
-              <span className="text-[10px] text-muted-foreground">
+              <span className="text-[11px] text-muted-foreground">
                 Divide videos largos en partes de 60s y los envía como álbum
               </span>
             </div>
             <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono text-muted-foreground">{formState.sliceStories ? "ACTIVADO" : "DESACTIVADO"}</span>
+                <span className="text-[11px] font-mono text-muted-foreground">{formState.sliceStories ? "ACTIVADO" : "DESACTIVADO"}</span>
                 <Switch
                   checked={formState.sliceStories}
                   onCheckedChange={(checked) => setFormState((prev) => ({ ...prev, sliceStories: checked }))}
@@ -671,12 +671,12 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 <span className="text-xs font-semibold text-foreground">
                   Subtítulos Cinéticos (Auto Burn-in):
                 </span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-[11px] text-muted-foreground">
                   Incrusta subtítulos de alto impacto para videos vistos en silencio
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono text-muted-foreground">{formState.burnSubtitles ? "ACTIVADO" : "DESACTIVADO"}</span>
+                  <span className="text-[11px] font-mono text-muted-foreground">{formState.burnSubtitles ? "ACTIVADO" : "DESACTIVADO"}</span>
                   <Switch
                     checked={formState.burnSubtitles}
                     onCheckedChange={(checked) => setFormState((prev) => ({ ...prev, burnSubtitles: checked }))}
@@ -698,7 +698,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                     key={st.id}
                     selected={formState.subtitleStyle === st.id}
                     selectedClassName="border-yellow-400 bg-yellow-500/10 text-foreground font-semibold hover:bg-yellow-500/10"
-                    className="py-1 px-1.5 rounded text-[10px] font-mono items-center text-center"
+                    className="py-1 px-1.5 rounded text-[11px] font-mono items-center text-center"
                     onClick={() => setFormState((prev) => ({ ...prev, subtitleStyle: st.id }))}
                   >
                     {st.label}
@@ -714,12 +714,12 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
               <span className="text-xs font-semibold text-foreground">
                 Portada Nítida (Anti-cuadro negro):
               </span>
-              <span className="text-[10px] text-muted-foreground">
+              <span className="text-[11px] text-muted-foreground">
                 Extrae un fotograma clave del video para el preview de Telegram
               </span>
             </div>
             <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono text-muted-foreground">{formState.generateThumbnail ? "ACTIVADO" : "DESACTIVADO"}</span>
+                <span className="text-[11px] font-mono text-muted-foreground">{formState.generateThumbnail ? "ACTIVADO" : "DESACTIVADO"}</span>
                 <Switch
                   checked={formState.generateThumbnail}
                   onCheckedChange={(checked) => setFormState((prev) => ({ ...prev, generateThumbnail: checked }))}

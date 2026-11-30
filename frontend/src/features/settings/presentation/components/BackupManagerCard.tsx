@@ -256,7 +256,7 @@ export const BackupManagerCard: React.FC = () => {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-[11px] text-muted-foreground">
             <div>
               <span className="block text-foreground font-medium">Checksum SHA256:</span>
-              <span className="font-mono text-[10px] break-all">{state.verifyResult.sha256?.substring(0, 24)}...</span>
+              <span className="font-mono text-[11px] break-all">{state.verifyResult.sha256?.substring(0, 24)}...</span>
             </div>
             <div>
               <span className="block text-foreground font-medium">Dumping PostgreSQL:</span>
@@ -365,7 +365,7 @@ export const BackupManagerCard: React.FC = () => {
                       <Badge
                         variant="outline"
                         className={cn(
-                          "text-[10px] px-1.5 py-0.5",
+                          "text-[11px] px-1.5 py-0.5",
                           b.trigger === "MANUAL"
                             ? "bg-blue-500/10 text-blue-400 border-blue-500/30"
                             : "bg-purple-500/10 text-purple-400 border-purple-500/30"

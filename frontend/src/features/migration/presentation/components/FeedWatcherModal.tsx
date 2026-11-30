@@ -241,7 +241,7 @@ export const FeedWatcherModal: React.FC<FeedWatcherModalProps> = ({
               <div>
                 <DialogTitle className="text-base font-bold text-foreground flex items-center gap-2">
                   Auto-Pilot Feed Watcher
-                  <Badge variant="outline" className="text-[10px] text-pink-400 border-pink-500/30 font-mono">
+                  <Badge variant="outline" className="text-[11px] text-pink-400 border-pink-500/30 font-mono">
                     DAEMON
                   </Badge>
                 </DialogTitle>
@@ -479,7 +479,7 @@ export const FeedWatcherModal: React.FC<FeedWatcherModalProps> = ({
                           <span className="font-bold text-sm text-foreground truncate">{feed.title}</span>
                           <Badge
                             variant="secondary"
-                            className={`text-[9px] font-mono px-1.5 py-0 ${
+                            className={`text-[11px] font-mono px-1.5 py-0 ${
                               feed.is_active
                                 ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
                                 : "bg-zinc-500/10 text-zinc-400 border border-zinc-500/20"
@@ -487,7 +487,7 @@ export const FeedWatcherModal: React.FC<FeedWatcherModalProps> = ({
                           >
                             {feed.is_active ? "ACTIVO" : "PAUSADO"}
                           </Badge>
-                          <Badge variant="outline" className="text-[9px] uppercase font-mono">
+                          <Badge variant="outline" className="text-[11px] uppercase font-mono">
                             {feed.platform}
                           </Badge>
                         </div>

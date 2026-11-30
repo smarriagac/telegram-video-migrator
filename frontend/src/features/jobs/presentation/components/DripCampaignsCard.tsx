@@ -450,7 +450,7 @@ export const DripCampaignsCard: React.FC = () => {
                         <span className="font-semibold text-xs text-foreground">{camp.title}</span>
                         <Badge
                           variant="outline"
-                          className={`text-[10px] px-1.5 py-0 ${
+                          className={`text-[11px] px-1.5 py-0 ${
                             camp.status === "ACTIVE"
                               ? "border-emerald-500/40 text-emerald-400 bg-emerald-500/10"
                               : camp.status === "PAUSED"
@@ -484,7 +484,7 @@ export const DripCampaignsCard: React.FC = () => {
                     {/* Progress & Actions */}
                     <div className="flex items-center gap-3 shrink-0">
                       <div className="w-32 space-y-1">
-                        <div className="flex justify-between text-[10px] text-muted-foreground font-mono">
+                        <div className="flex justify-between text-[11px] text-muted-foreground font-mono">
                           <span>{camp.released_items}/{camp.total_items}</span>
                           <span>{progressPct}%</span>
                         </div>
@@ -550,7 +550,7 @@ export const DripCampaignsCard: React.FC = () => {
               <h3 className="text-xs font-semibold text-foreground">
                 Cola en Reservorio: {selectedCampaign.title}
               </h3>
-              <Badge variant="secondary" className="text-[10px] font-mono">
+              <Badge variant="secondary" className="text-[11px] font-mono">
                 {state.totalItems} elementos
               </Badge>
             </div>
@@ -613,7 +613,7 @@ export const DripCampaignsCard: React.FC = () => {
                       <TableCell>
                         <Badge
                           variant="outline"
-                          className={`text-[10px] px-1.5 py-0 ${
+                          className={`text-[11px] px-1.5 py-0 ${
                             item.status === "RELEASED"
                               ? "border-emerald-500/40 text-emerald-400 bg-emerald-500/10"
                               : item.status === "QUEUED"

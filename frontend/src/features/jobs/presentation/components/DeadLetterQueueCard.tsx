@@ -296,7 +296,7 @@ export const DeadLetterQueueCard: React.FC = () => {
               <h2 className="text-sm font-semibold text-foreground">
                 Dead-Letter Queue (DLQ) &amp; Filtros de Recuperación
               </h2>
-              <Badge variant="outline" className="font-mono text-[10px] text-rose-500 border-rose-500/30">
+              <Badge variant="outline" className="font-mono text-[11px] text-rose-500 border-rose-500/30">
                 {dataState.total} fallos
               </Badge>
             </div>
@@ -337,7 +337,7 @@ export const DeadLetterQueueCard: React.FC = () => {
               <span>{pill.label}</span>
               <span
                 className={cn(
-                  "px-1.5 py-0.2 rounded-full text-[10px] font-mono",
+                  "px-1.5 py-0.2 rounded-full text-[11px] font-mono",
                   isActive ? "bg-primary-foreground/20 text-primary-foreground" : "bg-secondary text-foreground"
                 )}
               >
@@ -554,7 +554,7 @@ export const DeadLetterQueueCard: React.FC = () => {
                       #{item.source_message_id}
                     </TableCell>
                     <TableCell className="py-2.5">
-                      <Badge variant="outline" className="text-[10px] uppercase font-mono px-1.5 py-0">
+                      <Badge variant="outline" className="text-[11px] uppercase font-mono px-1.5 py-0">
                         {item.media_type}
                       </Badge>
                     </TableCell>
@@ -564,7 +564,7 @@ export const DeadLetterQueueCard: React.FC = () => {
                           {item.error_message || "Error desconocido"}
                         </span>
                         {item.caption && (
-                          <span className="text-muted-foreground text-[10px] block truncate" title={item.caption}>
+                          <span className="text-muted-foreground text-[11px] block truncate" title={item.caption}>
                             Caption: {item.caption}
                           </span>
                         )}

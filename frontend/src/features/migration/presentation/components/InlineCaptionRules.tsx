@@ -116,7 +116,7 @@ export const InlineCaptionRules: React.FC<Props> = ({ onClose }) => {
             Reglas de Caption y Sanitización de Texto
           </span>
           {formState.savedToast && (
-            <Badge variant="admin" className="text-[10px] font-mono animate-in fade-in">
+            <Badge variant="admin" className="text-[11px] font-mono animate-in fade-in">
               ✓ Guardado
             </Badge>
           )}
@@ -142,7 +142,7 @@ export const InlineCaptionRules: React.FC<Props> = ({ onClose }) => {
                 <Link2 className="w-3.5 h-3.5 text-primary shrink-0" />
                 <div className="min-w-0">
                   <span className="font-medium text-foreground block text-xs">Limpiar URLs</span>
-                  <span className="text-[10px] text-muted-foreground block truncate">Borra http, https y t.me</span>
+                  <span className="text-[11px] text-muted-foreground block truncate">Borra http, https y t.me</span>
                 </div>
               </div>
               <Switch
@@ -159,7 +159,7 @@ export const InlineCaptionRules: React.FC<Props> = ({ onClose }) => {
                 <AtSign className="w-3.5 h-3.5 text-primary shrink-0" />
                 <div className="min-w-0">
                   <span className="font-medium text-foreground block text-xs">Borrar menciones</span>
-                  <span className="text-[10px] text-muted-foreground block truncate">Elimina todos los @usuarios</span>
+                  <span className="text-[11px] text-muted-foreground block truncate">Elimina todos los @usuarios</span>
                 </div>
               </div>
               <Switch
@@ -242,14 +242,14 @@ export const InlineCaptionRules: React.FC<Props> = ({ onClose }) => {
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
               Simulador de Transformación
             </span>
-            <Badge variant="outline" className="text-[10px] font-mono">
+            <Badge variant="outline" className="text-[11px] font-mono">
               En tiempo real
             </Badge>
           </div>
 
           <div className="space-y-2">
             <div>
-              <span className="text-[10px] text-muted-foreground font-mono block mb-1">Texto Original (Ejemplo):</span>
+              <span className="text-[11px] text-muted-foreground font-mono block mb-1">Texto Original (Ejemplo):</span>
               <Input
                 type="text"
                 value={formState.previewText}
@@ -259,7 +259,7 @@ export const InlineCaptionRules: React.FC<Props> = ({ onClose }) => {
             </div>
 
             <div>
-              <span className="text-[10px] text-primary font-mono block mb-1 font-semibold">
+              <span className="text-[11px] text-primary font-mono block mb-1 font-semibold">
                 Resultado Sanitizado:
               </span>
               <div className="p-3 rounded-lg bg-secondary/70 border border-border/80 text-xs text-foreground whitespace-pre-wrap font-sans min-h-[90px] select-text">

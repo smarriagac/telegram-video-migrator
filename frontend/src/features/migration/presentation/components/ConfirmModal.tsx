@@ -156,17 +156,17 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({ isOpen, onClose, onC
               {/* Quick metrics grid */}
               <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-[11px]">
                 <div className="p-1.5 rounded bg-secondary/50 border border-border text-center">
-                  <span className="text-[10px] text-muted-foreground block">Nuevos</span>
+                  <span className="text-[11px] text-muted-foreground block">Nuevos</span>
                   <span className="text-foreground font-semibold">
                     {report.new_items_to_migrate || report.total_requested_items || 0}
                   </span>
                 </div>
                 <div className="p-1.5 rounded bg-secondary/50 border border-border text-center">
-                  <span className="text-[10px] text-muted-foreground block">Duplicados</span>
+                  <span className="text-[11px] text-muted-foreground block">Duplicados</span>
                   <span className="text-amber-500 font-semibold">{report.already_cloned_items}</span>
                 </div>
                 <div className="p-1.5 rounded bg-secondary/50 border border-border text-center">
-                  <span className="text-[10px] text-muted-foreground block">Est. Tiempo</span>
+                  <span className="text-[11px] text-muted-foreground block">Est. Tiempo</span>
                   <span className="text-primary font-semibold">
                     {report.estimated_duration_seconds > 60
                       ? `${Math.round(report.estimated_duration_seconds / 60)} min`
@@ -210,7 +210,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({ isOpen, onClose, onC
               <span>Smart Scheduler (Programar Publicación)</span>
             </div>
             {scheduledAt && (
-              <span className="text-[10px] text-cyan-400 font-mono bg-cyan-500/10 px-1.5 py-0.5 rounded border border-cyan-500/20">
+              <span className="text-[11px] text-cyan-400 font-mono bg-cyan-500/10 px-1.5 py-0.5 rounded border border-cyan-500/20">
                 Programado
               </span>
             )}

@@ -127,7 +127,7 @@ export const CreateSyncBindingModal: React.FC = () => {
                       isManualSource: !prev.isManualSource,
                     }))
                   }
-                  className="h-auto hover:bg-transparent text-[10px] font-mono text-primary hover:underline"
+                  className="h-auto hover:bg-transparent text-[11px] font-mono text-primary hover:underline"
                 >
                   {formData.isManualSource ? "Buscar en lista" : "ID manual"}
                 </Button>
@@ -176,7 +176,7 @@ export const CreateSyncBindingModal: React.FC = () => {
                       isManualTarget: !prev.isManualTarget,
                     }))
                   }
-                  className="h-auto hover:bg-transparent text-[10px] font-mono text-primary hover:underline"
+                  className="h-auto hover:bg-transparent text-[11px] font-mono text-primary hover:underline"
                 >
                   {formData.isManualTarget ? "Buscar en lista" : "ID manual"}
                 </Button>
@@ -217,7 +217,7 @@ export const CreateSyncBindingModal: React.FC = () => {
             <div className="space-y-1">
               <label className="text-[11px] font-medium text-muted-foreground flex items-center justify-between">
                 <span>Título Origen</span>
-                <span className="text-[10px] text-muted-foreground font-mono">Autocompletado</span>
+                <span className="text-[11px] text-muted-foreground font-mono">Autocompletado</span>
               </label>
               <Input
                 placeholder="Nombre del canal origen"
@@ -231,7 +231,7 @@ export const CreateSyncBindingModal: React.FC = () => {
             <div className="space-y-1">
               <label className="text-[11px] font-medium text-muted-foreground flex items-center justify-between">
                 <span>Título Destino</span>
-                <span className="text-[10px] text-muted-foreground font-mono">Autocompletado</span>
+                <span className="text-[11px] text-muted-foreground font-mono">Autocompletado</span>
               </label>
               <Input
                 placeholder="Nombre del canal destino"

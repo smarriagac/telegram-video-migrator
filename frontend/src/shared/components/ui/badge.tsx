@@ -19,8 +19,8 @@ const badgeVariants = cva(
         viewer: "bg-muted text-muted-foreground border-border",
       },
       size: {
-        default: "h-[22px] px-2 text-[10px]",
-        sm: "h-5 px-1.5 text-[9px]",
+        default: "h-[22px] px-2 text-[11px]",
+        sm: "h-5 px-1.5 text-[11px]",
         lg: "h-6 px-2.5 text-xs",
       },
     },

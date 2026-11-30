@@ -75,7 +75,7 @@ export const ChannelCloningHistoryModal: React.FC<Props> = ({ isOpen, onClose })
             <div>
               <DialogTitle className="text-base font-bold flex items-center gap-2">
                 Registro y Auditoría de Clonación
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-normal">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-normal">
                   {sourceChannel?.title || `#${selectedSourceId}`}
                 </span>
               </DialogTitle>
@@ -90,7 +90,7 @@ export const ChannelCloningHistoryModal: React.FC<Props> = ({ isOpen, onClose })
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
           {/* Metric 1: Veces Clonado */}
           <div className="p-3 rounded-md bg-zinc-950/80 border border-white/5 space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 block">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">
               Veces Clonado
             </span>
             <div className="flex items-baseline gap-1.5">
@@ -105,7 +105,7 @@ export const ChannelCloningHistoryModal: React.FC<Props> = ({ isOpen, onClose })
 
           {/* Metric 2: ¿Se clonó todo? */}
           <div className="p-3 rounded-md bg-zinc-950/80 border border-white/5 space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 block">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">
               ¿Se clonó todo?
             </span>
             <div>
@@ -125,7 +125,7 @@ export const ChannelCloningHistoryModal: React.FC<Props> = ({ isOpen, onClose })
 
           {/* Metric 3: Elementos Copiados */}
           <div className="p-3 rounded-md bg-zinc-950/80 border border-white/5 space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 block">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">
               Contenido Copiado
             </span>
             <div className="flex items-baseline gap-1.5">
@@ -198,16 +198,16 @@ export const ChannelCloningHistoryModal: React.FC<Props> = ({ isOpen, onClose })
                           #{history.jobs.length - idx}
                         </span>
                         {job.is_full_migration ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-emerald-500/15 text-emerald-500 dark:text-emerald-300 border border-emerald-500/25">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-emerald-500/15 text-emerald-500 dark:text-emerald-300 border border-emerald-500/25">
                             <Sparkles className="w-3 h-3 text-emerald-500 dark:text-emerald-400" /> Clonación Completa
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-primary/15 text-primary border border-primary/25">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-primary/15 text-primary border border-primary/25">
                             🎯 Selección Parcial
                           </span>
                         )}
                         <span
-                          className={`text-[10px] font-mono px-2 py-0.5 rounded border font-semibold ${
+                          className={`text-[11px] font-mono px-2 py-0.5 rounded border font-semibold ${
                             isSuccess
                               ? "bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border-emerald-500/20"
                               : job.status === "RUNNING"
@@ -269,7 +269,7 @@ export const ChannelCloningHistoryModal: React.FC<Props> = ({ isOpen, onClose })
                         <ArrowRight className="w-3 h-3 text-muted-foreground" />
                         <span className="text-emerald-500 dark:text-emerald-400 font-semibold">#{item.target_message_id || "OK"}</span>
                         {item.target_channel_title && (
-                          <span className="text-muted-foreground text-[10px]">({item.target_channel_title})</span>
+                          <span className="text-muted-foreground text-[11px]">({item.target_channel_title})</span>
                         )}
                       </div>
                       <p className="text-[11px] text-foreground truncate mt-0.5">
@@ -279,10 +279,10 @@ export const ChannelCloningHistoryModal: React.FC<Props> = ({ isOpen, onClose })
                   </div>
 
                   <div className="shrink-0 text-right">
-                    <span className="text-[10px] font-mono text-muted-foreground block">
+                    <span className="text-[11px] font-mono text-muted-foreground block">
                       {item.migrated_at ? new Date(item.migrated_at).toLocaleDateString() : ""}
                     </span>
-                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border border-emerald-500/20">
+                    <span className="text-[11px] font-mono uppercase px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border border-emerald-500/20">
                       Clonado
                     </span>
                   </div>

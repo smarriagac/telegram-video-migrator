@@ -234,7 +234,7 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
           <div className="space-y-1.5">
             <label className="font-semibold text-foreground flex items-center justify-between">
               <span>URL del Video (TikTok / Reels / Shorts / X):</span>
-              <span className="text-[10px] text-muted-foreground font-mono">yt-dlp core</span>
+              <span className="text-[11px] text-muted-foreground font-mono">yt-dlp core</span>
             </label>
             <div className="flex gap-2">
               <Input
@@ -273,22 +273,22 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                   className="w-16 h-24 object-cover rounded border border-border shrink-0"
                 />
               ) : (
-                <div className="w-16 h-24 bg-secondary/80 rounded border border-border flex items-center justify-center shrink-0 text-muted-foreground text-[10px]">
+                <div className="w-16 h-24 bg-secondary/80 rounded border border-border flex items-center justify-center shrink-0 text-muted-foreground text-[11px]">
                   Sin preview
                 </div>
               )}
               <div className="space-y-1 min-w-0 flex-1">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <Badge variant="outline" className="text-[9px] uppercase px-1.5 py-0 border-pink-500/40 text-pink-400 bg-pink-500/10">
+                  <Badge variant="outline" className="text-[11px] uppercase px-1.5 py-0 border-pink-500/40 text-pink-400 bg-pink-500/10">
                     {state.metadata.platform}
                   </Badge>
                   {state.metadata.duration > 0 && (
-                    <span className="text-[10px] text-muted-foreground font-mono flex items-center gap-0.5">
+                    <span className="text-[11px] text-muted-foreground font-mono flex items-center gap-0.5">
                       <Clock className="w-3 h-3" /> {state.metadata.duration}s
                     </span>
                   )}
                   {state.metadata.uploader && (
-                    <span className="text-[10px] text-muted-foreground font-mono flex items-center gap-0.5 truncate">
+                    <span className="text-[11px] text-muted-foreground font-mono flex items-center gap-0.5 truncate">
                       <UserIcon className="w-3 h-3" /> {state.metadata.uploader}
                     </span>
                   )}
@@ -300,7 +300,7 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                   href={state.metadata.webpage_url || url}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[10px] text-pink-400 hover:underline flex items-center gap-1"
+                  className="text-[11px] text-pink-400 hover:underline flex items-center gap-1"
                 >
                   Ver enlace original <ExternalLink className="w-2.5 h-2.5" />
                 </a>
@@ -343,7 +343,7 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                 <span className="font-semibold text-xs flex items-center gap-1.5 text-primary">
                   <Share2 className="w-3.5 h-3.5" /> Publicación Inmediata
                 </span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-[11px] text-muted-foreground">
                   Se envía de inmediato al canal de Telegram seleccionado.
                 </span>
               </OptionCard>
@@ -357,7 +357,7 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                 <span className="font-semibold text-xs flex items-center gap-1.5 text-pink-400">
                   <Layers className="w-3.5 h-3.5" /> Reservorio Telegram
                 </span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-[11px] text-muted-foreground">
                   Almacena el clip para goteo programado en campañas de difusión.
                 </span>
               </OptionCard>
@@ -371,7 +371,7 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                 <Layers className="w-3.5 h-3.5 text-primary" />
                 <span>Formato / Telegram Stories (9:16):</span>
               </label>
-              <span className="text-[10px] font-mono text-muted-foreground">FFmpeg Canvas</span>
+              <span className="text-[11px] font-mono text-muted-foreground">FFmpeg Canvas</span>
             </div>
             <div className="grid grid-cols-3 gap-2">
               {[
@@ -389,7 +389,7 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                     onClick={() => setState((prev) => ({ ...prev, aspectRatioMode: ar.id as any }))}
                   >
                     <span className="font-semibold text-xs text-foreground font-mono">{ar.label}</span>
-                    <span className="text-[10px] text-muted-foreground">{ar.desc}</span>
+                    <span className="text-[11px] text-muted-foreground">{ar.desc}</span>
                   </OptionCard>
                 );
               })}
@@ -404,7 +404,7 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                 Story Slicer 60s (Segmentación Inteligente)
               </span>
               <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono text-muted-foreground">{state.sliceStories ? "ACTIVADO (60s)" : "DESACTIVADO"}</span>
+                  <span className="text-[11px] font-mono text-muted-foreground">{state.sliceStories ? "ACTIVADO (60s)" : "DESACTIVADO"}</span>
                   <Switch
                     checked={state.sliceStories}
                     onCheckedChange={(checked) => setState((prev) => ({ ...prev, sliceStories: checked }))}
@@ -422,7 +422,7 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
 
             {state.sliceStories && (
               <div className="space-y-1">
-                <label className="text-[10px] font-mono text-muted-foreground">Forma de Despacho:</label>
+                <label className="text-[11px] font-mono text-muted-foreground">Forma de Despacho:</label>
                 <div className="grid grid-cols-2 gap-2">
                   <OptionCard
                     selected={state.sliceDispatchMode === "ALBUM"}
@@ -431,7 +431,7 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                     onClick={() => setState((prev) => ({ ...prev, sliceDispatchMode: "ALBUM" }))}
                   >
                     <span className="font-semibold text-xs text-foreground font-mono">Álbum (Media Group)</span>
-                    <span className="text-[10px] text-muted-foreground">Envía todas las partes juntas en un solo post</span>
+                    <span className="text-[11px] text-muted-foreground">Envía todas las partes juntas en un solo post</span>
                   </OptionCard>
 
                   <OptionCard
@@ -441,7 +441,7 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                     onClick={() => setState((prev) => ({ ...prev, sliceDispatchMode: "SEQUENTIAL" }))}
                   >
                     <span className="font-semibold text-xs text-foreground font-mono">Secuencial (Parte 1/N)</span>
-                    <span className="text-[10px] text-muted-foreground">Mensajes consecutivos con etiquetas individuales</span>
+                    <span className="text-[11px] text-muted-foreground">Mensajes consecutivos con etiquetas individuales</span>
                   </OptionCard>
                 </div>
               </div>
@@ -456,7 +456,7 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                 Subtítulos Cinéticos (Auto Burn-in)
               </span>
               <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono text-muted-foreground">{state.burnSubtitles ? "ACTIVADO" : "DESACTIVADO"}</span>
+                  <span className="text-[11px] font-mono text-muted-foreground">{state.burnSubtitles ? "ACTIVADO" : "DESACTIVADO"}</span>
                   <Switch
                     checked={state.burnSubtitles}
                     onCheckedChange={(checked) => setState((prev) => ({ ...prev, burnSubtitles: checked }))}
@@ -467,7 +467,7 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
 
             {state.burnSubtitles && (
               <div className="space-y-1">
-                <label className="text-[10px] font-mono text-muted-foreground">Estilo Visual de Subtítulos:</label>
+                <label className="text-[11px] font-mono text-muted-foreground">Estilo Visual de Subtítulos:</label>
                 <div className="grid grid-cols-3 gap-2">
                   <OptionCard
                     selected={state.subtitleStyle === "KINETIC_YELLOW"}
@@ -476,7 +476,7 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                     onClick={() => setState((prev) => ({ ...prev, subtitleStyle: "KINETIC_YELLOW" }))}
                   >
                     <span className="font-semibold text-xs text-yellow-300 font-mono">Kinetic Yellow</span>
-                    <span className="text-[10px] text-muted-foreground">Amarillo Stories con contorno</span>
+                    <span className="text-[11px] text-muted-foreground">Amarillo Stories con contorno</span>
                   </OptionCard>
                   <OptionCard
                     selected={state.subtitleStyle === "CLASSIC_WHITE"}
@@ -485,7 +485,7 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                     onClick={() => setState((prev) => ({ ...prev, subtitleStyle: "CLASSIC_WHITE" }))}
                   >
                     <span className="font-semibold text-xs text-foreground font-mono">Classic White</span>
-                    <span className="text-[10px] text-muted-foreground">Blanco nítido moderno</span>
+                    <span className="text-[11px] text-muted-foreground">Blanco nítido moderno</span>
                   </OptionCard>
                   <OptionCard
                     selected={state.subtitleStyle === "BOXED_BLACK"}
@@ -494,7 +494,7 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                     onClick={() => setState((prev) => ({ ...prev, subtitleStyle: "BOXED_BLACK" }))}
                   >
                     <span className="font-semibold text-xs text-foreground font-mono">Caja Oscura</span>
-                    <span className="text-[10px] text-muted-foreground">Fondo traslúcido legible</span>
+                    <span className="text-[11px] text-muted-foreground">Fondo traslúcido legible</span>
                   </OptionCard>
                 </div>
               </div>
@@ -508,12 +508,12 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                 <ImageIcon className="w-3.5 h-3.5 text-emerald-400" />
                 Portada Nítida (Anti-cuadro negro):
               </span>
-              <span className="text-[10px] text-muted-foreground">
+              <span className="text-[11px] text-muted-foreground">
                 Extrae un fotograma clave del video para el preview de Telegram
               </span>
             </div>
             <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono text-muted-foreground">{state.generateThumbnail ? "ACTIVADO" : "DESACTIVADO"}</span>
+                <span className="text-[11px] font-mono text-muted-foreground">{state.generateThumbnail ? "ACTIVADO" : "DESACTIVADO"}</span>
                 <Switch
                   checked={state.generateThumbnail}
                   onCheckedChange={(checked) => setState((prev) => ({ ...prev, generateThumbnail: checked }))}

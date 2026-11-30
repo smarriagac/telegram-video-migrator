@@ -63,11 +63,11 @@ export const InlineCloningHistory: React.FC<Props> = ({ onClose }) => {
             {sourceChannel?.title || `#${selectedSourceId}`}
           </span>
           {history?.has_full_clone ? (
-            <Badge variant="admin" className="text-[10px] font-mono">
+            <Badge variant="admin" className="text-[11px] font-mono">
               ✓ Clon Completo Registrado
             </Badge>
           ) : (
-            <Badge variant="secondary" className="text-[10px] font-mono text-muted-foreground">
+            <Badge variant="secondary" className="text-[11px] font-mono text-muted-foreground">
               Parcial
             </Badge>
           )}
@@ -85,21 +85,21 @@ export const InlineCloningHistory: React.FC<Props> = ({ onClose }) => {
       {/* Metrics Row */}
       <div className="p-4 border-b border-border/70 bg-secondary/15 grid grid-cols-3 gap-3 font-mono">
         <div className="p-2.5 rounded-lg bg-card border border-border">
-          <span className="text-[10px] text-muted-foreground block uppercase">Veces Clonado</span>
+          <span className="text-[11px] text-muted-foreground block uppercase">Veces Clonado</span>
           <span className="text-base font-bold text-foreground mt-0.5 block">
             {history?.total_clones ?? 0} {(history?.total_clones ?? 0) === 1 ? "ejecución" : "ejecuciones"}
           </span>
         </div>
 
         <div className="p-2.5 rounded-lg bg-card border border-border">
-          <span className="text-[10px] text-muted-foreground block uppercase">Alcance</span>
+          <span className="text-[11px] text-muted-foreground block uppercase">Alcance</span>
           <span className="text-base font-bold text-foreground mt-0.5 block">
             {history?.has_full_clone ? "100% Completo" : "Clonación Selectiva"}
           </span>
         </div>
 
         <div className="p-2.5 rounded-lg bg-card border border-border">
-          <span className="text-[10px] text-muted-foreground block uppercase">Último Destino</span>
+          <span className="text-[11px] text-muted-foreground block uppercase">Último Destino</span>
           <span className="text-xs font-semibold text-primary mt-1 block truncate">
             {history?.jobs?.[0]?.target_title || "Ninguno"}
           </span>
@@ -164,16 +164,16 @@ export const InlineCloningHistory: React.FC<Props> = ({ onClose }) => {
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
                       <span className="font-semibold text-foreground">{j.target_title || `Canal #${j.target_id}`}</span>
-                      <span className="text-[10px] text-muted-foreground font-mono">
+                      <span className="text-[11px] text-muted-foreground font-mono">
                         {j.created_at ? new Date(j.created_at).toLocaleString() : ""}
                       </span>
                     </div>
-                    <span className="text-[10px] text-muted-foreground font-mono block">
+                    <span className="text-[11px] text-muted-foreground font-mono block">
                       {j.processed_videos} videos transferidos · Job #{j.job_id.slice(0, 8)}
                     </span>
                   </div>
 
-                  <Badge variant={j.is_full_migration ? "admin" : "secondary"} className="text-[10px] font-mono">
+                  <Badge variant={j.is_full_migration ? "admin" : "secondary"} className="text-[11px] font-mono">
                     {j.is_full_migration ? "Completo" : "Parcial"}
                   </Badge>
                 </div>
@@ -198,7 +198,7 @@ export const InlineCloningHistory: React.FC<Props> = ({ onClose }) => {
                       {it.caption || <span className="text-muted-foreground italic font-mono">Sin texto</span>}
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono text-muted-foreground shrink-0">
+                  <span className="text-[11px] font-mono text-muted-foreground shrink-0">
                     Msg #{it.source_message_id} → #{it.target_message_id || "?"}
                   </span>
                 </div>

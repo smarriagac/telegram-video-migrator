@@ -89,7 +89,7 @@ export const AnalyticsView: React.FC = () => {
       <ViewHeader>
         <div className="flex items-center justify-between w-full gap-2">
           <div className="flex items-center gap-2">
-            <Badge variant="outline" className="text-[10px] font-mono bg-primary/10 text-primary border-primary/30">
+            <Badge variant="outline" className="text-[11px] font-mono bg-primary/10 text-primary border-primary/30">
               Centro de Telemetría MTProto
             </Badge>
             <span className="text-xs text-muted-foreground font-mono hidden sm:inline">
@@ -98,7 +98,7 @@ export const AnalyticsView: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap sm:flex-nowrap justify-end">
-            <span className="text-[10px] text-muted-foreground font-mono hidden md:inline">
+            <span className="text-[11px] text-muted-foreground font-mono hidden md:inline">
               Actualizado: {new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
             </span>
             <Button
@@ -153,7 +153,7 @@ export const AnalyticsView: React.FC = () => {
           {/* KPI 1: Bandwidth Savings */}
           <Card className="border-border bg-card shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between p-3 pb-1">
-              <CardTitle className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">
+              <CardTitle className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">
                 Ancho de Banda Ahorrado
               </CardTitle>
               <HardDrive className="h-4 w-4 text-emerald-400" />
@@ -166,7 +166,7 @@ export const AnalyticsView: React.FC = () => {
                 Tráfico local evitado vía cloning MTProto
               </p>
               <div className="mt-2">
-                <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-[9px] font-mono">
+                <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-[11px] font-mono">
                   Zero Descarga Local
                 </Badge>
               </div>
@@ -176,7 +176,7 @@ export const AnalyticsView: React.FC = () => {
           {/* KPI 2: Total Migrated Items */}
           <Card className="border-border bg-card shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between p-3 pb-1">
-              <CardTitle className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">
+              <CardTitle className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">
                 Archivos Migrados
               </CardTitle>
               <FileVideo className="h-4 w-4 text-primary" />
@@ -189,7 +189,7 @@ export const AnalyticsView: React.FC = () => {
                 {data ? `${data.total_jobs} trabajos ejecutados en total` : "Cargando..."}
               </p>
               <div className="mt-2">
-                <Badge variant="outline" className="border-primary/30 bg-primary/10 text-primary text-[9px] font-mono">
+                <Badge variant="outline" className="border-primary/30 bg-primary/10 text-primary text-[11px] font-mono">
                   {data ? `${data.efficiency_percent}% Eficiencia Nube` : "99.8% Eficiencia"}
                 </Badge>
               </div>
@@ -199,7 +199,7 @@ export const AnalyticsView: React.FC = () => {
           {/* KPI 3: Prevented Duplicates */}
           <Card className="border-border bg-card shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between p-3 pb-1">
-              <CardTitle className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">
+              <CardTitle className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">
                 Duplicados Filtrados
               </CardTitle>
               <ShieldCheck className="h-4 w-4 text-amber-400" />
@@ -212,7 +212,7 @@ export const AnalyticsView: React.FC = () => {
                 Fingerprints SHA256 & Perceptuales
               </p>
               <div className="mt-2">
-                <Badge variant="outline" className="border-amber-500/30 bg-amber-500/10 text-amber-400 text-[9px] font-mono">
+                <Badge variant="outline" className="border-amber-500/30 bg-amber-500/10 text-amber-400 text-[11px] font-mono">
                   Deduplicación Automática
                 </Badge>
               </div>
@@ -222,7 +222,7 @@ export const AnalyticsView: React.FC = () => {
           {/* KPI 4: Live Sync Channels */}
           <Card className="border-border bg-card shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between p-3 pb-1">
-              <CardTitle className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">
+              <CardTitle className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">
                 Canales en Auto-Sync
               </CardTitle>
               <Radio className="h-4 w-4 text-primary" />
@@ -235,7 +235,7 @@ export const AnalyticsView: React.FC = () => {
                 Rutas activas escuchando eventos push
               </p>
               <div className="mt-2">
-                <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-[9px] font-mono">
+                <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-[11px] font-mono">
                   Live Push Daemon Activo
                 </Badge>
               </div>
@@ -259,7 +259,7 @@ export const AnalyticsView: React.FC = () => {
                   Archivos transferidos y ancho de banda estimado por día en Telegram.
                 </CardDescription>
               </div>
-              <Badge variant="outline" className="border-border bg-secondary text-foreground text-[10px] font-mono">
+              <Badge variant="outline" className="border-border bg-secondary text-foreground text-[11px] font-mono">
                 Últimos 30 Días
               </Badge>
             </div>
@@ -268,7 +268,7 @@ export const AnalyticsView: React.FC = () => {
             {/* Highlights row */}
             <div className="grid grid-cols-2 gap-2.5 pb-2 border-b border-border/70 font-mono text-xs">
               <div className="p-2.5 bg-secondary/50 rounded-lg border border-border">
-                <span className="text-[10px] text-muted-foreground uppercase block">Día Pico de Tráfico</span>
+                <span className="text-[11px] text-muted-foreground uppercase block">Día Pico de Tráfico</span>
                 <p className="text-sm font-bold text-foreground mt-0.5">
                   {topDay ? topDay.date : "—"}
                 </p>
@@ -277,7 +277,7 @@ export const AnalyticsView: React.FC = () => {
                 </span>
               </div>
               <div className="p-2.5 bg-secondary/50 rounded-lg border border-border">
-                <span className="text-[10px] text-muted-foreground uppercase block">Promedio de Ahorro</span>
+                <span className="text-[11px] text-muted-foreground uppercase block">Promedio de Ahorro</span>
                 <p className="text-sm font-bold text-foreground mt-0.5">~25.0 MB / item</p>
                 <span className="text-[11px] text-muted-foreground block">
                   Bypass de descarga a disco
@@ -384,7 +384,7 @@ export const AnalyticsView: React.FC = () => {
                     </div>
                     <div className="w-20 text-right shrink-0 font-mono text-[11px] text-muted-foreground tabular-nums">
                       <span className="text-foreground font-semibold">{item.count.toLocaleString()}</span>{" "}
-                      <span className="text-[10px] text-muted-foreground">({item.pct}%)</span>
+                      <span className="text-[11px] text-muted-foreground">({item.pct}%)</span>
                     </div>
                   </div>
                 );
@@ -393,23 +393,23 @@ export const AnalyticsView: React.FC = () => {
 
             {/* Pipeline Telemetry Gauges */}
             <div className="pt-2.5 border-t border-border/70 space-y-2">
-              <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider block font-mono">
+              <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block font-mono">
                 Telemetría de Rendimiento
               </span>
               <div className="grid grid-cols-3 gap-2 text-center font-mono text-xs">
                 <div className="p-2 rounded-lg bg-secondary/50 border border-border">
-                  <span className="text-[9px] text-muted-foreground uppercase block">Velocidad</span>
+                  <span className="text-[11px] text-muted-foreground uppercase block">Velocidad</span>
                   <span className="text-primary font-bold text-xs mt-0.5 block flex items-center justify-center gap-1">
                     <Zap className="w-3 h-3 text-primary" />
                     <span>~1.8s</span>
                   </span>
                 </div>
                 <div className="p-2 rounded-lg bg-secondary/50 border border-border">
-                  <span className="text-[9px] text-muted-foreground uppercase block">Bypass Disco</span>
+                  <span className="text-[11px] text-muted-foreground uppercase block">Bypass Disco</span>
                   <span className="text-emerald-400 font-bold text-xs mt-0.5 block">100.0%</span>
                 </div>
                 <div className="p-2 rounded-lg bg-secondary/50 border border-border">
-                  <span className="text-[9px] text-muted-foreground uppercase block">Daemon Push</span>
+                  <span className="text-[11px] text-muted-foreground uppercase block">Daemon Push</span>
                   <span className="text-emerald-400 font-bold text-xs mt-0.5 block">ONLINE</span>
                 </div>
               </div>
@@ -436,7 +436,7 @@ export const AnalyticsView: React.FC = () => {
               </div>
             </div>
 
-            <Badge variant="outline" className="text-[10px] font-mono border-emerald-500/30 text-emerald-400 bg-emerald-500/10">
+            <Badge variant="outline" className="text-[11px] font-mono border-emerald-500/30 text-emerald-400 bg-emerald-500/10">
               ● Transmisión en Tiempo Real
             </Badge>
           </div>
@@ -447,7 +447,7 @@ export const AnalyticsView: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-border/80 bg-secondary/40 font-mono text-[10px] uppercase text-muted-foreground">
+                  <tr className="border-b border-border/80 bg-secondary/40 font-mono text-[11px] uppercase text-muted-foreground">
                     <th className="py-2.5 px-4 font-semibold">Ruta de Transferencia (Origen → Destino)</th>
                     <th className="py-2.5 px-4 font-semibold text-center">Elementos</th>
                     <th className="py-2.5 px-4 font-semibold text-center">Volumen Ahorrado</th>
@@ -506,20 +506,20 @@ export const AnalyticsView: React.FC = () => {
                       {/* Status */}
                       <td className="py-3 px-4 text-right">
                         {item.status === "COMPLETED" ? (
-                          <Badge variant="outline" className="border-emerald-500/30 text-emerald-400 bg-emerald-500/10 text-[10px] gap-1">
+                          <Badge variant="outline" className="border-emerald-500/30 text-emerald-400 bg-emerald-500/10 text-[11px] gap-1">
                             <CheckCircle2 className="w-3 h-3" />
                             Completado
                           </Badge>
                         ) : item.status === "RUNNING" ? (
-                          <Badge variant="outline" className="border-primary/30 text-primary bg-primary/10 text-[10px] gap-1 animate-pulse">
+                          <Badge variant="outline" className="border-primary/30 text-primary bg-primary/10 text-[11px] gap-1 animate-pulse">
                             En Ejecución
                           </Badge>
                         ) : item.status === "SCHEDULED" ? (
-                          <Badge variant="outline" className="border-cyan-500/30 text-cyan-400 bg-cyan-500/10 text-[10px] gap-1">
+                          <Badge variant="outline" className="border-cyan-500/30 text-cyan-400 bg-cyan-500/10 text-[11px] gap-1">
                             Programado
                           </Badge>
                         ) : (
-                          <Badge variant="secondary" className="text-[10px]">
+                          <Badge variant="secondary" className="text-[11px]">
                             {item.status}
                           </Badge>
                         )}
@@ -549,7 +549,7 @@ export const AnalyticsView: React.FC = () => {
                 <Sparkles className="w-3.5 h-3.5 text-primary" />
                 Canales con Mayor Volumen de Clonación
               </CardTitle>
-              <Badge variant="outline" className="text-[10px] font-mono">
+              <Badge variant="outline" className="text-[11px] font-mono">
                 Top {data.top_channels.length}
               </Badge>
             </div>
@@ -562,7 +562,7 @@ export const AnalyticsView: React.FC = () => {
                   className="p-3 rounded-lg border border-border/80 bg-secondary/30 flex flex-col justify-between space-y-2"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="w-5 h-5 rounded-full bg-primary/15 text-primary font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+                    <span className="w-5 h-5 rounded-full bg-primary/15 text-primary font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
                       #{idx + 1}
                     </span>
                     <ChatAvatar

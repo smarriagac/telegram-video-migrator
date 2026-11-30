@@ -150,21 +150,21 @@ export const RateGovernorCard: React.FC = () => {
     switch (status) {
       case "FROZEN":
         return (
-          <Badge className="bg-rose-500/20 text-rose-400 border-rose-500/30 text-[10px] font-mono gap-1 animate-pulse">
+          <Badge className="bg-rose-500/20 text-rose-400 border-rose-500/30 text-[11px] font-mono gap-1 animate-pulse">
             <Flame className="w-3 h-3" />
             <span>CONGELADO ({remainingFreeze}s)</span>
           </Badge>
         );
       case "THROTTLED":
         return (
-          <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30 text-[10px] font-mono gap-1">
+          <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30 text-[11px] font-mono gap-1">
             <AlertTriangle className="w-3 h-3" />
             <span>MODULADO (AIMD)</span>
           </Badge>
         );
       default:
         return (
-          <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-500/30 text-[10px] font-mono gap-1">
+          <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-500/30 text-[11px] font-mono gap-1">
             <CheckCircle2 className="w-3 h-3" />
             <span>SALUDABLE</span>
           </Badge>
@@ -185,7 +185,7 @@ export const RateGovernorCard: React.FC = () => {
               <h3 className="text-sm font-semibold text-foreground font-mono">
                 Gobernador Adaptativo de Concurrencia (AIMD)
               </h3>
-              <Badge variant="outline" className="text-[10px] font-mono bg-secondary border-border">
+              <Badge variant="outline" className="text-[11px] font-mono bg-secondary border-border">
                 Token Bucket
               </Badge>
             </div>

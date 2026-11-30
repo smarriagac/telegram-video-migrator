@@ -151,7 +151,7 @@ export const ChatProfileModal: React.FC<ChatProfileModalProps> = ({
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uiState.isUploadingPhoto}
-                className="h-auto hover:bg-transparent absolute inset-0 bg-black/60 rounded-2xl opacity-0 group-hover/avatar:opacity-100 flex flex-col items-center justify-center text-white text-[10px] font-medium transition-all backdrop-blur-[2px] cursor-pointer"
+                className="h-auto hover:bg-transparent absolute inset-0 bg-black/60 rounded-2xl opacity-0 group-hover/avatar:opacity-100 flex flex-col items-center justify-center text-white text-[11px] font-medium transition-all backdrop-blur-[2px] cursor-pointer"
                 title="Cambiar foto del canal/chat"
               >
                 {uiState.isUploadingPhoto ? (
@@ -169,12 +169,12 @@ export const ChatProfileModal: React.FC<ChatProfileModalProps> = ({
           <DialogTitle className="text-base font-bold text-foreground flex items-center justify-center gap-1.5 flex-wrap">
             <span>{chat.title}</span>
             {chat.is_creator && (
-              <Badge variant="outline" className="text-[9px] bg-amber-500/10 text-amber-400 border-amber-500/30">
+              <Badge variant="outline" className="text-[11px] bg-amber-500/10 text-amber-400 border-amber-500/30">
                 PROPIETARIO
               </Badge>
             )}
             {chat.is_admin && !chat.is_creator && (
-              <Badge variant="outline" className="text-[9px] bg-primary/10 text-primary border-primary/30">
+              <Badge variant="outline" className="text-[11px] bg-primary/10 text-primary border-primary/30">
                 ADMIN
               </Badge>
             )}
@@ -220,7 +220,7 @@ export const ChatProfileModal: React.FC<ChatProfileModalProps> = ({
                 )}
                 <span>Tipo:</span>
               </span>
-              <Badge variant="outline" className="text-[10px] uppercase font-mono">
+              <Badge variant="outline" className="text-[11px] uppercase font-mono">
                 {chat.type}
               </Badge>
             </div>

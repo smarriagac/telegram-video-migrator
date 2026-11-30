@@ -176,7 +176,7 @@ export const CreateAlbumModal: React.FC<CreateAlbumModalProps> = ({
               <div className="min-w-0">
                 <DialogTitle className="text-sm font-semibold text-foreground flex items-center gap-1.5 flex-wrap">
                   <span className="truncate">Agrupar en Álbum<span className="hidden sm:inline"> (MediaGroup)</span></span>
-                  <Badge variant="outline" className="border-cyan-500/30 text-cyan-300 bg-cyan-500/10 text-[10px] font-mono shrink-0">
+                  <Badge variant="outline" className="border-cyan-500/30 text-cyan-300 bg-cyan-500/10 text-[11px] font-mono shrink-0">
                     {count} elementos
                   </Badge>
                 </DialogTitle>
@@ -242,10 +242,10 @@ export const CreateAlbumModal: React.FC<CreateAlbumModalProps> = ({
                     className="relative rounded-md border border-border/80 bg-card p-1.5 flex flex-col justify-between overflow-hidden shadow-xs"
                   >
                     <div className="flex items-center justify-between gap-1 mb-1">
-                      <span className="text-[10px] font-mono font-bold text-cyan-400">
+                      <span className="text-[11px] font-mono font-bold text-cyan-400">
                         #{index + 1}
                       </span>
-                      <span className="text-[9px] font-mono text-muted-foreground truncate">
+                      <span className="text-[11px] font-mono text-muted-foreground truncate">
                         id:{msg.id}
                       </span>
                     </div>
@@ -260,7 +260,7 @@ export const CreateAlbumModal: React.FC<CreateAlbumModalProps> = ({
                       )}
                     </div>
 
-                    <p className="text-[9px] text-muted-foreground truncate font-mono mt-0.5" title={msg.text || "Sin texto"}>
+                    <p className="text-[11px] text-muted-foreground truncate font-mono mt-0.5" title={msg.text || "Sin texto"}>
                       {msg.text ? msg.text.slice(0, 20) : `[${msg.media_type || "media"}]`}
                     </p>
                   </div>
@@ -276,7 +276,7 @@ export const CreateAlbumModal: React.FC<CreateAlbumModalProps> = ({
                 <Hash className="w-3.5 h-3.5 text-cyan-400" />
                 Mensaje / Hashtag Compartido del Álbum:
               </label>
-              <span className="text-[10px] text-muted-foreground font-mono">
+              <span className="text-[11px] text-muted-foreground font-mono">
                 {formState.caption.length}/1024 caracteres
               </span>
             </div>
@@ -292,7 +292,7 @@ export const CreateAlbumModal: React.FC<CreateAlbumModalProps> = ({
 
             {/* Quick Tag Presets */}
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] text-muted-foreground flex items-center gap-1 mr-1">
+              <span className="text-[11px] text-muted-foreground flex items-center gap-1 mr-1">
                 Atajos:
               </span>
               {["#ejemplo1", "#pack", "#galeria", "#destacado", "#temporada1"].map((t) => (
@@ -300,7 +300,7 @@ export const CreateAlbumModal: React.FC<CreateAlbumModalProps> = ({
                   key={t}
                   type="button"
                   onClick={() => addTagPreset(t)}
-                  className="h-auto hover:bg-transparent px-2 py-0.5 rounded text-[10px] font-mono bg-secondary/70 border border-border text-muted-foreground hover:text-cyan-300 hover:border-cyan-500/30 hover:bg-cyan-500/10 transition-colors"
+                  className="h-auto hover:bg-transparent px-2 py-0.5 rounded text-[11px] font-mono bg-secondary/70 border border-border text-muted-foreground hover:text-cyan-300 hover:border-cyan-500/30 hover:bg-cyan-500/10 transition-colors"
                 >
                   {t}
                 </Button>
@@ -345,7 +345,7 @@ export const CreateAlbumModal: React.FC<CreateAlbumModalProps> = ({
                     scheduledAt: !prev.isScheduled ? new Date(Date.now() + 15 * 60000).toISOString() : null,
                   }))
                 }
-                className={`h-auto hover:bg-transparent text-[10px] px-2 py-0.5 rounded-full font-mono border transition-all ${
+                className={`h-auto hover:bg-transparent text-[11px] px-2 py-0.5 rounded-full font-mono border transition-all ${
                   formState.isScheduled
                     ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/40 font-semibold hover:bg-cyan-500/20"
                     : "bg-secondary text-muted-foreground border-border hover:text-foreground"

@@ -501,7 +501,7 @@ export const HashtagDirectoryModal: React.FC<HashtagDirectoryModalProps> = ({
                         <span>{h.tag}</span>
                         <Badge
                           variant="secondary"
-                          className="px-1 py-0 text-[10px] h-4 bg-slate-800 text-slate-300 border-none group-hover:bg-slate-700"
+                          className="px-1 py-0 text-[11px] h-4 bg-slate-800 text-slate-300 border-none group-hover:bg-slate-700"
                         >
                           {h.count}
                         </Badge>

@@ -55,7 +55,7 @@ export function TabBar<T extends string>({ tabs, activeTab, onChange, ariaLabel,
               <span>{label}</span>
             )}
             {badge !== undefined && badge > 0 && (
-              <Badge variant="secondary" className="px-1 py-0 text-[9px] font-mono shrink-0">
+              <Badge variant="secondary" className="px-1 py-0 text-[11px] font-mono shrink-0">
                 {badge}
               </Badge>
             )}
