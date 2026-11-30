@@ -27,6 +27,7 @@ import {
 } from "../../infrastructure/rulesPlaygroundApi";
 import { useMigrationStore } from "../../application/useMigrationStore";
 import { cn } from "@/shared/lib/utils";
+import { Checkbox } from "@/shared/components/ui/checkbox";
 
 export const RulesPlaygroundCard: React.FC = () => {
   // STRICT ARCHITECTURAL CONSTRAINT: At most 2 useState hooks
@@ -165,7 +166,7 @@ export const RulesPlaygroundCard: React.FC = () => {
                 Parámetros de Simulación
               </h3>
             </div>
-            <Badge variant="outline" className="text-[10px] bg-primary/10 text-primary border-primary/20">
+            <Badge variant="outline" className="text-[11px] bg-primary/10 text-primary border-primary/20">
               Live Preview
             </Badge>
           </div>
@@ -178,19 +179,20 @@ export const RulesPlaygroundCard: React.FC = () => {
             </label>
             <div className="grid grid-cols-3 gap-2">
               {(["16:9", "9:16", "1:1"] as const).map((ratio) => (
-                <button
+                <Button variant="ghost"
                   key={ratio}
                   type="button"
                   onClick={() => setConfig((prev) => ({ ...prev, aspectRatio: ratio }))}
                   className={cn(
+"h-auto hover:bg-transparent",
                     "py-1.5 px-2 rounded-md text-xs font-mono font-medium border text-center transition-all",
                     config.aspectRatio === ratio
-                      ? "bg-primary text-primary-foreground border-primary shadow-sm font-semibold"
+                      ? "bg-primary text-primary-foreground border-primary shadow-sm font-semibold hover:bg-primary"
                       : "bg-secondary/50 border-border text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {ratio}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -221,7 +223,7 @@ export const RulesPlaygroundCard: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-2 pt-1">
               <div>
-                <span className="text-[10px] text-muted-foreground block mb-1">Posición Watermark:</span>
+                <span className="text-[11px] text-muted-foreground block mb-1">Posición Watermark:</span>
                 <Select
                   value={config.watermarkPosition}
                   onValueChange={(val: any) => setConfig((prev) => ({ ...prev, watermarkPosition: val }))}
@@ -240,7 +242,7 @@ export const RulesPlaygroundCard: React.FC = () => {
               </div>
 
               <div>
-                <span className="text-[10px] text-muted-foreground block mb-1">Zona Delogo (Remoción):</span>
+                <span className="text-[11px] text-muted-foreground block mb-1">Zona Delogo (Remoción):</span>
                 <Select
                   value={config.delogoPreset}
                   onValueChange={(val: any) => setConfig((prev) => ({ ...prev, delogoPreset: val }))}
@@ -264,7 +266,7 @@ export const RulesPlaygroundCard: React.FC = () => {
           <div className="space-y-1.5 pt-1 border-t border-border">
             <div className="flex items-center justify-between">
               <label className="text-xs font-semibold text-foreground">Subtítulo de Prueba</label>
-              <span className="text-[10px] text-muted-foreground font-mono">
+              <span className="text-[11px] text-muted-foreground font-mono">
                 {config.caption.length} caracteres
               </span>
             </div>
@@ -285,7 +287,7 @@ export const RulesPlaygroundCard: React.FC = () => {
                 <span>IA Semántica & Traductor</span>
               </label>
               <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                <span className="font-mono text-[10px]">Activar:</span>
+                <span className="font-mono text-[11px]">Activar:</span>
                 <Switch
                   checked={config.aiEnabled}
                   onCheckedChange={(checked) => setConfig((prev) => ({ ...prev, aiEnabled: checked }))}
@@ -297,7 +299,7 @@ export const RulesPlaygroundCard: React.FC = () => {
               <div className="p-2.5 rounded-lg bg-purple-500/5 border border-purple-500/20 space-y-2.5">
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div>
-                    <span className="text-[10px] text-muted-foreground block mb-1">Idioma Destino:</span>
+                    <span className="text-[11px] text-muted-foreground block mb-1">Idioma Destino:</span>
                     <Select
                       value={config.aiTargetLang}
                       onValueChange={(val: any) => setConfig((prev) => ({ ...prev, aiTargetLang: val }))}
@@ -316,7 +318,7 @@ export const RulesPlaygroundCard: React.FC = () => {
                   </div>
 
                   <div>
-                    <span className="text-[10px] text-muted-foreground block mb-1">Tono Editorial:</span>
+                    <span className="text-[11px] text-muted-foreground block mb-1">Tono Editorial:</span>
                     <Select
                       value={config.aiTone}
                       onValueChange={(val: any) => setConfig((prev) => ({ ...prev, aiTone: val }))}
@@ -337,8 +339,7 @@ export const RulesPlaygroundCard: React.FC = () => {
 
                 <div className="flex items-center justify-between pt-1 text-[11px] text-muted-foreground">
                   <label className="flex items-center gap-1.5 cursor-pointer">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={config.aiAutoHashtags}
                       onChange={(e) => setConfig((prev) => ({ ...prev, aiAutoHashtags: e.target.checked }))}
                       className="rounded border-border"
@@ -346,8 +347,7 @@ export const RulesPlaygroundCard: React.FC = () => {
                     <span>Hashtags automáticos (#)</span>
                   </label>
                   <label className="flex items-center gap-1.5 cursor-pointer">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={config.aiCleanSpam}
                       onChange={(e) => setConfig((prev) => ({ ...prev, aiCleanSpam: e.target.checked }))}
                       className="rounded border-border"
@@ -429,7 +429,7 @@ export const RulesPlaygroundCard: React.FC = () => {
                   }}
                   className="border-2 border-dashed border-rose-500/80 bg-rose-500/20 backdrop-blur-sm z-10 flex items-center justify-center"
                 >
-                  <span className="text-[9px] font-mono font-bold text-rose-300 uppercase px-1 bg-black/70 rounded">
+                  <span className="text-[11px] font-mono font-bold text-rose-300 uppercase px-1 bg-black/70 rounded">
                     Delogo: {result.delogo.preset}
                   </span>
                 </div>
@@ -454,7 +454,7 @@ export const RulesPlaygroundCard: React.FC = () => {
               {result?.caption && (
                 <div className="flex items-center gap-2">
                   {(result as any)?.caption?.ai_details?.enabled && (
-                    <Badge variant="outline" className="text-[10px] text-purple-400 border-purple-500/30 bg-purple-500/10 font-mono flex items-center gap-1">
+                    <Badge variant="outline" className="text-[11px] text-purple-400 border-purple-500/30 bg-purple-500/10 font-mono flex items-center gap-1">
                       <Wand2 className="w-2.5 h-2.5" />
                       <span>IA Activa</span>
                     </Badge>
@@ -462,7 +462,7 @@ export const RulesPlaygroundCard: React.FC = () => {
                   <Badge
                     variant="outline"
                     className={cn(
-                      "text-[10px] font-mono",
+                      "text-[11px] font-mono",
                       result.caption.delta_length <= 0
                         ? "text-emerald-400 border-emerald-500/30 bg-emerald-500/10"
                         : "text-amber-400 border-amber-500/30 bg-amber-500/10"
@@ -477,7 +477,7 @@ export const RulesPlaygroundCard: React.FC = () => {
             {/* Side-by-side or stacked diff */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
               <div className="p-2.5 rounded-md bg-secondary/30 border border-border space-y-1">
-                <span className="text-[10px] font-semibold text-muted-foreground block uppercase tracking-wider">
+                <span className="text-[11px] font-semibold text-muted-foreground block uppercase tracking-wider">
                   Texto Original
                 </span>
                 <p className="text-muted-foreground whitespace-pre-wrap font-sans text-[11px] leading-relaxed">
@@ -486,7 +486,7 @@ export const RulesPlaygroundCard: React.FC = () => {
               </div>
 
               <div className="p-2.5 rounded-md bg-primary/5 border border-primary/20 space-y-1">
-                <span className="text-[10px] font-semibold text-primary block uppercase tracking-wider">
+                <span className="text-[11px] font-semibold text-primary block uppercase tracking-wider">
                   Texto Transformado (Salida)
                 </span>
                 <p

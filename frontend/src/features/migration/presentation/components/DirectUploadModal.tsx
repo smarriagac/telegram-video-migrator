@@ -159,7 +159,7 @@ export const DirectUploadModal: React.FC<Props> = ({
               {targetChannelTitle || (targetChannelId ? `#${targetChannelId}` : "Sin seleccionar")}
             </span>
           </div>
-          <span className="text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 px-1.5 py-0.5 rounded font-mono flex items-center gap-1">
+          <span className="text-[11px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 px-1.5 py-0.5 rounded font-mono flex items-center gap-1">
             <Tv className="w-3 h-3" /> Publicación Directa
           </span>
         </div>
@@ -207,7 +207,7 @@ export const DirectUploadModal: React.FC<Props> = ({
                   <p className="text-xs font-semibold text-foreground">
                     Hacé click para buscar o arrastrá tu archivo aquí
                   </p>
-                  <p className="text-[10px] text-muted-foreground mt-0.5 font-mono">
+                  <p className="text-[11px] text-muted-foreground mt-0.5 font-mono">
                     Soporta MP4, MKV, MOV, JPG, PNG, WEBP, PDF y más
                   </p>
                 </div>
@@ -222,21 +222,21 @@ export const DirectUploadModal: React.FC<Props> = ({
                     <p className="text-xs font-semibold text-foreground truncate font-mono">
                       {selectedFile.name}
                     </p>
-                    <p className="text-[10px] font-mono text-primary mt-0.5">
+                    <p className="text-[11px] font-mono text-primary mt-0.5">
                       {formatBytes(selectedFile.size)} · {selectedFile.type || "Archivo"}
                     </p>
                   </div>
                 </div>
 
-                <button
+                <Button aria-label="Limpiar" variant="ghost"
                   type="button"
                   onClick={handleRemoveFile}
                   disabled={isUploading}
-                  className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+                  className="h-auto hover:bg-transparent p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
                   title="Eliminar archivo seleccionado"
                 >
                   <X className="w-4 h-4" />
-                </button>
+                </Button>
               </div>
             )}
 

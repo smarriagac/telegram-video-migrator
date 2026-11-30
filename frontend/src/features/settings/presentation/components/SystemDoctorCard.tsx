@@ -120,7 +120,7 @@ export const SystemDoctorCard: React.FC = () => {
                     : "destructive"
                 }
                 className={cn(
-                  "text-[10px] font-bold px-2 py-0.5 uppercase tracking-wider",
+                  "text-[11px] font-bold px-2 py-0.5 uppercase tracking-wider",
                   overallStatus === "HEALTHY" && "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
                 )}
               >
@@ -189,7 +189,7 @@ export const SystemDoctorCard: React.FC = () => {
               <Badge
                 variant="outline"
                 className={cn(
-                  "text-[10px] uppercase font-bold",
+                  "text-[11px] uppercase font-bold",
                   checks?.database.status === "HEALTHY"
                     ? "text-emerald-500 border-emerald-500/30"
                     : "text-amber-500 border-amber-500/30"
@@ -236,7 +236,7 @@ export const SystemDoctorCard: React.FC = () => {
               <Badge
                 variant="outline"
                 className={cn(
-                  "text-[10px] uppercase font-bold",
+                  "text-[11px] uppercase font-bold",
                   checks?.telegram_mtproto.status === "HEALTHY"
                     ? "text-emerald-500 border-emerald-500/30"
                     : "text-rose-500 border-rose-500/30"
@@ -289,7 +289,7 @@ export const SystemDoctorCard: React.FC = () => {
               <Badge
                 variant="outline"
                 className={cn(
-                  "text-[10px] uppercase font-bold",
+                  "text-[11px] uppercase font-bold",
                   checks?.media_engine.status === "HEALTHY"
                     ? "text-emerald-500 border-emerald-500/30"
                     : "text-amber-500 border-amber-500/30"
@@ -335,7 +335,7 @@ export const SystemDoctorCard: React.FC = () => {
               <Badge
                 variant="outline"
                 className={cn(
-                  "text-[10px] uppercase font-bold",
+                  "text-[11px] uppercase font-bold",
                   checks?.storage.status === "HEALTHY"
                     ? "text-emerald-500 border-emerald-500/30"
                     : "text-rose-500 border-rose-500/30"
@@ -393,7 +393,7 @@ export const SystemDoctorCard: React.FC = () => {
                 <Cpu className="w-4 h-4 text-amber-500" />
                 <span>Servicios de Fondo</span>
               </div>
-              <Badge variant="outline" className="text-[10px] uppercase font-bold text-emerald-500 border-emerald-500/30">
+              <Badge variant="outline" className="text-[11px] uppercase font-bold text-emerald-500 border-emerald-500/30">
                 ACTIVOS
               </Badge>
             </div>

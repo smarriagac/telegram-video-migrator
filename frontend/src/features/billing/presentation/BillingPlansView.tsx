@@ -14,6 +14,7 @@ import {
 import { cn } from "@/shared/lib/utils";
 import { billingApi } from "../infrastructure/billingApi";
 import { ConfirmDialog } from "@/shared/components/ui/confirm-dialog";
+import { Button } from "@/shared/components/ui/button";
 
 interface PlanFeature {
   text: string;
@@ -193,33 +194,35 @@ export const BillingPlansView: React.FC = () => {
 
         {/* Annual / Monthly Toggle */}
         <div className="flex items-center gap-3 bg-secondary/80 p-1.5 rounded-xl border border-border self-start md:self-auto">
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={() => setIsAnnual(false)}
             className={cn(
+"h-auto hover:bg-transparent",
               "px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all",
               !isAnnual
-                ? "bg-card text-foreground shadow-sm border border-border"
+                ? "bg-card text-foreground shadow-sm border border-border hover:bg-card"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
             Facturación Mensual
-          </button>
-          <button
+          </Button>
+          <Button variant="ghost"
             type="button"
             onClick={() => setIsAnnual(true)}
             className={cn(
+"h-auto hover:bg-transparent",
               "px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5",
               isAnnual
-                ? "bg-card text-foreground shadow-sm border border-border"
+                ? "bg-card text-foreground shadow-sm border border-border hover:bg-card"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
             Facturación Anual
-            <span className="bg-primary/20 text-primary text-[10px] px-1.5 py-0.5 rounded-full font-bold">
+            <span className="bg-primary/20 text-primary text-[11px] px-1.5 py-0.5 rounded-full font-bold">
               -20% OFF
             </span>
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -241,7 +244,7 @@ export const BillingPlansView: React.FC = () => {
               )}
             >
               {plan.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1 shadow-sm">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-[11px] font-bold px-3 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1 shadow-sm">
                   <Sparkles className="w-3 h-3" />
                   Recomendado
                 </div>
@@ -251,7 +254,7 @@ export const BillingPlansView: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <h3 className="text-base font-bold text-foreground">{plan.name}</h3>
                   {isCurrent && (
-                    <span className="bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 text-[10px] font-semibold px-2 py-0.5 rounded-full border border-emerald-500/30">
+                    <span className="bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 text-[11px] font-semibold px-2 py-0.5 rounded-full border border-emerald-500/30">
                       Plan Actual
                     </span>
                   )}
@@ -334,14 +337,15 @@ export const BillingPlansView: React.FC = () => {
 
               {/* Action Button */}
               <div className="mt-6 pt-4 border-t border-border">
-                <button
+                <Button variant="ghost"
                   type="button"
                   onClick={() => handleSelectPlan(plan.tier)}
                   disabled={isCurrent}
                   className={cn(
+"h-auto hover:bg-transparent",
                     "w-full py-2.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all",
                     isCurrent
-                      ? "bg-secondary text-muted-foreground cursor-default border border-border"
+                      ? "bg-secondary text-muted-foreground cursor-default border border-border hover:bg-secondary"
                       : plan.popular
                       ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/20 active:scale-[0.98]"
                       : "bg-secondary hover:bg-secondary/80 text-foreground border border-border active:scale-[0.98]"
@@ -355,7 +359,7 @@ export const BillingPlansView: React.FC = () => {
                       {plan.tier === "ENTERPRISE" ? "Contactar Ventas" : `Elegir ${plan.name}`}
                     </>
                   )}
-                </button>
+                </Button>
               </div>
             </div>
           );

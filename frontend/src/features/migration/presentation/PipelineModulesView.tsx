@@ -166,7 +166,7 @@ export const PipelineModulesView: React.FC = () => {
                     variant="link"
                     size="sm"
                     onClick={() => setUiState((prev) => ({ ...prev, appliedTemplateName: null }))}
-                    className="h-auto p-0 text-[10px] text-muted-foreground hover:text-foreground"
+                    className="h-auto p-0 text-[11px] text-muted-foreground hover:text-foreground"
                   >
                     Descartar
                   </Button>
@@ -292,7 +292,7 @@ export const PipelineModulesView: React.FC = () => {
                 <span className="text-xs font-semibold text-foreground font-mono uppercase tracking-wider flex items-center gap-1.5">
                   <Eye className="w-3.5 h-3.5 text-primary" /> Simulador en Tiempo Real
                 </span>
-                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
+                <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-mono bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
                   Preview interactivo
                 </span>
               </div>
@@ -399,7 +399,7 @@ export const PipelineModulesView: React.FC = () => {
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="text-xs font-semibold text-foreground">Motor de Deduplicación Activo</span>
               </div>
-              <span className="text-[10px] font-mono bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded">
+              <span className="text-[11px] font-mono bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded">
                 SHA-256 Engine
               </span>
             </div>
@@ -410,11 +410,11 @@ export const PipelineModulesView: React.FC = () => {
 
             <div className="pt-2 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 text-xs font-mono">
               <div className="p-2.5 rounded bg-secondary/70 border border-border">
-                <span className="text-muted-foreground block text-[10px]">Almacenamiento</span>
+                <span className="text-muted-foreground block text-[11px]">Almacenamiento</span>
                 <span className="text-foreground font-semibold break-words">PostgreSQL (migrated_media_fingerprints)</span>
               </div>
               <div className="p-2.5 rounded bg-secondary/70 border border-border">
-                <span className="text-muted-foreground block text-[10px]">Estrategia</span>
+                <span className="text-muted-foreground block text-[11px]">Estrategia</span>
                 <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Omitir Idénticos (Zero-Duplicate)</span>
               </div>
             </div>
@@ -457,7 +457,7 @@ export const PipelineModulesView: React.FC = () => {
                 }
               >
                 <div className="text-xs font-semibold text-foreground">Todo el Canal</div>
-                <div className="text-[10px] text-muted-foreground">Sin restricciones</div>
+                <div className="text-[11px] text-muted-foreground">Sin restricciones</div>
               </OptionCard>
 
               <OptionCard
@@ -471,7 +471,7 @@ export const PipelineModulesView: React.FC = () => {
                 }
               >
                 <div className="text-xs font-semibold text-amber-300">Solo Videos HD</div>
-                <div className="text-[10px] text-muted-foreground">&gt; 15s · &ge; 720p</div>
+                <div className="text-[11px] text-muted-foreground">&gt; 15s · &ge; 720p</div>
               </OptionCard>
 
               <OptionCard
@@ -483,7 +483,7 @@ export const PipelineModulesView: React.FC = () => {
                 }
               >
                 <div className="text-xs font-semibold text-foreground">Anti-Shorts</div>
-                <div className="text-[10px] text-muted-foreground">Omitir &lt; 30s</div>
+                <div className="text-[11px] text-muted-foreground">Omitir &lt; 30s</div>
               </OptionCard>
 
               <OptionCard
@@ -495,7 +495,7 @@ export const PipelineModulesView: React.FC = () => {
                 }
               >
                 <div className="text-xs font-semibold text-foreground">Ligero</div>
-                <div className="text-[10px] text-muted-foreground">Máx 250 MB</div>
+                <div className="text-[11px] text-muted-foreground">Máx 250 MB</div>
               </OptionCard>
             </div>
           </div>
@@ -556,7 +556,7 @@ export const PipelineModulesView: React.FC = () => {
             <div className="p-3 sm:p-3.5 rounded-lg bg-card border border-border space-y-1.5">
               <label className="text-xs font-medium text-foreground flex items-center justify-between">
                 <span>Duración Mínima:</span>
-                <span className="text-[10px] text-muted-foreground font-mono">segundos</span>
+                <span className="text-[11px] text-muted-foreground font-mono">segundos</span>
               </label>
               <Input
                 type="number"
@@ -569,7 +569,7 @@ export const PipelineModulesView: React.FC = () => {
                 }}
                 className="h-8 text-xs font-mono"
               />
-              <span className="text-[10px] text-muted-foreground block">
+              <span className="text-[11px] text-muted-foreground block">
                 Descarta reels o clips ultracortos.
               </span>
             </div>
@@ -578,7 +578,7 @@ export const PipelineModulesView: React.FC = () => {
             <div className="p-3 sm:p-3.5 rounded-lg bg-card border border-border space-y-1.5">
               <label className="text-xs font-medium text-foreground flex items-center justify-between">
                 <span>Resolución Mínima:</span>
-                <span className="text-[10px] text-muted-foreground font-mono">altura (p)</span>
+                <span className="text-[11px] text-muted-foreground font-mono">altura (p)</span>
               </label>
               <Select
                 value={String(mediaFilterRules.min_height ?? 0)}
@@ -597,7 +597,7 @@ export const PipelineModulesView: React.FC = () => {
                   <SelectItem value="1080">&ge; 1080p (Full HD)</SelectItem>
                 </SelectContent>
               </Select>
-              <span className="text-[10px] text-muted-foreground block">
+              <span className="text-[11px] text-muted-foreground block">
                 Filtra videos con baja definición.
               </span>
             </div>
@@ -606,7 +606,7 @@ export const PipelineModulesView: React.FC = () => {
             <div className="p-3 sm:p-3.5 rounded-lg bg-card border border-border space-y-1.5">
               <label className="text-xs font-medium text-foreground flex items-center justify-between">
                 <span>Tamaño Máximo:</span>
-                <span className="text-[10px] text-muted-foreground font-mono">MB</span>
+                <span className="text-[11px] text-muted-foreground font-mono">MB</span>
               </label>
               <Input
                 type="number"
@@ -625,7 +625,7 @@ export const PipelineModulesView: React.FC = () => {
                 }}
                 className="h-8 text-xs font-mono"
               />
-              <span className="text-[10px] text-muted-foreground block">
+              <span className="text-[11px] text-muted-foreground block">
                 Evita saturar almacenamiento.
               </span>
             </div>

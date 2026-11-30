@@ -501,23 +501,24 @@ export const HashtagDirectoryModal: React.FC<HashtagDirectoryModalProps> = ({
                         <span>{h.tag}</span>
                         <Badge
                           variant="secondary"
-                          className="px-1 py-0 text-[10px] h-4 bg-slate-800 text-slate-300 border-none group-hover:bg-slate-700"
+                          className="px-1 py-0 text-[11px] h-4 bg-slate-800 text-slate-300 border-none group-hover:bg-slate-700"
                         >
                           {h.count}
                         </Badge>
                         {onSelectHashtag && (
-                          <button
+                          <Button variant="ghost"
                             type="button"
                             title={`Navegar a ${h.tag} en el chat`}
+                            aria-label={`Navegar a ${h.tag} en el chat`}
                             onClick={(e) => {
                               e.stopPropagation();
                               onSelectHashtag(h.tag);
                               onClose();
                             }}
-                            className="p-0.5 hover:text-white rounded hover:bg-pink-500/30 text-pink-400"
+                            className="h-auto hover:bg-transparent p-0.5 hover:text-white rounded hover:bg-pink-500/30 text-pink-400"
                           >
                             <Search className="w-3 h-3" />
-                          </button>
+                          </Button>
                         )}
                       </div>
                     );

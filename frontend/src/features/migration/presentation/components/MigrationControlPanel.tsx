@@ -139,11 +139,11 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
             </p>
           </div>
           {isCrossAccount ? (
-            <Badge variant="outline" className="text-[10px] bg-indigo-500/15 text-indigo-300 border-indigo-500/30 font-mono">
+            <Badge variant="outline" className="text-[11px] bg-indigo-500/15 text-indigo-300 border-indigo-500/30 font-mono">
               Puente Multi-Cuenta
             </Badge>
           ) : (
-            <Badge variant="outline" className="text-[10px] bg-emerald-500/15 text-emerald-400 border-emerald-500/30 font-mono">
+            <Badge variant="outline" className="text-[11px] bg-emerald-500/15 text-emerald-400 border-emerald-500/30 font-mono">
               Directo MTProto
             </Badge>
           )}
@@ -155,7 +155,7 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
           <div className="space-y-1.5 p-2.5 rounded-lg bg-secondary/30 border border-border/70">
             <div className="flex items-center justify-between">
               <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                <span className="w-4 h-4 rounded-full bg-primary/20 text-primary text-[10px] font-bold flex items-center justify-center font-mono">
+                <span className="w-4 h-4 rounded-full bg-primary/20 text-primary text-[11px] font-bold flex items-center justify-center font-mono">
                   1
                 </span>
                 <span>Canal Origen (De dónde copiar)</span>
@@ -164,7 +164,7 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
                 <Button variant="link"
                   type="button"
                   onClick={() => setPanelState((prev) => ({ ...prev, activeModal: "history" }))}
-                  className="h-auto p-0 text-[10px] font-mono text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                  className="h-auto p-0 text-[11px] font-mono text-primary hover:underline flex items-center gap-1 cursor-pointer"
                   title="Ver auditoría de clonaciones pasadas"
                 >
                   <History className="w-3 h-3" />
@@ -194,7 +194,7 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
           <div className="space-y-1.5 p-2.5 rounded-lg bg-secondary/30 border border-border/70">
             <div className="flex items-center justify-between">
               <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                <span className="w-4 h-4 rounded-full bg-primary/20 text-primary text-[10px] font-bold flex items-center justify-center font-mono">
+                <span className="w-4 h-4 rounded-full bg-primary/20 text-primary text-[11px] font-bold flex items-center justify-center font-mono">
                   2
                 </span>
                 <span>Canal Destino (A dónde enviar)</span>
@@ -204,17 +204,17 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
                   <Button variant="link"
                     type="button"
                     onClick={() => setPanelState((prev) => ({ ...prev, activeModal: "upload" }))}
-                    className="h-auto p-0 text-[10px] font-mono text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                    className="h-auto p-0 text-[11px] font-mono text-primary hover:underline flex items-center gap-1 cursor-pointer"
                     title="Publicar archivo local directamente a este canal"
                   >
                     <UploadCloud className="w-3 h-3" />
                     <span>+ Subir de mi PC</span>
                   </Button>
-                  <span className="text-muted-foreground/40 text-[10px]">|</span>
+                  <span className="text-muted-foreground/40 text-[11px]">|</span>
                   <Button variant="link"
                     type="button"
                     onClick={() => setPanelState((prev) => ({ ...prev, activeModal: "big_upload" }))}
-                    className="h-auto p-0 text-[10px] font-mono text-purple-400 hover:underline flex items-center gap-1 cursor-pointer font-semibold"
+                    className="h-auto p-0 text-[11px] font-mono text-purple-400 hover:underline flex items-center gap-1 cursor-pointer font-semibold"
                     title="Subir archivo pesado (>2GB) en bloques de 5MB con tolerancia a caídas"
                   >
                     <Zap className="w-3 h-3 text-purple-400" />
@@ -287,7 +287,7 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
                         type="button"
                         onClick={() => checkSyncStatus()}
                         disabled={isCheckingSync}
-                        className="h-auto p-0 text-[10px] font-mono text-primary hover:underline cursor-pointer"
+                        className="h-auto p-0 text-[11px] font-mono text-primary hover:underline cursor-pointer"
                       >
                         Auditar
                       </Button>
@@ -298,7 +298,7 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
                         <span className="text-[11px] font-semibold text-foreground block">
                           Auto-Sync en Vivo
                         </span>
-                        <span className="text-[10px] text-muted-foreground block truncate">
+                        <span className="text-[11px] text-muted-foreground block truncate">
                           Clona nuevos posts al instante por push
                         </span>
                       </div>
@@ -329,7 +329,7 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
                     </div>
                     <Badge
                       variant={activeRulesCount > 0 ? "admin" : "secondary"}
-                      className="text-[9px] px-1.5 py-0 font-mono"
+                      className="text-[11px] px-1.5 py-0 font-mono"
                     >
                       {activeRulesCount > 0 ? `${activeRulesCount} act.` : "Off"}
                     </Badge>
@@ -376,7 +376,7 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
                     <Clock className="w-4 h-4 text-cyan-400 animate-pulse" />
                     Migración Programada
                   </span>
-                  <Badge variant="outline" className="border-cyan-500/30 text-cyan-300 text-[10px] bg-cyan-500/10">
+                  <Badge variant="outline" className="border-cyan-500/30 text-cyan-300 text-[11px] bg-cyan-500/10">
                     Smart Scheduler
                   </Badge>
                 </div>
@@ -477,7 +477,7 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
         {(activeJob || isRunning) && !isScheduled && (
           <div className="p-3 rounded-lg bg-secondary/50 border border-border space-y-2.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 text-primary" /> Progreso de Cola
               </span>
               <span className="font-mono text-primary font-semibold">{percentage}%</span>
@@ -486,7 +486,7 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
             <Progress value={percentage} aria-label="Progreso de clonación" />
 
             {/* Quick Metrics */}
-            <div className="grid grid-cols-4 gap-1 text-center font-mono text-[10px] pt-1 border-t border-border">
+            <div className="grid grid-cols-4 gap-1 text-center font-mono text-[11px] pt-1 border-t border-border">
               <div className="p-1 rounded bg-card border border-border">
                 <span className="text-muted-foreground block">Total</span>
                 <span className="text-foreground font-semibold">{stats.total}</span>
@@ -506,7 +506,7 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
             </div>
 
             {progress?.message && (
-              <p className="text-[10px] text-muted-foreground font-mono truncate pt-0.5">
+              <p className="text-[11px] text-muted-foreground font-mono truncate pt-0.5">
                 {progress.message}
               </p>
             )}
@@ -520,7 +520,7 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
               <div className="flex items-center gap-1.5 text-indigo-400 font-medium font-mono text-xs">
                 🔄 Modo Puente Multi-Cuenta (Streaming)
               </div>
-              <p className="text-[10px] text-muted-foreground leading-tight">
+              <p className="text-[11px] text-muted-foreground leading-tight">
                 Clonación entre distintas cuentas de Telegram (<span className="text-foreground font-medium">{sourceChannel?.account_name || "Cuenta A"}</span> → <span className="text-foreground font-medium">{targetChannel?.account_name || "Cuenta B"}</span>). Streaming temporal sin almacenamiento persistente en disco.
               </p>
             </>
@@ -529,10 +529,10 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
               <div className="flex items-center gap-1.5 text-primary font-medium">
                 <Tv className="w-3.5 h-3.5" /> ⚡ Modo Directo MTProto (Instantáneo · 0.5s)
               </div>
-              <p className="text-[10px] text-muted-foreground leading-tight">
+              <p className="text-[11px] text-muted-foreground leading-tight">
                 Misma cuenta detectada. Copia pura por referencia MTProto (sin descargar ni subir archivos) con delay de {dripDelaySeconds > 0 ? `${dripDelaySeconds}s` : "1.5–2.0s"} por elemento.
               </p>
-              <div className="flex items-center gap-1.5 text-[10px] text-emerald-500 dark:text-emerald-400/90 pt-0.5 font-mono">
+              <div className="flex items-center gap-1.5 text-[11px] text-emerald-500 dark:text-emerald-400/90 pt-0.5 font-mono">
                 <ShieldCheck className="w-3 h-3 text-emerald-500 dark:text-emerald-400" /> Duplicate Guard activo: media idéntica se saltará automáticamente.
               </div>
             </>
@@ -552,13 +552,13 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
             <Terminal className="w-3.5 h-3.5 text-muted-foreground" />
             Consola en vivo ({logs.length})
           </span>
-          <span className="text-[10px] text-muted-foreground font-mono">
+          <span className="text-[11px] text-muted-foreground font-mono">
             {panelState.showLogs ? "Ocultar" : "Mostrar"}
           </span>
         </Button>
 
         {panelState.showLogs && (
-          <div className="mt-2 p-2 rounded-lg bg-secondary/40 border border-border font-mono text-[10px] text-muted-foreground max-h-36 overflow-y-auto space-y-1">
+          <div className="mt-2 p-2 rounded-lg bg-secondary/40 border border-border font-mono text-[11px] text-muted-foreground max-h-36 overflow-y-auto space-y-1">
             {logs.length === 0 ? (
               <div className="text-muted-foreground italic">Esperando eventos...</div>
             ) : (

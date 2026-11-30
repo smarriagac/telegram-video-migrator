@@ -114,7 +114,7 @@ export const SwitchSyncAccountModal: React.FC = () => {
               <span className="text-muted-foreground font-medium">Estado de acceso:</span>
               <Badge
                 variant="destructive"
-                className="bg-destructive/15 text-destructive border-destructive/30 text-[10px] gap-1 px-1.5 py-0.5 font-mono"
+                className="bg-destructive/15 text-destructive border-destructive/30 text-[11px] gap-1 px-1.5 py-0.5 font-mono"
               >
                 <AlertTriangle className="h-3 w-3" />
                 <span>SIN ACCESO (Expulsado)</span>
@@ -133,7 +133,7 @@ export const SwitchSyncAccountModal: React.FC = () => {
               <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground font-mono">
                 Cuentas de Telegram Conectadas
               </label>
-              <span className="text-[10px] text-muted-foreground">
+              <span className="text-[11px] text-muted-foreground">
                 Seleccioná la cuenta sustituta
               </span>
             </div>
@@ -176,12 +176,12 @@ export const SwitchSyncAccountModal: React.FC = () => {
                               {acc.name}
                             </span>
                             {acc.phone && (
-                              <span className="text-[10px] text-muted-foreground font-mono">
+                              <span className="text-[11px] text-muted-foreground font-mono">
                                 ({acc.phone})
                               </span>
                             )}
                           </div>
-                          <span className="text-[10px] text-muted-foreground font-mono">
+                          <span className="text-[11px] text-muted-foreground font-mono">
                             Cuenta #{acc.id}
                           </span>
                         </div>
@@ -191,7 +191,7 @@ export const SwitchSyncAccountModal: React.FC = () => {
                         {isCurrent && (
                           <Badge
                             variant="outline"
-                            className="text-[9px] border-destructive/30 text-destructive bg-destructive/10"
+                            className="text-[11px] border-destructive/30 text-destructive bg-destructive/10"
                           >
                             Expulsada
                           </Badge>
@@ -199,7 +199,7 @@ export const SwitchSyncAccountModal: React.FC = () => {
                         {!isCurrent && isSelected && (
                           <Badge
                             variant="default"
-                            className="text-[9px] bg-primary text-primary-foreground font-mono"
+                            className="text-[11px] bg-primary text-primary-foreground font-mono"
                           >
                             Seleccionada
                           </Badge>

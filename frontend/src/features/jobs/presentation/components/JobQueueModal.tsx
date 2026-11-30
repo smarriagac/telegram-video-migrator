@@ -69,7 +69,7 @@ export const JobQueueModal: React.FC<JobQueueModalProps> = ({
   const getItemBadge = (item: QueueItem) => {
     if (item.is_deduplicated) {
       return (
-        <Badge variant="outline" className="text-amber-500 dark:text-amber-400 border-amber-500/30 bg-amber-500/10 text-[10px] font-mono gap-1">
+        <Badge variant="outline" className="text-amber-500 dark:text-amber-400 border-amber-500/30 bg-amber-500/10 text-[11px] font-mono gap-1">
           <Zap className="w-3 h-3 text-amber-400" /> Fast-Forward
         </Badge>
       );
@@ -77,31 +77,31 @@ export const JobQueueModal: React.FC<JobQueueModalProps> = ({
     switch (item.status) {
       case "COMPLETED":
         return (
-          <Badge variant="outline" className="text-emerald-500 dark:text-emerald-400 border-emerald-500/20 bg-emerald-500/10 text-[10px]">
+          <Badge variant="outline" className="text-emerald-500 dark:text-emerald-400 border-emerald-500/20 bg-emerald-500/10 text-[11px]">
             <CheckCircle2 className="w-3 h-3 mr-1" /> Completado
           </Badge>
         );
       case "FAILED":
         return (
-          <Badge variant="destructive" className="text-[10px]">
+          <Badge variant="destructive" className="text-[11px]">
             <AlertTriangle className="w-3 h-3 mr-1" /> Fallido
           </Badge>
         );
       case "IN_PROGRESS":
         return (
-          <Badge variant="outline" className="text-primary border-primary/30 bg-primary/10 text-[10px] animate-pulse">
+          <Badge variant="outline" className="text-primary border-primary/30 bg-primary/10 text-[11px] animate-pulse">
             <Loader2 className="w-3 h-3 mr-1 animate-spin" /> En curso
           </Badge>
         );
       case "SKIPPED":
         return (
-          <Badge variant="secondary" className="text-muted-foreground text-[10px]">
+          <Badge variant="secondary" className="text-muted-foreground text-[11px]">
             Omitido (Dedup)
           </Badge>
         );
       default:
         return (
-          <Badge variant="outline" className="text-muted-foreground border-border bg-secondary text-[10px]">
+          <Badge variant="outline" className="text-muted-foreground border-border bg-secondary text-[11px]">
             <Clock className="w-3 h-3 mr-1" /> Pendiente
           </Badge>
         );
@@ -121,7 +121,7 @@ export const JobQueueModal: React.FC<JobQueueModalProps> = ({
               {Boolean(job.failover_count && job.failover_count > 0) && (
                 <Badge
                   variant="outline"
-                  className="text-amber-400 border-amber-500/30 bg-amber-500/10 text-[10px] font-mono px-1.5 py-0.5 flex items-center gap-1"
+                  className="text-amber-400 border-amber-500/30 bg-amber-500/10 text-[11px] font-mono px-1.5 py-0.5 flex items-center gap-1"
                   title={`${job.failover_count} rotación(es) automática(s) de cuenta MTProto por FloodWait`}
                 >
                   <Shuffle className="w-3 h-3" />
@@ -165,33 +165,33 @@ export const JobQueueModal: React.FC<JobQueueModalProps> = ({
           {/* Stats Bar */}
           <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-7 gap-2 pt-2 text-center text-xs font-mono">
             <div className="p-1.5 rounded bg-secondary/50 border border-border">
-              <span className="text-[10px] text-muted-foreground block">Total</span>
+              <span className="text-[11px] text-muted-foreground block">Total</span>
               <span className="font-bold text-foreground">{stats.total || items.length}</span>
             </div>
             <div className="p-1.5 rounded bg-secondary/50 border border-border">
-              <span className="text-[10px] text-muted-foreground block">Pendientes</span>
+              <span className="text-[11px] text-muted-foreground block">Pendientes</span>
               <span className="font-bold text-muted-foreground">{stats.pending || 0}</span>
             </div>
             <div className="p-1.5 rounded bg-secondary/50 border border-border">
-              <span className="text-[10px] text-muted-foreground block">En curso</span>
+              <span className="text-[11px] text-muted-foreground block">En curso</span>
               <span className="font-bold text-primary">{stats.in_progress || 0}</span>
             </div>
             <div className="p-1.5 rounded bg-secondary/50 border border-border">
-              <span className="text-[10px] text-muted-foreground block">Completos</span>
+              <span className="text-[11px] text-muted-foreground block">Completos</span>
               <span className="font-bold text-emerald-500 dark:text-emerald-400">{stats.completed || 0}</span>
             </div>
             <div className="p-1.5 rounded bg-secondary/50 border border-border">
-              <span className="text-[10px] text-muted-foreground block">Fallidos</span>
+              <span className="text-[11px] text-muted-foreground block">Fallidos</span>
               <span className={cn("font-bold", failedCount > 0 ? "text-rose-500 dark:text-rose-400" : "text-muted-foreground")}>
                 {failedCount}
               </span>
             </div>
             <div className="p-1.5 rounded bg-secondary/50 border border-border">
-              <span className="text-[10px] text-muted-foreground block">Omitidos</span>
+              <span className="text-[11px] text-muted-foreground block">Omitidos</span>
               <span className="font-bold text-amber-500 dark:text-amber-400">{stats.skipped || 0}</span>
             </div>
             <div className="p-1.5 rounded bg-amber-500/10 border border-amber-500/20 col-span-3 sm:col-span-1">
-              <span className="text-[10px] text-amber-400 block flex items-center justify-center gap-0.5">
+              <span className="text-[11px] text-amber-400 block flex items-center justify-center gap-0.5">
                 <Zap className="w-2.5 h-2.5" /> Dedup
               </span>
               <span className="font-bold text-amber-400">{stats.deduplicated || 0}</span>
@@ -224,7 +224,7 @@ export const JobQueueModal: React.FC<JobQueueModalProps> = ({
                         )}
                       </span>
                       <div className="flex items-center gap-1">
-                        <Badge variant="outline" className="text-[9px] uppercase font-mono px-1.5 py-0">
+                        <Badge variant="outline" className="text-[11px] uppercase font-mono px-1.5 py-0">
                           {item.media_type}
                         </Badge>
                         {getItemBadge(item)}
@@ -232,12 +232,12 @@ export const JobQueueModal: React.FC<JobQueueModalProps> = ({
                     </div>
 
                     {item.is_deduplicated ? (
-                      <span className="text-amber-500 flex items-center gap-1 font-mono text-[10px]" title={item.error_message || item.caption}>
+                      <span className="text-amber-500 flex items-center gap-1 font-mono text-[11px]" title={item.error_message || item.caption}>
                         <Zap className="w-3 h-3 shrink-0" />
                         <span className="truncate">{item.error_message || item.caption || "Deduplicado (Fast-Forward)"}</span>
                       </span>
                     ) : item.error_message ? (
-                      <span className="text-rose-500 flex items-center gap-1 text-[10px]" title={item.error_message}>
+                      <span className="text-rose-500 flex items-center gap-1 text-[11px]" title={item.error_message}>
                         <ShieldAlert className="w-3 h-3 shrink-0" />
                         <span className="truncate">{item.error_message}</span>
                       </span>
@@ -247,7 +247,7 @@ export const JobQueueModal: React.FC<JobQueueModalProps> = ({
                       </span>
                     ) : null}
 
-                    <div className="flex items-center justify-between text-[10px] text-muted-foreground pt-1 border-t border-border/50">
+                    <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1 border-t border-border/50">
                       <span>Reintentos: {item.retry_count}</span>
                       {item.status === "FAILED" ? (
                         <Button
@@ -265,13 +265,13 @@ export const JobQueueModal: React.FC<JobQueueModalProps> = ({
                               setRetryingItem(null);
                             }
                           }}
-                          className="h-6 text-[10px] px-2 text-amber-400 border-amber-500/30 hover:bg-amber-500/10 gap-1"
+                          className="h-6 text-[11px] px-2 text-amber-400 border-amber-500/30 hover:bg-amber-500/10 gap-1"
                         >
                           <RotateCcw className={cn("w-2.5 h-2.5", retryingItem === item.source_message_id && "animate-spin")} />
                           <span>Reintentar</span>
                         </Button>
                       ) : (
-                        <span className="text-muted-foreground text-[10px]">-</span>
+                        <span className="text-muted-foreground text-[11px]">-</span>
                       )}
                     </div>
                   </div>
@@ -346,13 +346,13 @@ export const JobQueueModal: React.FC<JobQueueModalProps> = ({
                               setRetryingItem(null);
                             }
                           }}
-                          className="h-6 text-[10px] px-1.5 text-amber-400 border-amber-500/30 hover:bg-amber-500/10 gap-1"
+                          className="h-6 text-[11px] px-1.5 text-amber-400 border-amber-500/30 hover:bg-amber-500/10 gap-1"
                         >
                           <RotateCcw className={cn("w-2.5 h-2.5", retryingItem === item.source_message_id && "animate-spin")} />
                           <span>Reintentar</span>
                         </Button>
                       ) : (
-                        <span className="text-muted-foreground text-[10px]">-</span>
+                        <span className="text-muted-foreground text-[11px]">-</span>
                       )}
                     </TableCell>
                   </TableRow>

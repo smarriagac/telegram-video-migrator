@@ -44,7 +44,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({ filterQuery = 
               Canal Origen (Fuente)
             </h3>
           </div>
-          <span className="text-[10px] text-muted-foreground font-mono">
+          <span className="text-[11px] text-muted-foreground font-mono">
             {channels.length} disponibles
           </span>
         </div>
@@ -78,7 +78,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({ filterQuery = 
               Canal Destino (Receptor)
             </h3>
           </div>
-          <span className="text-[10px] text-muted-foreground font-mono">
+          <span className="text-[11px] text-muted-foreground font-mono">
             Copia limpia
           </span>
         </div>

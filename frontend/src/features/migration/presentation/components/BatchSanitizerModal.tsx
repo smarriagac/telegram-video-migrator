@@ -132,7 +132,7 @@ export const BatchSanitizerModal: React.FC<BatchSanitizerModalProps> = ({
             <div>
               <DialogTitle className="text-base font-bold text-foreground flex items-center gap-2">
                 <span>Sanitizador en Lote FFmpeg</span>
-                <Badge variant="outline" className="text-[10px] bg-purple-500/10 text-purple-400 border-purple-500/30 font-mono">
+                <Badge variant="outline" className="text-[11px] bg-purple-500/10 text-purple-400 border-purple-500/30 font-mono">
                   {selectedMessageIds.length} Elementos
                 </Badge>
               </DialogTitle>
@@ -210,7 +210,7 @@ export const BatchSanitizerModal: React.FC<BatchSanitizerModalProps> = ({
                 </SelectItem>
               </SelectContent>
             </Select>
-            <p className="text-[10px] text-muted-foreground">
+            <p className="text-[11px] text-muted-foreground">
               {formState.preset === "auto"
                 ? "Cada video y foto será analizado individualmente para ubicar y remover su marca específica."
                 : "Se aplicará la misma región fija a todos los elementos del lote."}
@@ -221,39 +221,39 @@ export const BatchSanitizerModal: React.FC<BatchSanitizerModalProps> = ({
           <div className="space-y-1.5">
             <label className="font-semibold text-foreground">Método de Filtro FFmpeg:</label>
             <div className="grid grid-cols-2 gap-2">
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setFormState((prev) => ({ ...prev, filterType: "delogo" }))}
-                className={`p-2.5 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
+                className={`h-auto hover:bg-transparent p-2.5 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
                   formState.filterType === "delogo"
-                    ? "border-primary bg-primary/10 text-foreground"
+                    ? "border-primary bg-primary/10 text-foreground hover:bg-primary/10"
                     : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
                 }`}
               >
                 <span className="font-semibold flex items-center gap-1.5 text-primary">
                   <Sparkles className="w-3.5 h-3.5" /> Delogo Inteligente
                 </span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-[11px] text-muted-foreground">
                   Interpola bordes circundantes para remover el texto o logotipo.
                 </span>
-              </button>
+              </Button>
 
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setFormState((prev) => ({ ...prev, filterType: "blur" }))}
-                className={`p-2.5 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
+                className={`h-auto hover:bg-transparent p-2.5 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
                   formState.filterType === "blur"
-                    ? "border-primary bg-primary/10 text-foreground"
+                    ? "border-primary bg-primary/10 text-foreground hover:bg-primary/10"
                     : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
                 }`}
               >
                 <span className="font-semibold flex items-center gap-1.5 text-amber-400">
                   <Layers className="w-3.5 h-3.5" /> Desenfoque (BoxBlur)
                 </span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-[11px] text-muted-foreground">
                   Aplica un filtro gaussiano difuso sobre la marca de agua.
                 </span>
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -264,7 +264,7 @@ export const BatchSanitizerModal: React.FC<BatchSanitizerModalProps> = ({
                 <SlidersVertical className="w-3.5 h-3.5 text-primary" />
                 <span>Resolución y Transcodificación (Lote):</span>
               </label>
-              <span className="text-[10px] font-mono text-muted-foreground">
+              <span className="text-[11px] font-mono text-muted-foreground">
                 H.264 / AAC
               </span>
             </div>
@@ -277,26 +277,26 @@ export const BatchSanitizerModal: React.FC<BatchSanitizerModalProps> = ({
               ].map((res) => {
                 const selected = formState.resolutionPreset === res.id;
                 return (
-                  <button
+                  <Button variant="ghost"
                     key={res.id}
                     type="button"
                     onClick={() => setFormState((prev) => ({ ...prev, resolutionPreset: res.id as any }))}
-                    className={`p-2 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
+                    className={`h-auto hover:bg-transparent p-2 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
                       selected
-                        ? "border-emerald-500 bg-emerald-500/10 text-foreground"
+                        ? "border-emerald-500 bg-emerald-500/10 text-foreground hover:bg-emerald-500/10"
                         : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-xs text-foreground font-mono">{res.label}</span>
                       {res.isH265 && (
-                        <Badge variant="outline" className="text-[8px] px-1 py-0 border-emerald-500/40 text-emerald-400 bg-emerald-500/10">
+                        <Badge variant="outline" className="text-[11px] px-1 py-0 border-emerald-500/40 text-emerald-400 bg-emerald-500/10">
                           HEVC
                         </Badge>
                       )}
                     </div>
-                    <span className="text-[10px] text-muted-foreground">{res.desc}</span>
-                  </button>
+                    <span className="text-[11px] text-muted-foreground">{res.desc}</span>
+                  </Button>
                 );
               })}
             </div>
@@ -309,7 +309,7 @@ export const BatchSanitizerModal: React.FC<BatchSanitizerModalProps> = ({
                 <Layers className="w-3.5 h-3.5 text-primary" />
                 <span>Formato / Stories 9:16 (Lote):</span>
               </label>
-              <span className="text-[10px] font-mono text-muted-foreground">
+              <span className="text-[11px] font-mono text-muted-foreground">
                 Vertical 9:16
               </span>
             </div>
@@ -321,19 +321,19 @@ export const BatchSanitizerModal: React.FC<BatchSanitizerModalProps> = ({
               ].map((ar) => {
                 const selected = formState.aspectRatioMode === ar.id;
                 return (
-                  <button
+                  <Button variant="ghost"
                     key={ar.id}
                     type="button"
                     onClick={() => setFormState((prev) => ({ ...prev, aspectRatioMode: ar.id as any }))}
-                    className={`p-2 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
+                    className={`h-auto hover:bg-transparent p-2 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
                       selected
-                        ? "border-sky-500 bg-sky-500/10 text-foreground"
+                        ? "border-sky-500 bg-sky-500/10 text-foreground hover:bg-sky-500/10"
                         : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
                     }`}
                   >
                     <span className="font-semibold text-xs text-foreground font-mono">{ar.label}</span>
-                    <span className="text-[10px] text-muted-foreground">{ar.desc}</span>
-                  </button>
+                    <span className="text-[11px] text-muted-foreground">{ar.desc}</span>
+                  </Button>
                 );
               })}
             </div>

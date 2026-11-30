@@ -13,6 +13,9 @@ import {
 } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { Badge } from "@/shared/components/ui/badge";
+import { Input } from "@/shared/components/ui/input";
+import { Checkbox } from "@/shared/components/ui/checkbox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/components/ui/select";
 import {
   Table,
   TableHeader,
@@ -293,7 +296,7 @@ export const DeadLetterQueueCard: React.FC = () => {
               <h2 className="text-sm font-semibold text-foreground">
                 Dead-Letter Queue (DLQ) &amp; Filtros de Recuperación
               </h2>
-              <Badge variant="outline" className="font-mono text-[10px] text-rose-500 border-rose-500/30">
+              <Badge variant="outline" className="font-mono text-[11px] text-rose-500 border-rose-500/30">
                 {dataState.total} fallos
               </Badge>
             </div>
@@ -320,26 +323,27 @@ export const DeadLetterQueueCard: React.FC = () => {
         {categoryPills.map((pill) => {
           const isActive = uiState.category === pill.id;
           return (
-            <button
+            <Button type="button" variant="ghost" aria-pressed={isActive}
               key={pill.id}
               onClick={() => setUiState((prev) => ({ ...prev, category: pill.id }))}
               className={cn(
+"h-auto hover:bg-transparent",
                 "px-2.5 py-1 rounded-lg text-xs font-medium border transition-all flex items-center gap-1.5 shrink-0",
                 isActive
-                  ? "bg-primary text-primary-foreground border-primary shadow-sm font-semibold"
+                  ? "bg-primary text-primary-foreground border-primary shadow-sm font-semibold hover:bg-primary"
                   : "bg-secondary/40 border-border text-muted-foreground hover:text-foreground hover:bg-secondary/70"
               )}
             >
               <span>{pill.label}</span>
               <span
                 className={cn(
-                  "px-1.5 py-0.2 rounded-full text-[10px] font-mono",
+                  "px-1.5 py-0.2 rounded-full text-[11px] font-mono",
                   isActive ? "bg-primary-foreground/20 text-primary-foreground" : "bg-secondary text-foreground"
                 )}
               >
                 {pill.count}
               </span>
-            </button>
+            </Button>
           );
         })}
       </div>
@@ -350,7 +354,7 @@ export const DeadLetterQueueCard: React.FC = () => {
           {/* Search Input */}
           <div className="relative flex-1 max-w-sm">
             <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-muted-foreground" />
-            <input
+            <Input
               type="text"
               value={uiState.search}
               onChange={(e) => setUiState((prev) => ({ ...prev, search: e.target.value }))}
@@ -358,32 +362,36 @@ export const DeadLetterQueueCard: React.FC = () => {
                 if (e.key === "Enter") loadDlq(1, uiState.category, uiState.mediaType, uiState.search);
               }}
               placeholder="Buscar por error, caption o ID..."
-              className="w-full text-xs pl-8 pr-7 py-1.5 rounded-lg border border-border bg-background focus:outline-none focus:ring-1 focus:ring-primary font-mono"
+              className="pl-8 pr-7 py-1.5 h-8 rounded-lg font-mono"
             />
             {uiState.search && (
-              <button
+              <Button aria-label="Limpiar búsqueda" type="button" variant="ghost"
                 onClick={() => {
                   setUiState((prev) => ({ ...prev, search: "" }));
                   loadDlq(1, uiState.category, uiState.mediaType, "");
                 }}
-                className="absolute right-2 top-2 text-muted-foreground hover:text-foreground"
+                className="h-auto hover:bg-transparent absolute right-2 top-2 text-muted-foreground hover:text-foreground"
               >
                 <X className="w-3.5 h-3.5" />
-              </button>
+              </Button>
             )}
           </div>
 
           {/* Media Type Select */}
-          <select
+          <Select
             value={uiState.mediaType}
-            onChange={(e) => setUiState((prev) => ({ ...prev, mediaType: e.target.value }))}
-            className="text-xs px-2.5 py-1.5 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+            onValueChange={(value) => setUiState((prev) => ({ ...prev, mediaType: value }))}
           >
-            <option value="ALL">Todo Tipo de Media</option>
-            <option value="video">Solo Videos</option>
-            <option value="photo">Solo Fotos</option>
-            <option value="document">Solo Documentos</option>
-          </select>
+            <SelectTrigger aria-label="Tipo de media" className="h-8 w-auto gap-2 rounded-lg text-xs">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="ALL">Todo Tipo de Media</SelectItem>
+              <SelectItem value="video">Solo Videos</SelectItem>
+              <SelectItem value="photo">Solo Fotos</SelectItem>
+              <SelectItem value="document">Solo Documentos</SelectItem>
+            </SelectContent>
+          </Select>
 
           <Button
             size="sm"
@@ -506,8 +514,7 @@ export const DeadLetterQueueCard: React.FC = () => {
             <TableHeader className="bg-secondary/40">
               <TableRow>
                 <TableHead className="w-10 text-center">
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     checked={isAllSelected}
                     onChange={handleSelectAllVisible}
                     aria-label="Seleccionar todos los visibles"
@@ -536,8 +543,7 @@ export const DeadLetterQueueCard: React.FC = () => {
                     )}
                   >
                     <TableCell className="text-center py-2.5">
-                      <input
-                        type="checkbox"
+                      <Checkbox
                         checked={isSelected}
                         onChange={() => handleToggleSelect(item.job_id, item.source_message_id)}
                         aria-label={`Seleccionar mensaje ${item.source_message_id}`}
@@ -548,7 +554,7 @@ export const DeadLetterQueueCard: React.FC = () => {
                       #{item.source_message_id}
                     </TableCell>
                     <TableCell className="py-2.5">
-                      <Badge variant="outline" className="text-[10px] uppercase font-mono px-1.5 py-0">
+                      <Badge variant="outline" className="text-[11px] uppercase font-mono px-1.5 py-0">
                         {item.media_type}
                       </Badge>
                     </TableCell>
@@ -558,7 +564,7 @@ export const DeadLetterQueueCard: React.FC = () => {
                           {item.error_message || "Error desconocido"}
                         </span>
                         {item.caption && (
-                          <span className="text-muted-foreground text-[10px] block truncate" title={item.caption}>
+                          <span className="text-muted-foreground text-[11px] block truncate" title={item.caption}>
                             Caption: {item.caption}
                           </span>
                         )}

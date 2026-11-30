@@ -113,14 +113,14 @@ export const InlineDirectUpload: React.FC<Props> = ({
             {targetChannelTitle || `#${targetChannelId}`}
           </span>
         </div>
-        <button
+        <Button aria-label="Limpiar" variant="ghost"
           type="button"
           onClick={onClose}
-          className="text-muted-foreground hover:text-foreground p-1 rounded hover:bg-muted transition-colors cursor-pointer"
+          className="h-auto hover:bg-transparent text-muted-foreground hover:text-foreground p-1 rounded hover:bg-muted transition-colors cursor-pointer"
           title="Cerrar panel de subida"
         >
           <X className="w-4 h-4" />
-        </button>
+        </Button>
       </div>
 
       <div className="p-5 space-y-4">
@@ -174,7 +174,7 @@ export const InlineDirectUpload: React.FC<Props> = ({
                 <span className="font-semibold text-foreground text-xs block truncate max-w-xs">
                   {uploadState.file.name}
                 </span>
-                <span className="text-[10px] text-muted-foreground font-mono block">
+                <span className="text-[11px] text-muted-foreground font-mono block">
                   {formatBytes(uploadState.file.size)}
                 </span>
               </div>
@@ -184,7 +184,7 @@ export const InlineDirectUpload: React.FC<Props> = ({
                 <span className="font-medium text-foreground text-xs block">
                   Hacé click o arrastrá un video o foto aquí
                 </span>
-                <span className="text-[10px] block">
+                <span className="text-[11px] block">
                   Soporta MP4, MKV, AVI, JPG, PNG de cualquier tamaño
                 </span>
               </div>

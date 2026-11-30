@@ -55,6 +55,7 @@ import { ViewHeader } from "@/shared/components/ViewHeader";
 import { cn } from "@/shared/lib/utils";
 import { videoProcessingApi, VideoProcessingJob } from "../../migration/infrastructure/videoProcessingApi";
 import { useGlobalEventStream } from "@/shared/hooks/useGlobalEventStream";
+import { EmptyState } from "@/shared/components/EmptyState";
 
 export const JobsView: React.FC = () => {
   // STRICT ARCHITECTURAL CONSTRAINT: At most 2 useState hooks
@@ -299,44 +300,44 @@ export const JobsView: React.FC = () => {
     switch (status) {
       case "SCHEDULED":
         return (
-          <Badge variant="outline" className="text-cyan-400 border-cyan-500/30 bg-cyan-500/10 text-[10px]">
+          <Badge variant="outline" className="text-cyan-400 border-cyan-500/30 bg-cyan-500/10 text-[11px]">
             <Clock className="w-3 h-3 mr-1 text-cyan-400" /> Programado
           </Badge>
         );
       case "RUNNING":
         return (
-          <Badge variant="outline" className="text-primary border-primary/30 bg-primary/10 text-[10px] animate-pulse">
+          <Badge variant="outline" className="text-primary border-primary/30 bg-primary/10 text-[11px] animate-pulse">
             <span className="w-1.5 h-1.5 rounded-full bg-primary mr-1.5" /> En ejecución
           </Badge>
         );
       case "COMPLETED":
         return (
-          <Badge variant="outline" className="text-emerald-500 dark:text-emerald-400 border-emerald-500/25 bg-emerald-500/10 text-[10px]">
+          <Badge variant="outline" className="text-emerald-500 dark:text-emerald-400 border-emerald-500/25 bg-emerald-500/10 text-[11px]">
             <CheckCircle2 className="w-3 h-3 mr-1" /> Completado
           </Badge>
         );
       case "FAILED":
         return (
-          <Badge variant="destructive" className="text-[10px]">
+          <Badge variant="destructive" className="text-[11px]">
             <AlertTriangle className="w-3 h-3 mr-1" /> Fallido
           </Badge>
         );
       case "PAUSED":
       case "PAUSED_FLOOD_WAIT":
         return (
-          <Badge variant="outline" className="text-amber-500 dark:text-amber-400 border-amber-500/30 bg-amber-500/10 text-[10px]">
+          <Badge variant="outline" className="text-amber-500 dark:text-amber-400 border-amber-500/30 bg-amber-500/10 text-[11px]">
             <Pause className="w-3 h-3 mr-1" /> Pausado
           </Badge>
         );
       case "CANCELLED":
         return (
-          <Badge variant="secondary" className="text-muted-foreground text-[10px]">
+          <Badge variant="secondary" className="text-muted-foreground text-[11px]">
             <XCircle className="w-3 h-3 mr-1" /> Cancelado
           </Badge>
         );
       default:
         return (
-          <Badge variant="outline" className="text-muted-foreground border-border bg-secondary text-[10px]">
+          <Badge variant="outline" className="text-muted-foreground border-border bg-secondary text-[11px]">
             <Clock className="w-3 h-3 mr-1" /> Pendiente
           </Badge>
         );
@@ -347,43 +348,43 @@ export const JobsView: React.FC = () => {
     switch (status) {
       case "DOWNLOADING":
         return (
-          <Badge variant="outline" className="text-cyan-400 border-cyan-500/30 bg-cyan-500/10 text-[10px] animate-pulse">
+          <Badge variant="outline" className="text-cyan-400 border-cyan-500/30 bg-cyan-500/10 text-[11px] animate-pulse">
             <Download className="w-3 h-3 mr-1" /> Descargando
           </Badge>
         );
       case "PROCESSING":
         return (
-          <Badge variant="outline" className="text-purple-400 border-purple-500/30 bg-purple-500/10 text-[10px] animate-pulse">
+          <Badge variant="outline" className="text-purple-400 border-purple-500/30 bg-purple-500/10 text-[11px] animate-pulse">
             <Wand2 className="w-3 h-3 mr-1 animate-spin" /> Procesando FFmpeg
           </Badge>
         );
       case "UPLOADING":
         return (
-          <Badge variant="outline" className="text-blue-400 border-blue-500/30 bg-blue-500/10 text-[10px] animate-pulse">
+          <Badge variant="outline" className="text-blue-400 border-blue-500/30 bg-blue-500/10 text-[11px] animate-pulse">
             <Upload className="w-3 h-3 mr-1" /> Subiendo video
           </Badge>
         );
       case "COMPLETED":
         return (
-          <Badge variant="outline" className="text-emerald-400 border-emerald-500/25 bg-emerald-500/10 text-[10px]">
+          <Badge variant="outline" className="text-emerald-400 border-emerald-500/25 bg-emerald-500/10 text-[11px]">
             <CheckCircle2 className="w-3 h-3 mr-1" /> Completado
           </Badge>
         );
       case "FAILED":
         return (
-          <Badge variant="destructive" className="text-[10px]">
+          <Badge variant="destructive" className="text-[11px]">
             <AlertTriangle className="w-3 h-3 mr-1" /> Fallido
           </Badge>
         );
       case "CANCELLED":
         return (
-          <Badge variant="secondary" className="text-muted-foreground text-[10px]">
+          <Badge variant="secondary" className="text-muted-foreground text-[11px]">
             <XCircle className="w-3 h-3 mr-1" /> Cancelado
           </Badge>
         );
       default:
         return (
-          <Badge variant="outline" className="text-amber-400 border-amber-500/30 bg-amber-500/10 text-[10px]">
+          <Badge variant="outline" className="text-amber-400 border-amber-500/30 bg-amber-500/10 text-[11px]">
             <Clock className="w-3 h-3 mr-1" /> En Cola
           </Badge>
         );
@@ -415,7 +416,7 @@ export const JobsView: React.FC = () => {
         title="Cola de Trabajos & Procesamiento"
         subtitle="Supervisión de clonaciones MTProto en la nube y cola asíncrona de procesamiento FFmpeg para videos."
         badge={
-          <Badge variant="outline" className="text-[10px] font-mono bg-primary/15 text-primary border-primary/30">
+          <Badge variant="outline" className="text-[11px] font-mono bg-primary/15 text-primary border-primary/30">
             Task Orchestrator
           </Badge>
         }
@@ -437,13 +438,14 @@ export const JobsView: React.FC = () => {
 
       {/* Navigation Tab Bar */}
       <div className="flex items-center gap-1.5 sm:gap-2 border-b border-border pb-2 shrink-0 overflow-x-auto no-scrollbar">
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={() => setActiveTab("migrations")}
           className={cn(
+"h-auto hover:bg-transparent",
             "px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 sm:gap-2 transition-all shrink-0",
             activeTab === "migrations"
-              ? "bg-primary text-primary-foreground shadow-sm font-semibold"
+              ? "bg-primary text-primary-foreground shadow-sm font-semibold hover:bg-primary"
               : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
           )}
         >
@@ -453,21 +455,22 @@ export const JobsView: React.FC = () => {
           <Badge
             variant="secondary"
             className={cn(
-              "text-[10px] py-0 px-1.5 font-mono",
+              "text-[11px] py-0 px-1.5 font-mono",
               activeTab === "migrations" ? "bg-primary-foreground/20 text-primary-foreground" : ""
             )}
           >
             {total}
           </Badge>
-        </button>
+        </Button>
 
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={() => setActiveTab("ffmpeg")}
           className={cn(
+"h-auto hover:bg-transparent",
             "px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 sm:gap-2 transition-all shrink-0",
             activeTab === "ffmpeg"
-              ? "bg-purple-600 text-white shadow-sm font-semibold"
+              ? "bg-purple-600 text-white shadow-sm font-semibold hover:bg-purple-600"
               : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
           )}
         >
@@ -477,7 +480,7 @@ export const JobsView: React.FC = () => {
           <Badge
             variant="secondary"
             className={cn(
-              "text-[10px] py-0 px-1.5 font-mono",
+              "text-[11px] py-0 px-1.5 font-mono",
               activeTab === "ffmpeg" ? "bg-purple-900/70 text-purple-200" : ""
             )}
           >
@@ -486,37 +489,39 @@ export const JobsView: React.FC = () => {
           {ffmpegActiveCount > 0 && (
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" title="Procesando video activamente" />
           )}
-        </button>
+        </Button>
 
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={() => setActiveTab("dlq")}
           className={cn(
+"h-auto hover:bg-transparent",
             "px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 sm:gap-2 transition-all shrink-0",
             activeTab === "dlq"
-              ? "bg-rose-600 text-white shadow-sm font-semibold"
+              ? "bg-rose-600 text-white shadow-sm font-semibold hover:bg-rose-600"
               : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
           )}
         >
           <AlertTriangle className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Dead-Letter Queue (DLQ)</span>
           <span className="sm:hidden">DLQ</span>
-        </button>
+        </Button>
 
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={() => setActiveTab("drip")}
           className={cn(
+"h-auto hover:bg-transparent",
             "px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 sm:gap-2 transition-all shrink-0",
             activeTab === "drip"
-              ? "bg-cyan-600 text-white shadow-sm font-semibold"
+              ? "bg-cyan-600 text-white shadow-sm font-semibold hover:bg-cyan-600"
               : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
           )}
         >
           <Droplets className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Reservorio & Drip</span>
           <span className="sm:hidden">Drip</span>
-        </button>
+        </Button>
       </div>
 
       {/* Feedback Banner */}
@@ -658,10 +663,12 @@ export const JobsView: React.FC = () => {
               {isLoading && jobs.length === 0 ? (
                 <TableSkeleton rows={5} columns={6} />
               ) : filteredJobs.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-48 text-center text-muted-foreground text-xs space-y-2">
-                  <Layers className="w-8 h-8 text-muted-foreground/60" />
-                  <p>No se encontraron trabajos para el criterio seleccionado.</p>
-                </div>
+                <EmptyState
+                  icon={Layers}
+                  title="No se encontraron trabajos"
+                  description="Probá con otro criterio de búsqueda o ajustá los filtros."
+                  className="m-4"
+                />
               ) : (
                 <>
                   {/* Mobile View: High-Density Card List (< 640px) */}
@@ -683,12 +690,12 @@ export const JobsView: React.FC = () => {
                               <div className="font-mono font-semibold text-xs text-foreground truncate max-w-[200px]" title={job.job_id}>
                                 {job.job_id}
                               </div>
-                              <div className="text-[10px] text-muted-foreground flex items-center gap-1 mt-0.5">
+                              <div className="text-[11px] text-muted-foreground flex items-center gap-1 mt-0.5">
                                 <Clock className="w-3 h-3 shrink-0" />
                                 <span>{formatDate(job.created_at)}</span>
                               </div>
                               {job.scheduled_at && (
-                                <div className="text-[10px] text-cyan-400 font-mono flex items-center gap-1 mt-0.5" title="Horario programado de inicio">
+                                <div className="text-[11px] text-cyan-400 font-mono flex items-center gap-1 mt-0.5" title="Horario programado de inicio">
                                   <span>⏰ {formatDate(job.scheduled_at)}</span>
                                 </div>
                               )}
@@ -698,7 +705,7 @@ export const JobsView: React.FC = () => {
                               {Boolean(job.failover_count && job.failover_count > 0) && (
                                 <Badge
                                   variant="outline"
-                                  className="text-amber-400 border-amber-500/30 bg-amber-500/10 text-[9px] font-mono px-1.5 py-0 flex items-center gap-1"
+                                  className="text-amber-400 border-amber-500/30 bg-amber-500/10 text-[11px] font-mono px-1.5 py-0 flex items-center gap-1"
                                   title={`${job.failover_count} rotaciones de cuenta por FloodWait`}
                                 >
                                   <Shuffle className="w-2.5 h-2.5" />
@@ -719,16 +726,16 @@ export const JobsView: React.FC = () => {
                                 {job.target_title || `Canal ${job.target_id}`}
                               </span>
                             </div>
-                            <div className="flex items-center justify-between text-[10px] text-muted-foreground pt-0.5">
+                            <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-0.5">
                               <span>{job.is_full_migration ? "Clonación completa" : "Selección granular"}</span>
                               {job.drip_delay_seconds > 0 ? (
-                                <Badge variant="outline" className="text-primary border-primary/20 bg-primary/10 text-[9px] px-1 py-0">
+                                <Badge variant="outline" className="text-primary border-primary/20 bg-primary/10 text-[11px] px-1 py-0">
                                   {job.drip_delay_seconds >= 60
                                     ? `${Math.round(job.drip_delay_seconds / 60)}m delay`
                                     : `${job.drip_delay_seconds}s delay`}
                                 </Badge>
                               ) : (
-                                <span className="font-mono text-[9px] text-muted-foreground">Directo (2s)</span>
+                                <span className="font-mono text-[11px] text-muted-foreground">Directo (2s)</span>
                               )}
                             </div>
                           </div>
@@ -805,7 +812,7 @@ export const JobsView: React.FC = () => {
                               )}
 
                               {job.status === "RUNNING" && (
-                                <Button
+                                <Button aria-label="Cancelar trabajo"
                                   variant="outline"
                                   size="sm"
                                   onClick={() => handleCancel(job.job_id)}
@@ -821,7 +828,7 @@ export const JobsView: React.FC = () => {
                                 job.status === "CANCELLED" ||
                                 job.status === "SCHEDULED" ||
                                 job.status === "PAUSED") && (
-                                <Button
+                                <Button aria-label="Eliminar historial"
                                   variant="ghost"
                                   size="sm"
                                   onClick={() => handleDelete(job.job_id)}
@@ -865,12 +872,12 @@ export const JobsView: React.FC = () => {
                             <div className="font-semibold text-foreground flex items-center gap-1.5">
                               <span className="truncate max-w-[120px]">{job.job_id}</span>
                             </div>
-                            <div className="text-[10px] text-muted-foreground flex items-center gap-1 mt-0.5">
+                            <div className="text-[11px] text-muted-foreground flex items-center gap-1 mt-0.5">
                               <Clock className="w-3 h-3" />
                               <span>{formatDate(job.created_at)}</span>
                             </div>
                             {job.scheduled_at && (
-                              <div className="text-[10px] text-cyan-400 font-mono flex items-center gap-1 mt-0.5" title="Horario programado de inicio">
+                              <div className="text-[11px] text-cyan-400 font-mono flex items-center gap-1 mt-0.5" title="Horario programado de inicio">
                                 <span>⏰ {formatDate(job.scheduled_at)}</span>
                               </div>
                             )}
@@ -887,14 +894,14 @@ export const JobsView: React.FC = () => {
                                 {job.target_title || `Canal ${job.target_id}`}
                               </span>
                             </div>
-                            <div className="text-[10px] text-muted-foreground mt-0.5">
+                            <div className="text-[11px] text-muted-foreground mt-0.5">
                               {job.is_full_migration ? "Clonación completa" : "Selección granular"}
                             </div>
                           </TableCell>
 
                           {/* Progreso */}
                           <TableCell className="py-2.5 px-3 w-48">
-                            <div className="flex justify-between text-[10px] text-muted-foreground mb-1">
+                            <div className="flex justify-between text-[11px] text-muted-foreground mb-1">
                               <span>{job.processed_videos} / {job.total_videos}</span>
                               <span className="text-primary font-bold">{pct}%</span>
                             </div>
@@ -904,7 +911,7 @@ export const JobsView: React.FC = () => {
                           {/* Pacing */}
                           <TableCell className="py-2.5 px-3 whitespace-nowrap text-muted-foreground">
                             {job.drip_delay_seconds > 0 ? (
-                              <Badge variant="outline" className="text-primary border-primary/20 bg-primary/10 text-[10px]">
+                              <Badge variant="outline" className="text-primary border-primary/20 bg-primary/10 text-[11px]">
                                 {job.drip_delay_seconds >= 60
                                   ? `${Math.round(job.drip_delay_seconds / 60)} min delay`
                                   : `${job.drip_delay_seconds}s delay`}
@@ -921,7 +928,7 @@ export const JobsView: React.FC = () => {
                               {Boolean(job.failover_count && job.failover_count > 0) && (
                                 <Badge
                                   variant="outline"
-                                  className="text-amber-400 border-amber-500/30 bg-amber-500/10 text-[9px] font-mono px-1.5 py-0 flex items-center gap-1"
+                                  className="text-amber-400 border-amber-500/30 bg-amber-500/10 text-[11px] font-mono px-1.5 py-0 flex items-center gap-1"
                                   title={`${job.failover_count} rotaciones de cuenta por FloodWait`}
                                 >
                                   <Shuffle className="w-2.5 h-2.5" />
@@ -959,7 +966,7 @@ export const JobsView: React.FC = () => {
                                   Iniciar Ya
                                 </Button>
                               ) : job.status === "RUNNING" ? (
-                                <Button
+                                <Button aria-label="Pausar trabajo"
                                   variant="outline"
                                   size="sm"
                                   onClick={() => handlePause(job.job_id)}
@@ -969,7 +976,7 @@ export const JobsView: React.FC = () => {
                                   <Pause className="w-3 h-3" />
                                 </Button>
                               ) : job.status === "PAUSED" || job.status === "PAUSED_FLOOD_WAIT" ? (
-                                <Button
+                                <Button aria-label="Reanudar trabajo"
                                   variant="outline"
                                   size="sm"
                                   onClick={() => handleResume(job.job_id)}
@@ -982,7 +989,7 @@ export const JobsView: React.FC = () => {
 
                               {/* Reintentar si falló */}
                               {job.status === "FAILED" && (
-                                <Button
+                                <Button aria-label="Reintentar elementos fallidos"
                                   variant="outline"
                                   size="sm"
                                   onClick={() => handleRetry(job.job_id)}
@@ -995,7 +1002,7 @@ export const JobsView: React.FC = () => {
 
                               {/* Cancelar si está en ejecución */}
                               {job.status === "RUNNING" && (
-                                <Button
+                                <Button aria-label="Cancelar trabajo"
                                   variant="outline"
                                   size="sm"
                                   onClick={() => handleCancel(job.job_id)}
@@ -1012,7 +1019,7 @@ export const JobsView: React.FC = () => {
                                 job.status === "CANCELLED" ||
                                 job.status === "SCHEDULED" ||
                                 job.status === "PAUSED") && (
-                                <Button
+                                <Button aria-label="Eliminar historial"
                                   variant="ghost"
                                   size="sm"
                                   onClick={() => handleDelete(job.job_id)}
@@ -1205,7 +1212,7 @@ export const JobsView: React.FC = () => {
                             <span className="font-mono font-semibold text-xs text-foreground truncate block max-w-[180px]">
                               {fjob.id.substring(0, 10)}...
                             </span>
-                            <span className="text-[10px] text-muted-foreground flex items-center gap-1 mt-0.5">
+                            <span className="text-[11px] text-muted-foreground flex items-center gap-1 mt-0.5">
                               <Clock className="w-3 h-3 shrink-0" />
                               {formatDate(fjob.created_at)}
                             </span>
@@ -1225,7 +1232,7 @@ export const JobsView: React.FC = () => {
                               {fjob.target_channel_title || `Canal ${fjob.target_channel_id}`}
                             </span>
                           </div>
-                          <div className="flex items-center justify-between text-[10px] text-muted-foreground">
+                          <div className="flex items-center justify-between text-[11px] text-muted-foreground">
                             <span>Msg original: #{fjob.source_message_id}</span>
                             <span className="font-mono">({fjob.filter_params?.preset || "custom"})</span>
                           </div>
@@ -1235,7 +1242,7 @@ export const JobsView: React.FC = () => {
                           <Badge
                             variant="outline"
                             className={cn(
-                              "text-[10px] font-mono",
+                              "text-[11px] font-mono",
                               fjob.filter_type === "delogo"
                                 ? "border-purple-500/30 text-purple-300 bg-purple-500/10"
                                 : "border-amber-500/30 text-amber-300 bg-amber-500/10"
@@ -1246,7 +1253,7 @@ export const JobsView: React.FC = () => {
                           {fjob.filter_params?.resolution_preset && fjob.filter_params.resolution_preset !== "ORIGINAL" && (
                             <Badge
                               variant="outline"
-                              className={`text-[9px] font-mono ${
+                              className={`text-[11px] font-mono ${
                                 String(fjob.filter_params.resolution_preset).includes("H265") || fjob.filter_params.resolution_preset === "AUTO_MOBILE"
                                   ? "border-emerald-500/40 text-emerald-400 bg-emerald-500/10"
                                   : "border-sky-500/30 text-sky-400 bg-sky-500/10"
@@ -1266,7 +1273,7 @@ export const JobsView: React.FC = () => {
                         <div className="space-y-1">
                           <div className="flex justify-between text-[11px] text-muted-foreground">
                             <span className="font-mono">{fjob.progress}%</span>
-                            <span className="text-[10px] uppercase font-mono text-purple-300">
+                            <span className="text-[11px] uppercase font-mono text-purple-300">
                               {fjob.status === "DOWNLOADING"
                                 ? "Descargando"
                                 : fjob.status === "PROCESSING"
@@ -1278,7 +1285,7 @@ export const JobsView: React.FC = () => {
                           </div>
                           <Progress value={fjob.progress} className="h-1.5 bg-secondary" />
                           {fjob.error_message && (
-                            <span className="text-[10px] text-rose-400 block truncate mt-1">
+                            <span className="text-[11px] text-rose-400 block truncate mt-1">
                               {fjob.error_message}
                             </span>
                           )}
@@ -1309,7 +1316,7 @@ export const JobsView: React.FC = () => {
                             </Button>
                           )}
                           {["COMPLETED", "FAILED", "CANCELLED"].includes(fjob.status) && (
-                            <Button
+                            <Button aria-label="Eliminar registro"
                               variant="ghost"
                               size="sm"
                               onClick={() => handleDeleteFfmpeg(fjob.id)}
@@ -1345,7 +1352,7 @@ export const JobsView: React.FC = () => {
                           <span className="font-semibold text-foreground truncate block max-w-[120px]">
                             {fjob.id.substring(0, 8)}...
                           </span>
-                          <span className="text-[10px] text-muted-foreground flex items-center gap-1 mt-0.5">
+                          <span className="text-[11px] text-muted-foreground flex items-center gap-1 mt-0.5">
                             <Clock className="w-3 h-3" />
                             {formatDate(fjob.created_at)}
                           </span>
@@ -1362,7 +1369,7 @@ export const JobsView: React.FC = () => {
                               {fjob.target_channel_title || `Canal ${fjob.target_channel_id}`}
                             </span>
                           </div>
-                          <span className="text-[10px] text-muted-foreground font-mono block mt-0.5">
+                          <span className="text-[11px] text-muted-foreground font-mono block mt-0.5">
                             Mensaje original: #{fjob.source_message_id}
                           </span>
                         </TableCell>
@@ -1373,7 +1380,7 @@ export const JobsView: React.FC = () => {
                             <Badge
                               variant="outline"
                               className={cn(
-                                "text-[10px] font-mono",
+                                "text-[11px] font-mono",
                                 fjob.filter_type === "delogo"
                                   ? "border-purple-500/30 text-purple-300 bg-purple-500/10"
                                   : "border-amber-500/30 text-amber-300 bg-amber-500/10"
@@ -1381,13 +1388,13 @@ export const JobsView: React.FC = () => {
                             >
                               {fjob.filter_type === "delogo" ? "Filtro Delogo" : "Desenfoque Blur"}
                             </Badge>
-                            <span className="text-[10px] text-muted-foreground font-mono">
+                            <span className="text-[11px] text-muted-foreground font-mono">
                               ({fjob.filter_params?.preset || "custom"})
                             </span>
                             {fjob.filter_params?.resolution_preset && fjob.filter_params.resolution_preset !== "ORIGINAL" && (
                               <Badge
                                 variant="outline"
-                                className={`text-[9px] font-mono ${
+                                className={`text-[11px] font-mono ${
                                   String(fjob.filter_params.resolution_preset).includes("H265") || fjob.filter_params.resolution_preset === "AUTO_MOBILE"
                                     ? "border-emerald-500/40 text-emerald-400 bg-emerald-500/10"
                                     : "border-sky-500/30 text-sky-400 bg-sky-500/10"
@@ -1406,9 +1413,9 @@ export const JobsView: React.FC = () => {
 
                         {/* Progreso */}
                         <TableCell className="py-2.5 px-3 w-44">
-                          <div className="flex justify-between text-[10px] text-muted-foreground mb-1">
+                          <div className="flex justify-between text-[11px] text-muted-foreground mb-1">
                             <span className="font-mono">{fjob.progress}%</span>
-                            <span className="text-[9px] uppercase font-mono text-purple-300">
+                            <span className="text-[11px] uppercase font-mono text-purple-300">
                               {fjob.status === "DOWNLOADING"
                                 ? "Descargando"
                                 : fjob.status === "PROCESSING"
@@ -1428,7 +1435,7 @@ export const JobsView: React.FC = () => {
                         <TableCell className="py-2.5 px-3 whitespace-nowrap">
                           {getFfmpegStatusBadge(fjob.status)}
                           {fjob.error_message && (
-                            <span className="text-[9px] text-rose-400 block max-w-[140px] truncate mt-0.5" title={fjob.error_message}>
+                            <span className="text-[11px] text-rose-400 block max-w-[140px] truncate mt-0.5" title={fjob.error_message}>
                               {fjob.error_message}
                             </span>
                           )}
@@ -1464,7 +1471,7 @@ export const JobsView: React.FC = () => {
                             )}
 
                             {["COMPLETED", "FAILED", "CANCELLED"].includes(fjob.status) && (
-                              <Button
+                              <Button aria-label="Eliminar registro"
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => handleDeleteFfmpeg(fjob.id)}

@@ -16,6 +16,7 @@ import {
   PopoverTrigger,
 } from "@/shared/components/ui/popover";
 import { Channel } from "../../domain/types";
+import { Button } from "@/shared/components/ui/button";
 
 interface SearchableChannelSelectProps {
   value: number | null;
@@ -41,12 +42,13 @@ export const SearchableChannelSelect: React.FC<SearchableChannelSelectProps> = (
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button
+        <Button variant="ghost"
           type="button"
           disabled={disabled}
           role="combobox"
           aria-expanded={open}
           className={cn(
+"h-auto hover:bg-transparent",
             "w-full h-8 px-2.5 rounded-md bg-card border border-border text-left text-xs flex items-center justify-between transition-all select-none hover:border-border/80 focus:outline-none focus:border-primary",
             disabled && "opacity-50 cursor-not-allowed",
             open && "border-primary ring-1 ring-primary/20"
@@ -62,20 +64,20 @@ export const SearchableChannelSelect: React.FC<SearchableChannelSelectProps> = (
                   className="w-4 h-4 rounded-xs shrink-0"
                 />
                 {selectedChannel.account_name && (
-                  <span className="text-[9px] text-primary font-medium px-1 rounded bg-primary/10 border border-primary/20 shrink-0">
+                  <span className="text-[11px] text-primary font-medium px-1 rounded bg-primary/10 border border-primary/20 shrink-0">
                     {selectedChannel.account_name}
                   </span>
                 )}
                 {selectedChannel.can_post && (
-                  <span className="text-[10px] text-emerald-500 dark:text-emerald-400 font-bold px-1 rounded bg-emerald-500/10 border border-emerald-500/20 shrink-0">
+                  <span className="text-[11px] text-emerald-500 dark:text-emerald-400 font-bold px-1 rounded bg-emerald-500/10 border border-emerald-500/20 shrink-0">
                     ★ Admin
                   </span>
                 )}
                 <span className="text-foreground font-medium truncate">{selectedChannel.title}</span>
                 {selectedChannel.username ? (
-                  <span className="text-[10px] text-muted-foreground">(@{selectedChannel.username})</span>
+                  <span className="text-[11px] text-muted-foreground">(@{selectedChannel.username})</span>
                 ) : (
-                  <span className="text-[10px] text-muted-foreground font-mono">[{selectedChannel.id}]</span>
+                  <span className="text-[11px] text-muted-foreground font-mono">[{selectedChannel.id}]</span>
                 )}
               </span>
             ) : (
@@ -83,7 +85,7 @@ export const SearchableChannelSelect: React.FC<SearchableChannelSelectProps> = (
             )}
           </div>
           <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 opacity-50" />
-        </button>
+        </Button>
       </PopoverTrigger>
       <PopoverContent
         className="w-[max(var(--radix-popover-trigger-width),420px)] max-w-[95vw] p-0 border-border bg-popover shadow-2xl z-50 text-popover-foreground"
@@ -119,20 +121,20 @@ export const SearchableChannelSelect: React.FC<SearchableChannelSelectProps> = (
                         className="w-4 h-4 rounded-xs shrink-0"
                       />
                       {c.account_name && (
-                        <span className="text-[9px] text-primary font-medium px-1 py-0.2 rounded bg-primary/10 border border-primary/20 shrink-0">
+                        <span className="text-[11px] text-primary font-medium px-1 py-0.2 rounded bg-primary/10 border border-primary/20 shrink-0">
                           {c.account_name}
                         </span>
                       )}
                       {c.can_post && (
-                        <span className="text-[9px] text-emerald-500 dark:text-emerald-400 font-semibold px-1 py-0.2 rounded bg-emerald-500/10 border border-emerald-500/20 shrink-0">
+                        <span className="text-[11px] text-emerald-500 dark:text-emerald-400 font-semibold px-1 py-0.2 rounded bg-emerald-500/10 border border-emerald-500/20 shrink-0">
                           ★ Admin
                         </span>
                       )}
                       <span className="truncate text-foreground font-medium">{c.title}</span>
                       {c.username ? (
-                        <span className="text-[10px] text-muted-foreground shrink-0">@{c.username}</span>
+                        <span className="text-[11px] text-muted-foreground shrink-0">@{c.username}</span>
                       ) : (
-                        <span className="text-[10px] text-muted-foreground font-mono shrink-0">
+                        <span className="text-[11px] text-muted-foreground font-mono shrink-0">
                           [{c.id}]
                         </span>
                       )}

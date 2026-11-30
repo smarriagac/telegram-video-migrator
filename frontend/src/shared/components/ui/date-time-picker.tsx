@@ -104,7 +104,7 @@ export function DateTimePicker({
         <PopoverContent className="w-auto p-3 bg-card border-border shadow-2xl rounded-lg space-y-3" align="start">
           {/* Quick Presets */}
           <div className="flex items-center gap-1.5 pb-2 border-b border-border text-[11px]">
-            <span className="text-[10px] text-muted-foreground font-medium mr-1 flex items-center gap-1">
+            <span className="text-[11px] text-muted-foreground font-medium mr-1 flex items-center gap-1">
               <Sparkles className="w-3 h-3 text-cyan-400" /> Atajos:
             </span>
             <Button
@@ -112,7 +112,7 @@ export function DateTimePicker({
               variant="outline"
               size="sm"
               onClick={() => applyPreset((d) => addMinutes(d, 15))}
-              className="h-6 px-2 text-[10px] border-border bg-secondary/40 hover:bg-cyan-500/10 hover:text-cyan-400 hover:border-cyan-500/30"
+              className="h-6 px-2 text-[11px] border-border bg-secondary/40 hover:bg-cyan-500/10 hover:text-cyan-400 hover:border-cyan-500/30"
             >
               +15 min
             </Button>
@@ -121,7 +121,7 @@ export function DateTimePicker({
               variant="outline"
               size="sm"
               onClick={() => applyPreset((d) => addHours(d, 1))}
-              className="h-6 px-2 text-[10px] border-border bg-secondary/40 hover:bg-cyan-500/10 hover:text-cyan-400 hover:border-cyan-500/30"
+              className="h-6 px-2 text-[11px] border-border bg-secondary/40 hover:bg-cyan-500/10 hover:text-cyan-400 hover:border-cyan-500/30"
             >
               +1 hora
             </Button>
@@ -130,7 +130,7 @@ export function DateTimePicker({
               variant="outline"
               size="sm"
               onClick={() => applyPreset((d) => setMinutes(setHours(addDays(d, 1), 9), 0))}
-              className="h-6 px-2 text-[10px] border-border bg-secondary/40 hover:bg-cyan-500/10 hover:text-cyan-400 hover:border-cyan-500/30"
+              className="h-6 px-2 text-[11px] border-border bg-secondary/40 hover:bg-cyan-500/10 hover:text-cyan-400 hover:border-cyan-500/30"
             >
               Mañana 09:00
             </Button>

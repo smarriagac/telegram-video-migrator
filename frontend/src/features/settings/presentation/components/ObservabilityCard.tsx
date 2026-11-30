@@ -171,7 +171,7 @@ export const ObservabilityCard: React.FC = () => {
               <div>
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
                   Observabilidad & Exportador Prometheus / OpenMetrics
-                  <Badge variant="outline" className="text-emerald-400 border-emerald-500/30 bg-emerald-500/10 text-[10px] font-mono">
+                  <Badge variant="outline" className="text-emerald-400 border-emerald-500/30 bg-emerald-500/10 text-[11px] font-mono">
                     OpenMetrics v0.0.4
                   </Badge>
                 </h3>
@@ -229,57 +229,57 @@ export const ObservabilityCard: React.FC = () => {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs font-mono">
             {/* Pool MTProto */}
             <div className="p-3 rounded-lg bg-secondary/40 border border-border flex flex-col justify-between">
-              <span className="text-[10px] text-muted-foreground uppercase flex items-center gap-1">
+              <span className="text-[11px] text-muted-foreground uppercase flex items-center gap-1">
                 <Server className="w-3 h-3 text-primary" /> Pool MTProto
               </span>
               <div className="mt-2 flex items-baseline justify-between">
                 <span className="text-lg font-bold text-foreground">
                   {metrics?.mtproto_pool.online_accounts ?? 0}
                 </span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-[11px] text-muted-foreground">
                   /{metrics?.mtproto_pool.total_accounts ?? 0} online
                 </span>
               </div>
-              <span className="text-[9px] text-muted-foreground mt-0.5">
+              <span className="text-[11px] text-muted-foreground mt-0.5">
                 {metrics?.mtproto_pool.cooldown_accounts ?? 0} en cooldown
               </span>
             </div>
 
             {/* Total Jobs */}
             <div className="p-3 rounded-lg bg-secondary/40 border border-border flex flex-col justify-between">
-              <span className="text-[10px] text-muted-foreground uppercase flex items-center gap-1">
+              <span className="text-[11px] text-muted-foreground uppercase flex items-center gap-1">
                 <Layers className="w-3 h-3 text-cyan-400" /> Trabajos
               </span>
               <div className="mt-2 flex items-baseline justify-between">
                 <span className="text-lg font-bold text-foreground">
                   {metrics?.jobs.total ?? 0}
                 </span>
-                <span className="text-[10px] text-emerald-400">
+                <span className="text-[11px] text-emerald-400">
                   {metrics?.jobs.by_status.COMPLETED ?? 0} exitosos
                 </span>
               </div>
-              <span className="text-[9px] text-rose-400 mt-0.5">
+              <span className="text-[11px] text-rose-400 mt-0.5">
                 {metrics?.jobs.by_status.FAILED ?? 0} fallidos
               </span>
             </div>
 
             {/* Hot Failovers */}
             <div className="p-3 rounded-lg bg-secondary/40 border border-border flex flex-col justify-between">
-              <span className="text-[10px] text-muted-foreground uppercase flex items-center gap-1">
+              <span className="text-[11px] text-muted-foreground uppercase flex items-center gap-1">
                 <Shuffle className="w-3 h-3 text-amber-400" /> Hot Failovers
               </span>
               <div className="mt-2 flex items-baseline justify-between">
                 <span className="text-lg font-bold text-amber-400">
                   {metrics?.jobs.total_failovers ?? 0}
                 </span>
-                <span className="text-[10px] text-muted-foreground">rotaciones</span>
+                <span className="text-[11px] text-muted-foreground">rotaciones</span>
               </div>
-              <span className="text-[9px] text-muted-foreground mt-0.5">Zero-pause MTProto</span>
+              <span className="text-[11px] text-muted-foreground mt-0.5">Zero-pause MTProto</span>
             </div>
 
             {/* Dedup Savings */}
             <div className="p-3 rounded-lg bg-secondary/40 border border-border flex flex-col justify-between">
-              <span className="text-[10px] text-muted-foreground uppercase flex items-center gap-1">
+              <span className="text-[11px] text-muted-foreground uppercase flex items-center gap-1">
                 <Zap className="w-3 h-3 text-amber-400" /> Dedup Ahorro
               </span>
               <div className="mt-2 flex items-baseline justify-between">
@@ -287,14 +287,14 @@ export const ObservabilityCard: React.FC = () => {
                   {metrics?.deduplication.saved_mb.toFixed(1) ?? "0.0"} MB
                 </span>
               </div>
-              <span className="text-[9px] text-muted-foreground mt-0.5">
+              <span className="text-[11px] text-muted-foreground mt-0.5">
                 {metrics?.deduplication.deduplicated_items ?? 0} omitidos
               </span>
             </div>
 
             {/* Rate Limit */}
             <div className="p-3 rounded-lg bg-secondary/40 border border-border flex flex-col justify-between">
-              <span className="text-[10px] text-muted-foreground uppercase flex items-center gap-1">
+              <span className="text-[11px] text-muted-foreground uppercase flex items-center gap-1">
                 <Activity className="w-3 h-3 text-indigo-400" /> Rate Governor
               </span>
               <div className="mt-2 flex items-baseline justify-between">
@@ -302,7 +302,7 @@ export const ObservabilityCard: React.FC = () => {
                   {metrics?.rate_governor.mode ?? "UNLIMITED"}
                 </span>
               </div>
-              <span className="text-[9px] text-muted-foreground mt-0.5">
+              <span className="text-[11px] text-muted-foreground mt-0.5">
                 {metrics && metrics.rate_governor.limit_bytes_per_sec > 0
                   ? `${Math.round(metrics.rate_governor.limit_bytes_per_sec / (1024 * 1024))} MB/s max`
                   : "Ilimitado"}
@@ -311,18 +311,18 @@ export const ObservabilityCard: React.FC = () => {
 
             {/* Uptime & RSS */}
             <div className="p-3 rounded-lg bg-secondary/40 border border-border flex flex-col justify-between">
-              <span className="text-[10px] text-muted-foreground uppercase flex items-center gap-1">
+              <span className="text-[11px] text-muted-foreground uppercase flex items-center gap-1">
                 <Clock className="w-3 h-3 text-purple-400" /> Uptime & RAM
               </span>
               <div className="mt-2 flex items-baseline justify-between">
                 <span className="text-lg font-bold text-foreground">
                   {uptimeMinutes}m
                 </span>
-                <span className="text-[10px] text-muted-foreground font-mono">
+                <span className="text-[11px] text-muted-foreground font-mono">
                   {memoryMb} MB
                 </span>
               </div>
-              <span className="text-[9px] text-muted-foreground mt-0.5">RSS Memory</span>
+              <span className="text-[11px] text-muted-foreground mt-0.5">RSS Memory</span>
             </div>
           </div>
 
@@ -336,7 +336,7 @@ export const ObservabilityCard: React.FC = () => {
               <div className="space-y-1.5">
                 {telemetryState.anomalies.map((anom, idx) => (
                   <div key={idx} className="p-2 rounded bg-background/50 border border-border text-xs flex items-start gap-2">
-                    <Badge variant={anom.severity === "CRITICAL" ? "destructive" : "outline"} className="text-[9px] uppercase">
+                    <Badge variant={anom.severity === "CRITICAL" ? "destructive" : "outline"} className="text-[11px] uppercase">
                       {anom.severity}
                     </Badge>
                     <div>
@@ -383,14 +383,14 @@ export const ObservabilityCard: React.FC = () => {
             {uiState.showSnippet && (
               <div className="space-y-1.5 pt-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] text-muted-foreground font-mono">
+                  <span className="text-[11px] text-muted-foreground font-mono">
                     Configuración de trabajo de raspado para prometheus.yml:
                   </span>
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={copyConfigSnippet}
-                    className="h-6 text-[10px] gap-1 text-primary hover:bg-primary/10"
+                    className="h-6 text-[11px] gap-1 text-primary hover:bg-primary/10"
                   >
                     {uiState.copiedSnippet ? <Check className="w-2.5 h-2.5 text-emerald-400" /> : <Copy className="w-2.5 h-2.5" />}
                     {uiState.copiedSnippet ? "Copiado" : "Copiar YAML"}

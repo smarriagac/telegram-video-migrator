@@ -253,7 +253,7 @@ export const TemplateManagerModal: React.FC<TemplateManagerModalProps> = ({
         <div className="flex-1 grid grid-cols-1 md:grid-cols-12 min-h-0 overflow-hidden">
           {/* Left Column: List of saved templates (5 cols) */}
           <div className="md:col-span-4 border-r border-border overflow-y-auto p-3 space-y-2 bg-secondary/10">
-            <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider block px-1">
+            <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block px-1">
               Plantillas Disponibles ({templatesState.templates.length})
             </span>
 
@@ -282,7 +282,7 @@ export const TemplateManagerModal: React.FC<TemplateManagerModalProps> = ({
                     <span className="font-semibold text-foreground truncate max-w-[160px]">
                       {tpl.name}
                     </span>
-                    <Badge variant="outline" className="text-[9px] px-1 py-0 font-mono">
+                    <Badge variant="outline" className="text-[11px] px-1 py-0 font-mono">
                       {tpl.category}
                     </Badge>
                   </div>
@@ -371,16 +371,16 @@ export const TemplateManagerModal: React.FC<TemplateManagerModalProps> = ({
                       Cuerpo del Mensaje (con variables dinámicas)
                     </label>
                     <div className="flex items-center gap-1">
-                      <span className="text-[10px] text-muted-foreground">Tokens:</span>
+                      <span className="text-[11px] text-muted-foreground">Tokens:</span>
                       {["{title}", "{channel}", "{year}", "{date}", "{quality}"].map((token) => (
-                        <button
+                        <Button variant="ghost"
                           key={token}
                           type="button"
                           onClick={() => insertToken(token)}
-                          className="px-1.5 py-0.5 rounded bg-secondary text-[10px] font-mono text-primary hover:bg-secondary/80 border border-border"
+                          className="h-auto hover:bg-transparent px-1.5 py-0.5 rounded bg-secondary text-[11px] font-mono text-primary hover:bg-secondary/80 border border-border"
                         >
                           {token}
-                        </button>
+                        </Button>
                       ))}
                     </div>
                   </div>
@@ -414,11 +414,11 @@ export const TemplateManagerModal: React.FC<TemplateManagerModalProps> = ({
                       {selectedTemplate.name}
                     </h3>
                     <div className="flex items-center gap-2 mt-1">
-                      <Badge variant="outline" className="text-[10px] font-mono">
+                      <Badge variant="outline" className="text-[11px] font-mono">
                         {selectedTemplate.category}
                       </Badge>
                       {selectedTemplate.is_default && (
-                        <Badge className="text-[9px] bg-primary/20 text-primary border-primary/30">
+                        <Badge className="text-[11px] bg-primary/20 text-primary border-primary/30">
                           Por Defecto
                         </Badge>
                       )}
@@ -438,6 +438,7 @@ export const TemplateManagerModal: React.FC<TemplateManagerModalProps> = ({
                     <Button
                       variant="outline"
                       size="sm"
+                      aria-label="Eliminar plantilla"
                       onClick={() => handleDelete(selectedTemplate.id)}
                       className="h-8 text-xs text-rose-400 hover:text-rose-500 hover:bg-rose-500/10"
                     >

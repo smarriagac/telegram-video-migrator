@@ -29,6 +29,7 @@ import {
   VerifyBackupResponse,
 } from "../../infrastructure/backupsApi";
 import { cn } from "@/shared/lib/utils";
+import { EmptyState } from "@/shared/components/EmptyState";
 
 export const BackupManagerCard: React.FC = () => {
   // STRICT ARCHITECTURAL CONSTRAINT: At most 2 useState hooks
@@ -246,17 +247,17 @@ export const BackupManagerCard: React.FC = () => {
               <ShieldCheck className="w-4 h-4" />
               <span>Verificación de Integridad Exitosa: {state.verifyResult.snapshot_id}</span>
             </div>
-            <button
+            <Button type="button" variant="ghost"
               onClick={() => setState((prev) => ({ ...prev, verifyResult: null }))}
-              className="text-muted-foreground hover:text-foreground text-[11px]"
+              className="h-auto hover:bg-transparent text-muted-foreground hover:text-foreground text-[11px]"
             >
               Cerrar
-            </button>
+            </Button>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-[11px] text-muted-foreground">
             <div>
               <span className="block text-foreground font-medium">Checksum SHA256:</span>
-              <span className="font-mono text-[10px] break-all">{state.verifyResult.sha256?.substring(0, 24)}...</span>
+              <span className="font-mono text-[11px] break-all">{state.verifyResult.sha256?.substring(0, 24)}...</span>
             </div>
             <div>
               <span className="block text-foreground font-medium">Dumping PostgreSQL:</span>
@@ -327,13 +328,12 @@ export const BackupManagerCard: React.FC = () => {
             <span>Cargando catálogo de copias de seguridad...</span>
           </div>
         ) : backups.length === 0 ? (
-          <div className="p-12 text-center text-xs text-muted-foreground flex flex-col items-center justify-center space-y-2">
-            <Database className="w-8 h-8 text-muted-foreground/40 mb-1" />
-            <span className="font-medium text-foreground">No hay copias de seguridad registradas</span>
-            <p className="max-w-xs text-muted-foreground text-[11px]">
-              Creá tu primer snapshot manual de base de datos para habilitar la recuperación ante desastres.
-            </p>
-          </div>
+          <EmptyState
+            icon={Database}
+            title="No hay copias de seguridad registradas"
+            description="Creá tu primer snapshot manual de base de datos para habilitar la recuperación ante desastres."
+            className="m-4"
+          />
         ) : (
           <div className="overflow-x-auto">
             <Table>
@@ -365,7 +365,7 @@ export const BackupManagerCard: React.FC = () => {
                       <Badge
                         variant="outline"
                         className={cn(
-                          "text-[10px] px-1.5 py-0.5",
+                          "text-[11px] px-1.5 py-0.5",
                           b.trigger === "MANUAL"
                             ? "bg-blue-500/10 text-blue-400 border-blue-500/30"
                             : "bg-purple-500/10 text-purple-400 border-purple-500/30"
@@ -410,7 +410,7 @@ export const BackupManagerCard: React.FC = () => {
                           <span className="ml-1 hidden sm:inline">Descargar</span>
                         </Button>
 
-                        <Button
+                        <Button aria-label="Eliminar snapshot"
                           variant="ghost"
                           size="sm"
                           onClick={() =>
