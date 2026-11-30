@@ -13,7 +13,13 @@ Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-
 - [~] T2 (S2): [PipelineModulesView DONE: 0 raw buttons; generic TabBar shared with SettingsTabs; native radio left (no shadcn radio)] Migrate raw elements in migration modals/views [inline] — OptionCard primitive + MediaIngestionModal (0 raw left) + VideoSanitizerModal cards DONE; 4 toggle pills in VideoSanitizer, OrganizeChannelModal, MigrationControlPanel, MessageSelector, ChatsView PENDING
 - [x] T3 (S3) [DONE: floor raised to 11px, not 12px — 12px would break dense layouts; needs visual check]: aria-labels, min text size, reduced-motion [inline] — reduced-motion DONE (index.css); aria-labels done in Settings; min text size (635 uses) PENDING
 - [x] T4 (S4) [DONE for main views: Settings, Audit, Jobs, Drip, Webhooks, Backups, LiveSync; ~30 secondary/modal empties and DLQ/Jobs-sanitizer tinted ones left as-is]: EmptyState component + adoption in main views [inline] — component + tests + Settings adoption DONE; other views PENDING
-- [ ] T5 (S5): ChatsView decomposition (deferred, own PR)
+- [~] T5 (S5): ChatsView decomposition [branch ux/hardening-4-chats, inline, sequential same-file units]
+  - [x] T5a: move ChatMediaThumbnail + renderFormattedMessageText to own files, shadcn buttons, aria-labels, 6 characterization tests (ChatsView 3336 -> 2879 lines)
+  - [ ] T5b: ChatListItem + ChatListSidebar (L1457-1648 of original)
+  - [ ] T5c: MessageComposer + FileAttachmentBanner
+  - [ ] T5d: MessageBubble (+ BubbleHoverActions, BotReplyMarkup)
+  - [ ] T5e: VIP/memberships/delete dialogs + cinema viewer
+  - [ ] T5f: move viewState (25 fields) to Zustand slices; navigation handlers to useChatNavigation hook
 
 ## Log
 - L1: "analiza el proyecto, ve mejora en disenhio experiencia de usuario y demas usa odd de gentle-ai"
@@ -28,3 +34,4 @@ Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-
 - L10: Bulk-migrated all remaining non-ChatsView files (buttons->Button, text inputs->Input, checkboxes->Checkbox, 2 native selects->Select; native file/radio inputs intentionally kept). Labeled 39 icon-only buttons (aria-label); aria-label count 31 -> 97. BigMediaUploadModal test found its X button by empty name; updated to "Quitar archivo". 92 tests, tsc clean. Only ChatsView (48) left for T2/T5.
 - L11: Replaced all text-[8|9|10px] (648 uses, 56 files) with text-[11px]. Deviation from S3 ("no text below 12px"): 11px chosen as safe floor; 12px would need layout rework. 92 tests, tsc clean. No visual verification done.
 - L12: EmptyState adopted in 8 main-view sites. 92 tests, tsc clean.
+- L13: Explorer map of ChatsView received. Keep together: scroll cluster (onScroll + container ref + loadOlderMessages), scroll effect with its odd deps, preview keyboard effect, long-press timer. T5a done: 98 tests, tsc clean.
