@@ -19,6 +19,10 @@ import {
   DialogFooter,
 } from "@/shared/components/ui/dialog";
 import { Button } from "@/shared/components/ui/button";
+import { TabBar, type TabBarItem } from "@/shared/components/TabBar";
+import { OptionCard } from "@/shared/components/OptionCard";
+import { Input } from "@/shared/components/ui/input";
+import { Switch } from "@/shared/components/ui/switch";
 import { Badge } from "@/shared/components/ui/badge";
 import {
   Select,
@@ -30,7 +34,6 @@ import {
 import { DateTimePicker } from "@/shared/components/ui/date-time-picker";
 import { Channel, ChannelMessageItem } from "@/features/migration/domain/types";
 import { migrationApi } from "../../infrastructure/migrationApi";
-import { cn } from "@/shared/lib/utils";
 
 interface OrganizeChannelModalProps {
   isOpen: boolean;
@@ -59,6 +62,13 @@ interface AsyncState {
   isSubmitting: boolean;
   feedback: { message: string; type: "success" | "error" } | null;
 }
+
+type OrganizeTabId = "inplace" | "album";
+
+const ORGANIZE_TABS: TabBarItem<OrganizeTabId>[] = [
+  { id: "inplace", icon: Tag, label: "1. Etiquetar In-Situ (Sin Reenviar)" },
+  { id: "album", icon: Layers, label: "2. Reempaquetar en Álbum" },
+];
 
 export const OrganizeChannelModal: React.FC<OrganizeChannelModalProps> = ({
   isOpen,
@@ -243,35 +253,14 @@ export const OrganizeChannelModal: React.FC<OrganizeChannelModalProps> = ({
           </div>
 
           {/* Mode Switcher Tabs */}
-          <div className="grid grid-cols-2 p-1 rounded-lg bg-secondary/60 border border-border">
-            <button
-              type="button"
-              onClick={() => setFormState((prev) => ({ ...prev, activeTab: "inplace" }))}
-              className={cn(
-                "py-1.5 px-3 rounded-md text-xs font-semibold transition-all flex items-center justify-center gap-1.5",
-                formState.activeTab === "inplace"
-                  ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/50 font-medium"
-              )}
-            >
-              <Tag className="w-3.5 h-3.5" />
-              <span>1. Etiquetar In-Situ (Sin Reenviar)</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setFormState((prev) => ({ ...prev, activeTab: "album" }))}
-              className={cn(
-                "py-1.5 px-3 rounded-md text-xs font-semibold transition-all flex items-center justify-center gap-1.5",
-                formState.activeTab === "album"
-                  ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/50 font-medium"
-              )}
-            >
-              <Layers className="w-3.5 h-3.5" />
-              <span>2. Reempaquetar en Álbum</span>
-            </button>
-          </div>
+          <TabBar
+            tabs={ORGANIZE_TABS}
+            activeTab={formState.activeTab}
+            onChange={(tab) => setFormState((prev) => ({ ...prev, activeTab: tab }))}
+            ariaLabel="Modo de organización"
+            tabClassName="flex-1 justify-center"
+            className="w-full"
+          />
         </DialogHeader>
 
         {/* Modal Body */}
@@ -329,20 +318,15 @@ export const OrganizeChannelModal: React.FC<OrganizeChannelModalProps> = ({
                     { id: "prepend", label: "Colocar al inicio", desc: "#tag + texto original" },
                     { id: "replace", label: "Reemplazar todo", desc: "Sobrescribe pie de foto" },
                   ].map((m) => (
-                    <button
+                    <OptionCard
                       key={m.id}
-                      type="button"
+                      selected={formState.tagMode === m.id}
+                      selectedClassName="border-cyan-500/40 bg-cyan-500/10 text-cyan-300 shadow-sm hover:bg-cyan-500/10"
                       onClick={() => setFormState((prev) => ({ ...prev, tagMode: m.id as any }))}
-                      className={cn(
-                        "p-2 rounded-lg border text-left transition-all",
-                        formState.tagMode === m.id
-                          ? "border-cyan-500/40 bg-cyan-500/10 text-cyan-300 shadow-sm"
-                          : "border-border bg-secondary/40 text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
-                      )}
                     >
                       <span className="font-medium text-xs block">{m.label}</span>
                       <span className="text-[10px] text-muted-foreground block mt-0.5">{m.desc}</span>
-                    </button>
+                    </OptionCard>
                   ))}
                 </div>
               </div>
@@ -353,27 +337,29 @@ export const OrganizeChannelModal: React.FC<OrganizeChannelModalProps> = ({
                   <Hash className="w-3.5 h-3.5 text-cyan-400" />
                   Hashtag o Etiqueta a Inyectar:
                 </label>
-                <input
+                <Input
                   type="text"
                   value={formState.tagText}
                   onChange={(e) => setFormState((prev) => ({ ...prev, tagText: e.target.value }))}
                   placeholder="Ej: #ejemplo1"
                   disabled={asyncState.isSubmitting}
-                  className="w-full bg-secondary/50 border border-border rounded-lg px-3 py-2 text-xs font-mono text-foreground placeholder-muted-foreground focus:outline-none focus:border-cyan-500/60"
+                  className="h-9 font-mono"
                 />
 
                 {/* Quick Presets */}
                 <div className="flex items-center gap-1.5 flex-wrap pt-1">
                   <span className="text-[10px] text-muted-foreground mr-1">Atajos:</span>
                   {["#ejemplo1", "#temporada1", "#pack", "#destacado", "#curso"].map((t) => (
-                    <button
+                    <Button
                       key={t}
                       type="button"
+                      variant="outline"
+                      size="sm"
                       onClick={() => addTagPreset(t)}
-                      className="px-2 py-0.5 rounded text-[10px] font-mono bg-secondary/70 border border-border text-muted-foreground hover:text-cyan-300 hover:border-cyan-500/30 transition-colors"
+                      className="h-6 px-2 text-[10px] font-mono hover:text-cyan-300 hover:border-cyan-500/30"
                     >
                       {t}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
@@ -424,11 +410,10 @@ export const OrganizeChannelModal: React.FC<OrganizeChannelModalProps> = ({
               {isSameChannelRepack && (
                 <div className="p-3 rounded-lg border border-border bg-secondary/40 space-y-2">
                   <label className="flex items-start gap-2.5 cursor-pointer">
-                    <input
-                      type="checkbox"
+                    <Switch
                       checked={formState.deleteOriginals}
-                      onChange={(e) => setFormState((prev) => ({ ...prev, deleteOriginals: e.target.checked }))}
-                      className="mt-0.5 rounded border-border text-cyan-500 focus:ring-0"
+                      onCheckedChange={(checked) => setFormState((prev) => ({ ...prev, deleteOriginals: checked }))}
+                      className="mt-0.5 shrink-0"
                     />
                     <div className="space-y-0.5">
                       <span className="font-semibold text-foreground flex items-center gap-1.5">
@@ -461,14 +446,16 @@ export const OrganizeChannelModal: React.FC<OrganizeChannelModalProps> = ({
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span className="text-[10px] text-muted-foreground mr-1">Atajos:</span>
                   {["#ejemplo1", "#pack", "#galeria", "#destacado"].map((t) => (
-                    <button
+                    <Button
                       key={t}
                       type="button"
+                      variant="outline"
+                      size="sm"
                       onClick={() => addTagPreset(t)}
-                      className="px-2 py-0.5 rounded text-[10px] font-mono bg-secondary/70 border border-border text-muted-foreground hover:text-cyan-300 hover:border-cyan-500/30 transition-colors"
+                      className="h-6 px-2 text-[10px] font-mono hover:text-cyan-300 hover:border-cyan-500/30"
                     >
                       {t}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
@@ -480,23 +467,22 @@ export const OrganizeChannelModal: React.FC<OrganizeChannelModalProps> = ({
                     <Clock className="w-3.5 h-3.5 text-cyan-400" />
                     <span className="font-semibold text-foreground">Programar Publicación</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setFormState((prev) => ({
-                        ...prev,
-                        isScheduled: !prev.isScheduled,
-                        scheduledAt: !prev.isScheduled ? new Date(Date.now() + 15 * 60000).toISOString() : null,
-                      }))
-                    }
-                    className={`text-[10px] px-2 py-0.5 rounded-full font-mono border transition-all ${
-                      formState.isScheduled
-                        ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/40 font-semibold"
-                        : "bg-secondary text-muted-foreground border-border hover:text-foreground"
-                    }`}
-                  >
-                    {formState.isScheduled ? "Programado" : "Publicar Ya"}
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono text-muted-foreground">
+                      {formState.isScheduled ? "Programado" : "Publicar Ya"}
+                    </span>
+                    <Switch
+                      checked={formState.isScheduled}
+                      aria-label="Programar publicación"
+                      onCheckedChange={(checked) =>
+                        setFormState((prev) => ({
+                          ...prev,
+                          isScheduled: checked,
+                          scheduledAt: checked ? new Date(Date.now() + 15 * 60000).toISOString() : null,
+                        }))
+                      }
+                    />
+                  </div>
                 </div>
 
                 {formState.isScheduled && (
