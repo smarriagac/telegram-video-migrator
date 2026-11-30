@@ -27,6 +27,9 @@ import {
 } from "@/shared/components/ui/dialog";
 import { Button } from "@/shared/components/ui/button";
 import { Badge } from "@/shared/components/ui/badge";
+import { TabBar } from "@/shared/components/TabBar";
+import { Input } from "@/shared/components/ui/input";
+import { Textarea } from "@/shared/components/ui/textarea";
 import { Switch } from "@/shared/components/ui/switch";
 import { ChatAvatar } from "@/shared/components/ui/chat-avatar";
 import { channelApi, ScheduledBroadcastCampaign } from "@/features/channels/infrastructure/channelApi";
@@ -441,43 +444,25 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
             </div>
 
             {/* Tab Switcher */}
-            <div className="grid grid-cols-2 p-0.5 rounded-lg bg-secondary/80 border border-border w-full sm:w-auto shrink-0 text-center">
-              <button
-                type="button"
-                onClick={() => setFormState((s) => ({ ...s, activeTab: "compose" }))}
-                className={cn(
-                  "px-2.5 sm:px-3 py-1 rounded text-xs font-medium transition-all cursor-pointer text-center",
-                  formState.activeTab === "compose"
-                    ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <span className="hidden sm:inline">Redactar Difusión</span>
-                <span className="sm:hidden">Redactar</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setFormState((s) => ({ ...s, activeTab: "scheduled" }));
-                  loadCampaigns();
-                }}
-                className={cn(
-                  "px-2.5 sm:px-3 py-1 rounded text-xs font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center",
-                  formState.activeTab === "scheduled"
-                    ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <Calendar className="w-3 h-3 shrink-0" />
-                <span className="hidden sm:inline">Campañas Programadas</span>
-                <span className="sm:hidden">Programadas</span>
-                {asyncState.scheduledCampaigns.length > 0 && (
-                  <Badge variant="secondary" className="px-1 py-0 text-[9px] font-mono shrink-0">
-                    {asyncState.scheduledCampaigns.length}
-                  </Badge>
-                )}
-              </button>
-            </div>
+            <TabBar
+              tabs={[
+                { id: "compose", label: "Redactar Difusión", shortLabel: "Redactar" },
+                {
+                  id: "scheduled",
+                  icon: Calendar,
+                  label: "Campañas Programadas",
+                  shortLabel: "Programadas",
+                  badge: asyncState.scheduledCampaigns.length,
+                },
+              ]}
+              activeTab={formState.activeTab}
+              ariaLabel="Secciones de difusión"
+              tabClassName="flex-1 justify-center"
+              onChange={(tab) => {
+                setFormState((s) => ({ ...s, activeTab: tab }));
+                if (tab === "scheduled") loadCampaigns();
+              }}
+            />
           </div>
         </DialogHeader>
 
@@ -696,7 +681,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                 {/* Target Search Input */}
                 <div className="relative">
                   <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                  <input
+                  <Input
                     type="text"
                     placeholder="Filtrar canales por nombre o usuario..."
                     value={formState.searchQuery}
@@ -790,19 +775,19 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                 <div className="flex items-center gap-1 flex-wrap">
                   <span className="text-[10px] text-muted-foreground font-mono mr-1">Insertar:</span>
                   {PRESET_HASHTAGS.map((tag) => (
-                    <button
+                    <Button variant="outline" size="sm"
                       key={tag}
                       type="button"
                       onClick={() => addHashtag(tag)}
-                      className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-all cursor-pointer"
+                      className="h-auto px-2 py-0.5 rounded-full text-[10px] font-mono bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-all cursor-pointer"
                     >
                       {tag}
-                    </button>
+                    </Button>
                   ))}
                 </div>
 
                 {/* Message Textarea */}
-                <textarea
+                <Textarea
                   rows={4}
                   placeholder="Escribí aquí el mensaje con texto, emojis, enlaces t.me/... y #etiquetas (la imagen o video es opcional)..."
                   value={formState.text}
@@ -853,14 +838,14 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                             <img src={p.url} alt={p.file.name} className="w-full h-full object-cover" />
                           )}
                           <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1">
-                            <button
+                            <Button variant="destructive" size="icon" aria-label="Eliminar archivo"
                               type="button"
                               onClick={() => removeFile(idx)}
-                              className="p-1 rounded bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-colors cursor-pointer"
+                              className="h-auto w-auto p-1 rounded bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-colors cursor-pointer"
                               title="Eliminar archivo"
                             >
-                              <Trash2 className="w-3 h-3" />
-                            </button>
+                              <Trash2 aria-hidden="true" className="w-3 h-3" />
+                            </Button>
                           </div>
                           <span className="absolute bottom-1 left-1 px-1 py-0.2 rounded bg-black/70 text-[9px] font-mono text-white truncate max-w-[90%]">
                             {p.file.name}
@@ -904,7 +889,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                           <label className="text-[10px] text-muted-foreground font-mono block mb-1">
                             Fecha y Hora de Inicio
                           </label>
-                          <input
+                          <Input
                             type="datetime-local"
                             value={formState.scheduledAt}
                             onChange={(e) =>
@@ -941,7 +926,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                         <label className="text-[10px] text-muted-foreground font-mono block mb-1">
                           Nombre de la Campaña (Opcional)
                         </label>
-                        <input
+                        <Input
                           type="text"
                           placeholder="Ej: Anuncio Diario Canal VIP"
                           value={formState.campaignName}
