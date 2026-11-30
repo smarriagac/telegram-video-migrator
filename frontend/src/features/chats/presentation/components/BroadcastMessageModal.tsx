@@ -30,6 +30,9 @@ import { Badge } from "@/shared/components/ui/badge";
 import { TabBar } from "@/shared/components/TabBar";
 import { Input } from "@/shared/components/ui/input";
 import { Textarea } from "@/shared/components/ui/textarea";
+import { FormatToolbar } from "@/shared/components/FormatToolbar";
+import { TelegramFormattedText } from "@/shared/components/TelegramFormattedText";
+import { applyFormat, visibleLength, type FormatKind } from "@/shared/lib/telegramMarkdown";
 import { Switch } from "@/shared/components/ui/switch";
 import { ChatAvatar } from "@/shared/components/ui/chat-avatar";
 import { channelApi, ScheduledBroadcastCampaign } from "@/features/channels/infrastructure/channelApi";
@@ -165,6 +168,19 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
   });
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const handleFormat = (kind: FormatKind) => {
+    const el = textareaRef.current;
+    if (!el) return;
+    const result = applyFormat(el.value, el.selectionStart, el.selectionEnd, kind);
+    setFormState((s) => ({ ...s, text: result.text }));
+    // Restore focus and selection once React has committed the new value.
+    requestAnimationFrame(() => {
+      el.focus();
+      el.setSelectionRange(result.selectionStart, result.selectionEnd);
+    });
+  };
 
   const loadCampaigns = async () => {
     setAsyncState((prev) => ({ ...prev, isLoadingCampaigns: true }));
@@ -768,7 +784,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                     2. Contenido del Mensaje
                   </span>
                   <span className="text-[11px] text-muted-foreground font-mono">
-                    {formState.text.length} / {formState.files.length > 0 ? "1024 (caption)" : "4096"} chars
+                    {visibleLength(formState.text)} / {formState.files.length > 0 ? "1024 (caption)" : "4096"} chars
                   </span>
                 </div>
 
@@ -788,13 +804,18 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                 </div>
 
                 {/* Message Textarea */}
+                <FormatToolbar onFormat={handleFormat} />
                 <Textarea
+                  ref={textareaRef}
                   rows={4}
                   placeholder="Escribí aquí el mensaje con texto, emojis, enlaces t.me/... y #etiquetas (la imagen o video es opcional)..."
                   value={formState.text}
                   onChange={(e) => setFormState((s) => ({ ...s, text: e.target.value }))}
                   className="w-full bg-secondary/60 border border-border rounded-md p-2.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary resize-y min-h-[90px]"
                 />
+                <p className="text-[11px] text-muted-foreground font-mono">
+                  Formato: **negrita** · __cursiva__ · ~~tachado~~ · `código` · [texto](https://enlace)
+                </p>
 
                 {/* Step 3: Attached Media (Photos, Video, GIF - Optional) */}
                 <div className="space-y-2 pt-1 border-t border-border/50">
@@ -1025,7 +1046,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                   {/* Formatted Text with Hashtags, Links and Mentions */}
                   <div className="text-xs text-zinc-100 whitespace-pre-wrap leading-relaxed font-sans select-text break-words">
                     {formState.text.trim() ? (
-                      formatTelegramText(formState.text)
+                      <TelegramFormattedText text={formState.text} renderPlain={formatTelegramText} />
                     ) : (
                       <span className="text-zinc-500 italic text-[11px] font-mono">
                         {formState.filePreviews.length > 0
