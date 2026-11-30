@@ -172,10 +172,11 @@ export const MigrationView: React.FC = () => {
         <div className="border-b border-border/70 pb-2.5 flex items-center justify-between shrink-0 select-none gap-2 overflow-x-auto no-scrollbar">
           <div className="flex items-center gap-2 sm:gap-3 text-xs shrink-0">
             {/* Step 1 */}
-            <button
+            <Button variant="ghost"
               type="button"
               onClick={() => setWizardState((s) => ({ ...s, currentStep: "channels" }))}
               className={cn(
+"h-auto hover:bg-transparent",
                 "flex items-center gap-1.5 sm:gap-2 font-mono transition-colors cursor-pointer shrink-0",
                 wizardState.currentStep === "channels"
                   ? "text-primary font-semibold"
@@ -193,16 +194,17 @@ export const MigrationView: React.FC = () => {
                 )}
               />
               <span>Canales</span>
-            </button>
+            </Button>
 
             <span className="text-muted-foreground/30 font-mono text-[10px]">───</span>
 
             {/* Step 2 */}
-            <button
+            <Button variant="ghost"
               type="button"
               disabled={!canGoToContent}
               onClick={() => canGoToContent && setWizardState((s) => ({ ...s, currentStep: "content" }))}
               className={cn(
+"h-auto hover:bg-transparent",
                 "flex items-center gap-1.5 sm:gap-2 font-mono transition-colors shrink-0",
                 wizardState.currentStep === "content"
                   ? "text-primary font-semibold cursor-pointer"
@@ -228,16 +230,17 @@ export const MigrationView: React.FC = () => {
                   {selectedMessageIds.length}
                 </span>
               )}
-            </button>
+            </Button>
 
             <span className="text-muted-foreground/30 font-mono text-[10px]">───</span>
 
             {/* Step 3 */}
-            <button
+            <Button variant="ghost"
               type="button"
               disabled={!canGoToContent}
               onClick={() => canGoToContent && setWizardState((s) => ({ ...s, currentStep: "review" }))}
               className={cn(
+"h-auto hover:bg-transparent",
                 "flex items-center gap-1.5 sm:gap-2 font-mono transition-colors shrink-0",
                 wizardState.currentStep === "review"
                   ? "text-primary font-semibold cursor-pointer"
@@ -256,7 +259,7 @@ export const MigrationView: React.FC = () => {
               />
               <span className="hidden sm:inline">Confirmación y Despacho</span>
               <span className="sm:hidden">Confirmar</span>
-            </button>
+            </Button>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -422,7 +425,7 @@ export const MigrationView: React.FC = () => {
                         Canal Origen
                       </span>
                       {selectedSourceId && (
-                        <button
+                        <Button variant="ghost"
                           type="button"
                           onClick={() =>
                             setWizardState((s) => ({
@@ -431,15 +434,16 @@ export const MigrationView: React.FC = () => {
                             }))
                           }
                           className={cn(
+"h-auto hover:bg-transparent",
                             "text-[11px] font-mono px-2 py-0.5 rounded transition-colors flex items-center gap-1 cursor-pointer",
                             wizardState.workbenchTab === "history"
-                              ? "bg-primary text-primary-foreground font-semibold"
+                              ? "bg-primary text-primary-foreground font-semibold hover:bg-primary"
                               : "text-primary hover:underline hover:bg-primary/10"
                           )}
                         >
                           <History className="w-3 h-3" />
                           <span>Auditar Historial ({history?.total_clones ?? 0})</span>
-                        </button>
+                        </Button>
                       )}
                     </div>
 
@@ -488,7 +492,7 @@ export const MigrationView: React.FC = () => {
                       </span>
                       {selectedTargetId && (
                         <div className="flex items-center gap-2">
-                          <button
+                          <Button variant="ghost"
                             type="button"
                             onClick={() =>
                               setWizardState((s) => ({
@@ -497,17 +501,18 @@ export const MigrationView: React.FC = () => {
                               }))
                             }
                             className={cn(
+"h-auto hover:bg-transparent",
                               "text-[11px] font-mono px-2 py-0.5 rounded transition-colors flex items-center gap-1 cursor-pointer",
                               wizardState.workbenchTab === "ingest"
-                                ? "bg-pink-600 text-white font-semibold"
+                                ? "bg-pink-600 text-white font-semibold hover:bg-pink-600"
                                 : "text-pink-400 hover:underline hover:bg-pink-500/10"
                             )}
                           >
                             <DownloadCloud className="w-3 h-3" />
                             <span>TikTok/Reels</span>
-                          </button>
+                          </Button>
 
-                          <button
+                          <Button variant="ghost"
                             type="button"
                             onClick={() =>
                               setWizardState((s) => ({
@@ -516,15 +521,16 @@ export const MigrationView: React.FC = () => {
                               }))
                             }
                             className={cn(
+"h-auto hover:bg-transparent",
                               "text-[11px] font-mono px-2 py-0.5 rounded transition-colors flex items-center gap-1 cursor-pointer",
                               wizardState.workbenchTab === "upload"
-                                ? "bg-primary text-primary-foreground font-semibold"
+                                ? "bg-primary text-primary-foreground font-semibold hover:bg-primary"
                                 : "text-primary hover:underline hover:bg-primary/10"
                             )}
                           >
                             <UploadCloud className="w-3 h-3" />
                             <span>Desde PC</span>
-                          </button>
+                          </Button>
                         </div>
                       )}
                     </div>

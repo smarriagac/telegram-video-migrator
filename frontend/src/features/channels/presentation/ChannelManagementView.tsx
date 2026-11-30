@@ -1,3 +1,4 @@
+import { Checkbox } from "@/shared/components/ui/checkbox";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -1077,8 +1078,7 @@ export const ChannelManagementView: React.FC = () => {
               <TableHeader className="bg-muted/40 sticky top-0 z-10">
                 <TableRow className="border-b border-border">
                   <TableHead className="py-2.5 px-3 w-10 text-center">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={
                         currentPageEligibleIds.length > 0 &&
                         currentPageEligibleIds.every((id: string) => state.selectedMemberIds.includes(id))
@@ -1129,8 +1129,7 @@ export const ChannelManagementView: React.FC = () => {
                     <TableRow key={member.id} className="hover:bg-muted/40 transition-colors border-b border-border/50">
                       <TableCell className="py-2.5 px-3 w-10 text-center">
                         {member.telegram_user_id && member.status !== "KICKED" ? (
-                          <input
-                            type="checkbox"
+                          <Checkbox
                             checked={state.selectedMemberIds.includes(member.id)}
                             onChange={() => handleToggleSelectMember(member.id)}
                             className="rounded border-border text-primary focus:ring-primary h-3.5 w-3.5 cursor-pointer accent-primary"
@@ -1351,7 +1350,7 @@ export const ChannelManagementView: React.FC = () => {
                             const invitedC = cMembers.filter((m) => m.status === "INVITED").length;
                             return (
                               <div className="mt-1 flex items-center gap-1.5">
-                                <button
+                                <Button variant="ghost"
                                   type="button"
                                   onClick={() =>
                                     setState((s) => ({
@@ -1359,7 +1358,7 @@ export const ChannelManagementView: React.FC = () => {
                                       channelMembersModal: channel,
                                     }))
                                   }
-                                  className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/25 hover:bg-cyan-500/20 hover:border-cyan-500/40 transition-all font-medium"
+                                  className="h-auto hover:bg-transparent inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/25 hover:bg-cyan-500/20 hover:border-cyan-500/40 transition-all font-medium"
                                   title="Ver los usuarios que tienen pase o invitación VIP a este canal/grupo"
                                 >
                                   <Users className="w-3 h-3 text-cyan-400" />
@@ -1368,7 +1367,7 @@ export const ChannelManagementView: React.FC = () => {
                                       ? "0 Usuarios VIP asociados"
                                       : `${cMembers.length} Usuarios VIP (${activeC} activos, ${invitedC} invitados)`}
                                   </span>
-                                </button>
+                                </Button>
                               </div>
                             );
                           })()}
@@ -1792,8 +1791,7 @@ export const ChannelManagementView: React.FC = () => {
                 className="h-8 text-xs"
               />
               <div className="flex items-center space-x-2 pt-1">
-                <input
-                  type="checkbox"
+                <Checkbox
                   id="auto-send-dm"
                   checked={state.modalAutoSendDm}
                   onChange={(e) => setState((s) => ({ ...s, modalAutoSendDm: e.target.checked }))}
@@ -1935,7 +1933,7 @@ export const ChannelManagementView: React.FC = () => {
                 </label>
                 <div className="flex flex-wrap gap-1.5 pb-1">
                   {KICK_REASON_PRESETS.map((preset) => (
-                    <button
+                    <Button variant="ghost"
                       key={preset}
                       type="button"
                       onClick={() =>
@@ -1945,14 +1943,15 @@ export const ChannelManagementView: React.FC = () => {
                         }))
                       }
                       className={cn(
+"h-auto hover:bg-transparent",
                         "text-[10px] px-2 py-0.5 rounded-full border transition-colors cursor-pointer",
                         state.actionModal?.reason === preset
-                          ? "bg-destructive/20 border-destructive text-destructive font-medium"
+                          ? "bg-destructive/20 border-destructive text-destructive font-medium hover:bg-destructive/20"
                           : "bg-secondary text-muted-foreground border-border hover:border-muted-foreground/50"
                       )}
                     >
                       {preset}
-                    </button>
+                    </Button>
                   ))}
                 </div>
                 <Textarea
@@ -2006,7 +2005,7 @@ export const ChannelManagementView: React.FC = () => {
                 </label>
                 <div className="flex flex-wrap gap-1.5 pb-1">
                   {KICK_REASON_PRESETS.map((preset) => (
-                    <button
+                    <Button variant="ghost"
                       key={preset}
                       type="button"
                       onClick={() =>
@@ -2016,14 +2015,15 @@ export const ChannelManagementView: React.FC = () => {
                         }))
                       }
                       className={cn(
+"h-auto hover:bg-transparent",
                         "text-[10px] px-2 py-0.5 rounded-full border transition-colors cursor-pointer",
                         state.actionModal?.reason === preset
-                          ? "bg-destructive/20 border-destructive text-destructive font-medium"
+                          ? "bg-destructive/20 border-destructive text-destructive font-medium hover:bg-destructive/20"
                           : "bg-secondary text-muted-foreground border-border hover:border-muted-foreground/50"
                       )}
                     >
                       {preset}
-                    </button>
+                    </Button>
                   ))}
                 </div>
                 <Textarea
