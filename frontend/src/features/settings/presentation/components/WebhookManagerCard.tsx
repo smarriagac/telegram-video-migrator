@@ -31,6 +31,7 @@ import {
   WebhookDeliveriesSummary,
 } from "../../infrastructure/webhooksApi";
 import { cn } from "@/shared/lib/utils";
+import { EmptyState } from "@/shared/components/EmptyState";
 
 const AVAILABLE_EVENTS = [
   { id: "flood_wait", label: "FloodWait Rate Limit", desc: "Alertas de espera impuestas por Telegram" },
@@ -529,13 +530,11 @@ export const WebhookManagerCard: React.FC = () => {
                 Cargando destinos configurados...
               </div>
             ) : listState.webhooks.length === 0 ? (
-              <div className="p-8 text-center rounded-lg border border-dashed border-border text-xs text-muted-foreground space-y-2">
-                <Radio className="w-6 h-6 mx-auto text-muted-foreground/60" />
-                <p>No hay webhooks externos registrados.</p>
-                <p className="text-[11px]">
-                  Agregá un canal de Discord, Slack o endpoint HTTP para recibir alertas instantáneas sin depender solo de MTProto.
-                </p>
-              </div>
+              <EmptyState
+                icon={Radio}
+                title="No hay webhooks externos registrados"
+                description="Agregá un canal de Discord, Slack o endpoint HTTP para recibir alertas instantáneas sin depender solo de MTProto."
+              />
             ) : (
               listState.webhooks.map((wh) => (
                 <div
@@ -677,13 +676,11 @@ export const WebhookManagerCard: React.FC = () => {
           {/* Deliveries Ledger */}
           <div className="space-y-2">
             {listState.deliveries.length === 0 ? (
-              <div className="p-8 text-center rounded-lg border border-dashed border-border text-xs text-muted-foreground space-y-2">
-                <CheckCircle2 className="w-6 h-6 mx-auto text-emerald-400/60" />
-                <p>No hay entregas pendientes ni fallos en la cola de reintentos.</p>
-                <p className="text-[11px]">
-                  Todos los webhooks operaron con éxito o el registro está limpio.
-                </p>
-              </div>
+              <EmptyState
+                icon={CheckCircle2}
+                title="No hay entregas pendientes ni fallos"
+                description="Todos los webhooks operaron con éxito o el registro está limpio."
+              />
             ) : (
               listState.deliveries.map((deliv) => (
                 <div

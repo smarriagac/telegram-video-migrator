@@ -29,6 +29,7 @@ import {
   VerifyBackupResponse,
 } from "../../infrastructure/backupsApi";
 import { cn } from "@/shared/lib/utils";
+import { EmptyState } from "@/shared/components/EmptyState";
 
 export const BackupManagerCard: React.FC = () => {
   // STRICT ARCHITECTURAL CONSTRAINT: At most 2 useState hooks
@@ -327,13 +328,12 @@ export const BackupManagerCard: React.FC = () => {
             <span>Cargando catálogo de copias de seguridad...</span>
           </div>
         ) : backups.length === 0 ? (
-          <div className="p-12 text-center text-xs text-muted-foreground flex flex-col items-center justify-center space-y-2">
-            <Database className="w-8 h-8 text-muted-foreground/40 mb-1" />
-            <span className="font-medium text-foreground">No hay copias de seguridad registradas</span>
-            <p className="max-w-xs text-muted-foreground text-[11px]">
-              Creá tu primer snapshot manual de base de datos para habilitar la recuperación ante desastres.
-            </p>
-          </div>
+          <EmptyState
+            icon={Database}
+            title="No hay copias de seguridad registradas"
+            description="Creá tu primer snapshot manual de base de datos para habilitar la recuperación ante desastres."
+            className="m-4"
+          />
         ) : (
           <div className="overflow-x-auto">
             <Table>

@@ -37,6 +37,7 @@ import {
   ReservoirItem,
   CreateCampaignPayload,
 } from "../../infrastructure/dripApi";
+import { EmptyState } from "@/shared/components/EmptyState";
 
 interface CardState {
   campaigns: DripCampaign[];
@@ -428,9 +429,12 @@ export const DripCampaignsCard: React.FC = () => {
 
         <div className="divide-y divide-border">
           {state.campaigns.length === 0 ? (
-            <div className="p-8 text-center text-xs text-muted-foreground">
-              No hay campañas de goteo en curso. Hacé click en "Nueva Campaña Drip" para comenzar a dosificar publicaciones.
-            </div>
+            <EmptyState
+              icon={Clock}
+              title="No hay campañas de goteo en curso"
+              description='Hacé click en "Nueva Campaña Drip" para comenzar a dosificar publicaciones.'
+              className="m-4"
+            />
           ) : (
             state.campaigns.map((camp) => {
               const progressPct =

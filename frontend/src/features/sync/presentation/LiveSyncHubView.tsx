@@ -15,6 +15,7 @@ import {
   File,
   Search,
   Users,
+  Link2,
 } from "lucide-react";
 import {
   Card,
@@ -43,6 +44,7 @@ import { CreateSyncBindingModal } from "./components/CreateSyncBindingModal";
 import { SyncRulesModal } from "./components/SyncRulesModal";
 import { SwitchSyncAccountModal } from "./components/SwitchSyncAccountModal";
 import { SyncBinding } from "../domain/types";
+import { EmptyState } from "@/shared/components/EmptyState";
 
 export const LiveSyncHubView: React.FC = () => {
   // STRICT ARCHITECTURAL CONSTRAINT: Max 2 useState hooks
@@ -274,9 +276,12 @@ export const LiveSyncHubView: React.FC = () => {
                   ))}
                 </div>
               ) : filteredBindings.length === 0 ? (
-                <div className="p-4 text-center text-xs text-muted-foreground font-mono">
-                  No hay canales vinculados para sincronización en vivo. Haz clic en "+ Vincular Canales" para iniciar.
-                </div>
+                <EmptyState
+                  icon={Link2}
+                  title="No hay canales vinculados"
+                  description='Haz clic en "+ Vincular Canales" para iniciar la sincronización en vivo.'
+                  className="m-3"
+                />
               ) : (
                 filteredBindings.map((binding) => {
                   const allowVideo = binding.media_filter_rules?.allow_video ?? true;

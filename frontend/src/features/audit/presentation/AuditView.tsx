@@ -44,6 +44,7 @@ import { cn } from "@/shared/lib/utils";
 import { Skeleton, TableSkeleton } from "@/shared/components/ui/skeleton";
 import { AuditLogDetailModal } from "./components/AuditLogDetailModal";
 import { ViewHeader } from "@/shared/components/ViewHeader";
+import { EmptyState } from "@/shared/components/EmptyState";
 
 export const AuditView: React.FC = () => {
   // STRICT ARCHITECTURAL CONSTRAINT: At most 2 useState hooks
@@ -383,10 +384,12 @@ export const AuditView: React.FC = () => {
           {isLoading ? (
             <TableSkeleton rows={8} columns={7} />
           ) : filteredLogs.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-48 text-center text-muted-foreground text-xs space-y-2">
-              <Database className="w-8 h-8 text-muted-foreground/60" />
-              <p>No se encontraron registros de auditoría para el criterio seleccionado.</p>
-            </div>
+            <EmptyState
+              icon={Database}
+              title="No se encontraron registros de auditoría"
+              description="Probá con otro criterio de búsqueda o ajustá los filtros."
+              className="m-4"
+            />
           ) : (
             <>
               {/* Mobile View: High-Density Card List (< 640px) */}
