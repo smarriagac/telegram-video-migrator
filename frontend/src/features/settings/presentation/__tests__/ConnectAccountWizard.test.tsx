@@ -44,6 +44,15 @@ const requestCode = async () => {
   await screen.findByLabelText("Código de Telegram");
 };
 
+const linkWithoutSession = () => {
+  fireEvent.click(screen.getByRole("button", { name: /Vincular cuenta/ }));
+  fireEvent.click(screen.getByRole("button", { name: /Vincular sin sesión/ }));
+};
+const verifyCode = async () => {
+  type("Código de Telegram", "12345");
+  fireEvent.click(screen.getByRole("button", { name: /Verificar código/ }));
+};
+
 beforeEach(() => {
   Object.assign(navigator, { clipboard: { writeText: vi.fn().mockResolvedValue(undefined) } });
 });
@@ -304,7 +313,7 @@ describe("ConnectAccountWizard: review and submit", () => {
     goToSession();
     next();
     expect(screen.getByText(/Pendiente/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Vincular cuenta/ }));
+    linkWithoutSession();
     await waitFor(() => expect(onSubmit).toHaveBeenCalled());
     const payload = onSubmit.mock.calls[0][0];
     expect(payload.session_string).toBeUndefined();
@@ -315,7 +324,7 @@ describe("ConnectAccountWizard: review and submit", () => {
     setup();
     goToSession();
     next();
-    fireEvent.click(screen.getByRole("button", { name: /Vincular cuenta/ }));
+    linkWithoutSession();
     await waitFor(() => expect(currentStep()).toHaveAccessibleName(/Paso 1/));
     expect(screen.getByLabelText("Telegram API ID")).toHaveValue("");
   });
@@ -324,8 +333,104 @@ describe("ConnectAccountWizard: review and submit", () => {
     setup(makeApi(), vi.fn().mockResolvedValue(false));
     goToSession();
     next();
-    fireEvent.click(screen.getByRole("button", { name: /Vincular cuenta/ }));
+    linkWithoutSession();
     expect(await screen.findByText(/No se pudo vincular/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Vincular cuenta/ })).toBeEnabled();
+  });
+});
+
+
+describe("ConnectAccountWizard: unfinished sign-in is never silent", () => {
+  const withPasswordPending = async () => {
+    const api = makeApi({ submitCode: vi.fn().mockResolvedValue({ status: "password_required" }) });
+    const utils = setup(api);
+    goToSession();
+    await requestCode();
+    await verifyCode();
+    await screen.findByLabelText("Contraseña de verificación en dos pasos");
+    return utils;
+  };
+
+  it("says exactly what is missing while the code has not been entered", async () => {
+    setup();
+    goToSession();
+    await requestCode();
+    expect(screen.getByText(/Falta ingresar el código/i)).toBeInTheDocument();
+  });
+
+  it("says the 2FA password is missing when the account has two-step verification", async () => {
+    await withPasswordPending();
+    expect(screen.getByText(/Falta la contraseña de verificación en dos pasos/i)).toBeInTheDocument();
+  });
+
+  it("asks before leaving the Session step with the sign-in unfinished and names the missing piece", async () => {
+    await withPasswordPending();
+    next();
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText(/Falta terminar el inicio de sesión/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/contraseña de verificación en dos pasos/i)).toBeInTheDocument();
+  });
+
+  it("stays on the Session step when the user chooses to keep going with the sign-in", async () => {
+    await withPasswordPending();
+    next();
+    fireEvent.click(await screen.findByRole("button", { name: /Seguir con el inicio de sesión/ }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(currentStep()).toHaveAccessibleName(/Paso 3/);
+    expect(screen.getByLabelText("Contraseña de verificación en dos pasos")).toBeInTheDocument();
+  });
+
+  it("moves on without a session only after an explicit confirmation", async () => {
+    await withPasswordPending();
+    next();
+    fireEvent.click(await screen.findByRole("button", { name: /Continuar sin sesión/ }));
+    await waitFor(() => expect(currentStep()).toHaveAccessibleName(/Paso 4/));
+  });
+
+  it("asks before linking an account that has no session and does not submit on cancel", async () => {
+    const { onSubmit } = setup();
+    goToSession();
+    next();
+    fireEvent.click(screen.getByRole("button", { name: /Vincular cuenta/ }));
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByRole("heading", { name: /Vincular sin sesión/ })).toBeInTheDocument();
+    expect(within(dialog).getByText(/no podrá leer chats ni publicar/i)).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole("button", { name: /Cancelar/ }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("names the missing 2FA password in the confirmation when linking with the sign-in unfinished", async () => {
+    await withPasswordPending();
+    next();
+    fireEvent.click(await screen.findByRole("button", { name: /Continuar sin sesión/ }));
+    await waitFor(() => expect(currentStep()).toHaveAccessibleName(/Paso 4/));
+    fireEvent.click(screen.getByRole("button", { name: /Vincular cuenta/ }));
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText(/contraseña de verificación en dos pasos/i)).toBeInTheDocument();
+  });
+
+  it("discards the unfinished login on the server when the account is linked without a session", async () => {
+    const { api, onSubmit } = await withPasswordPending();
+    next();
+    fireEvent.click(await screen.findByRole("button", { name: /Continuar sin sesión/ }));
+    await waitFor(() => expect(currentStep()).toHaveAccessibleName(/Paso 4/));
+    linkWithoutSession();
+    await waitFor(() => expect(onSubmit).toHaveBeenCalled());
+    expect(api.cancel).toHaveBeenCalledWith("login-1");
+    expect(onSubmit.mock.calls[0][0].login_id).toBeUndefined();
+  });
+
+  it("does not ask anything when the session is verified", async () => {
+    setup();
+    goToSession();
+    await requestCode();
+    await verifyCode();
+    await screen.findByText(/Sesión verificada/i);
+    next();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(currentStep()).toHaveAccessibleName(/Paso 4/);
+    fireEvent.click(screen.getByRole("button", { name: /Vincular cuenta/ }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 });

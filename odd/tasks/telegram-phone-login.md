@@ -28,3 +28,8 @@ Replace the external Telethon script with an in-app login (phone -> code -> opti
   - start() maps any unexpected failure (outage, timeout) to InvalidLoginInput (HTTP 400) and logs nothing, so an outage looks like a user error (R4-001).
   - Pending logins live in a per-process singleton: several workers/replicas give intermittent 404 and a restart drops in-flight logins (R4-004).
   - Wizard: LOGIN_RESET_CODES misses login_failed and invalid_input, leaving a dead login_id in the code step (R3); a start response arriving after unmount or after API credentials changed is applied unconditionally (R3 stale-start).
+
+## Follow-up from real use
+- S5: "quedo pendiente porque ?" (an account was linked with "Sesión pendiente"). Verified cause: the account has 2FA; /login/code returned 200 (password_required, no TG_LOGIN_SUCCESS), /login/password was never called, and POST /settings/credentials saved the account without login_id. Next stayed enabled and the only hint was a dismissible amber note.
+- [x] T6 (S5): the wizard says exactly what is missing per phase (code / 2FA password), asks for confirmation (ConfirmDialog) before leaving the Session step with the sign-in unfinished and before linking without a session, and discards the unfinished login on the server when the account is linked without a session. 9 new tests, RED->GREEN; 269 frontend tests pass. Frontend only.
+- L9: Note: the existing account "Cuenta Secundaria" has no session; there is no "add session to an existing account" action, so the user must delete and link it again.

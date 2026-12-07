@@ -4,6 +4,7 @@ import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { Textarea } from "@/shared/components/ui/textarea";
 import { OptionCard } from "@/shared/components/OptionCard";
+import { ConfirmDialog } from "@/shared/components/ui/confirm-dialog";
 import { cn } from "@/shared/lib/utils";
 import { TelegramLoginError, type PhoneLoginApi } from "@/features/auth/domain/telegramLogin";
 import { PhoneLoginPanel, type PhoneLoginPhase } from "./PhoneLoginPanel";
@@ -52,6 +53,7 @@ interface WizardState {
   copied: boolean;
   submitting: boolean;
   error: string | null;
+  confirm: "leave-session" | "link-without-session" | null;
 }
 
 const STEPS = ["Credenciales de API", "Identificación", "Sesión", "Revisar y vincular"] as const;
@@ -73,6 +75,7 @@ const initialState = (name: string): WizardState => ({
   copied: false,
   submitting: false,
   error: null,
+  confirm: null,
 });
 
 const FIELD = "bg-secondary/50 rounded-md px-2.5 py-1.5 h-8";
@@ -176,8 +179,35 @@ export const ConnectAccountWizard: React.FC<ConnectAccountWizardProps> = ({
   const pastedSession = state.method === "script" ? state.session.trim() : "";
   const hasSession = phoneAuthorized || Boolean(pastedSession);
 
+  const loginInProgress =
+    state.method === "phone" && (state.login.phase === "code" || state.login.phase === "password");
+
+  /** What is missing for a usable session, in the user's terms. Null when the session is ready. */
+  const sessionGap: string | null = hasSession
+    ? null
+    : loginInProgress && state.login.phase === "code"
+    ? "Falta ingresar el código que te enviamos por Telegram."
+    : loginInProgress
+    ? "Falta la contraseña de verificación en dos pasos."
+    : "Todavía no iniciaste sesión: la cuenta no podrá leer chats ni publicar hasta que agregues una sesión.";
+
+  const closeConfirm = () => setState((s) => ({ ...s, confirm: null }));
+
+  const goNext = () => {
+    if (state.step === 2 && loginInProgress) {
+      setState((s) => ({ ...s, confirm: "leave-session" }));
+    } else {
+      goTo(state.step + 1);
+    }
+  };
+
+  const requestLink = () => {
+    if (hasSession) void submit();
+    else setState((s) => ({ ...s, confirm: "link-without-session" }));
+  };
+
   const submit = async () => {
-    setState((s) => ({ ...s, submitting: true, error: null }));
+    setState((s) => ({ ...s, submitting: true, error: null, confirm: null }));
     const payload: ConnectAccountPayload = {
       name: state.name.trim(),
       phone: state.phone.trim(),
@@ -189,6 +219,8 @@ export const ConnectAccountWizard: React.FC<ConnectAccountWizardProps> = ({
 
     const ok = await onSubmit(payload);
     if (ok) {
+      // A login that never finished would otherwise keep a Telegram connection open until it expires.
+      if (!phoneAuthorized) discardLogin(state.login.id);
       setState(initialState(suggestedName));
     } else {
       setState((s) => ({
@@ -442,8 +474,9 @@ export const ConnectAccountWizard: React.FC<ConnectAccountWizardProps> = ({
             >
               <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
               <span>
-                Sesión pendiente: sin una sesión válida la cuenta se guarda, pero no podrá leer chats ni publicar
-                hasta que la agregues.
+                {loginInProgress
+                  ? `Sesión pendiente: ${sessionGap!.charAt(0).toLowerCase()}${sessionGap!.slice(1)}`
+                  : "Sesión pendiente: sin una sesión válida la cuenta se guarda, pero no podrá leer chats ni publicar hasta que la agregues."}
               </span>
             </p>
           )}
@@ -489,7 +522,7 @@ export const ConnectAccountWizard: React.FC<ConnectAccountWizardProps> = ({
           Atrás
         </Button>
         {isLast ? (
-          <Button type="button" size="sm" onClick={submit} disabled={state.submitting} className="h-8 gap-1.5 font-semibold">
+          <Button type="button" size="sm" onClick={requestLink} disabled={state.submitting} className="h-8 gap-1.5 font-semibold">
             {state.submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
             Vincular cuenta
           </Button>
@@ -497,7 +530,7 @@ export const ConnectAccountWizard: React.FC<ConnectAccountWizardProps> = ({
           <Button
             type="button"
             size="sm"
-            onClick={() => goTo(state.step + 1)}
+            onClick={goNext}
             disabled={!isStepValid(state.step) || state.login.busy}
             className="h-8 font-semibold"
           >
@@ -505,6 +538,26 @@ export const ConnectAccountWizard: React.FC<ConnectAccountWizardProps> = ({
           </Button>
         )}
       </div>
+
+      <ConfirmDialog
+        isOpen={state.confirm === "leave-session"}
+        onClose={closeConfirm}
+        onConfirm={() => setState((s) => ({ ...s, confirm: null, step: 3, error: null }))}
+        title="Falta terminar el inicio de sesión"
+        description={`${sessionGap ?? ""} Si continuás, la cuenta quedará sin sesión.`}
+        confirmLabel="Continuar sin sesión"
+        cancelLabel="Seguir con el inicio de sesión"
+        variant="default"
+      />
+      <ConfirmDialog
+        isOpen={state.confirm === "link-without-session"}
+        onClose={closeConfirm}
+        onConfirm={() => void submit()}
+        title="¿Vincular sin sesión?"
+        description={`${sessionGap ?? ""} Podés vincularla igual y agregar la sesión más tarde volviendo a vincularla.`}
+        confirmLabel="Vincular sin sesión"
+        variant="default"
+      />
     </div>
   );
 };
