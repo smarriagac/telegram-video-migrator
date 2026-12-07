@@ -8,6 +8,9 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
 logger = logging.getLogger(__name__)
 
+from backend.application.use_cases.telegram_phone_login_use_case import TelegramPhoneLoginUseCase
+from backend.domain.ports.telegram_auth_port import TelegramAuthPort
+from backend.infrastructure.telegram.telethon_auth_adapter import TelethonAuthAdapter
 from backend.application.broadcaster import broadcaster, EventBroadcaster
 from backend.application.services.rate_governor_service import (
     RateGovernorService,
@@ -200,6 +203,21 @@ async def get_save_credentials_use_case() -> SaveTelegramCredentialsUseCase:
     acc_repo = await get_account_repository()
     enc_svc = get_encryption_service()
     return SaveTelegramCredentialsUseCase(account_repository=acc_repo, encryption_service=enc_svc)
+
+
+_telegram_auth_port: TelegramAuthPort | None = None
+
+
+def get_telegram_auth_port() -> TelegramAuthPort:
+    """Process-wide singleton: pending phone logins live in memory and must survive across requests."""
+    global _telegram_auth_port
+    if _telegram_auth_port is None:
+        _telegram_auth_port = TelethonAuthAdapter()
+    return _telegram_auth_port
+
+
+async def get_phone_login_use_case() -> TelegramPhoneLoginUseCase:
+    return TelegramPhoneLoginUseCase(auth_port=get_telegram_auth_port())
 
 
 async def get_active_credentials_use_case() -> GetActiveTelegramCredentialsUseCase:
