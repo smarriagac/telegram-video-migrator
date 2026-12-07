@@ -21,6 +21,7 @@ interface AuthState {
     api_id: string;
     api_hash: string;
     session_string?: string;
+    login_id?: string;
   }) => Promise<boolean>;
   deleteAccount: (accountId: number) => Promise<boolean>;
   loadUsers: () => Promise<void>;

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Settings,
   Lock,
@@ -43,6 +43,8 @@ import {
 import { Badge } from "@/shared/components/ui/badge";
 import { ViewHeader } from "@/shared/components/ViewHeader";
 import { useAuthStore } from "@/features/auth/application/useAuthStore";
+import { authApi } from "@/features/auth/infrastructure/authApi";
+import type { PhoneLoginApi } from "@/features/auth/domain/telegramLogin";
 import { Role } from "@/features/auth/domain/types";
 import { TableSkeleton } from "@/shared/components/ui/skeleton";
 import { ConfirmDialog } from "@/shared/components/ui/confirm-dialog";
@@ -89,6 +91,16 @@ export const SettingsView: React.FC = () => {
   const loadAccounts = useAuthStore((state) => state.loadAccounts);
   const loadUsers = useAuthStore((state) => state.loadUsers);
   const saveCredentials = useAuthStore((state) => state.saveCredentials);
+  const token = useAuthStore((state) => state.token);
+  const phoneLoginApi = useMemo<PhoneLoginApi>(
+    () => ({
+      start: (payload) => authApi.startTelegramLogin(token ?? "", payload),
+      submitCode: (loginId, code) => authApi.submitTelegramLoginCode(token ?? "", loginId, code),
+      submitPassword: (loginId, password) => authApi.submitTelegramLoginPassword(token ?? "", loginId, password),
+      cancel: (loginId) => authApi.cancelTelegramLogin(token ?? "", loginId),
+    }),
+    [token]
+  );
   const deleteAccount = useAuthStore((state) => state.deleteAccount);
   const createUser = useAuthStore((state) => state.createUser);
   const updateUser = useAuthStore((state) => state.updateUser);
@@ -200,7 +212,7 @@ export const SettingsView: React.FC = () => {
     const ok = await saveCredentials(payload);
     if (ok) {
       showFeedback(
-        payload.session_string
+        payload.session_string || payload.login_id
           ? "Cuenta vinculada: credenciales y sesión cifradas con éxito (AES-256)."
           : "Cuenta guardada sin sesión: agregá una session string para poder usarla."
       );
@@ -334,6 +346,7 @@ export const SettingsView: React.FC = () => {
 
             <ConnectAccountWizard
               onSubmit={handleConnectAccount}
+              phoneLoginApi={phoneLoginApi}
               suggestedName={accounts.length === 0 ? "Cuenta Principal" : `Cuenta ${accounts.length + 1}`}
             />
           </div>

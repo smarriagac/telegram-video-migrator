@@ -1,9 +1,12 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AlertTriangle, Check, Copy, ExternalLink, Loader2, ShieldCheck } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { Textarea } from "@/shared/components/ui/textarea";
+import { OptionCard } from "@/shared/components/OptionCard";
 import { cn } from "@/shared/lib/utils";
+import { TelegramLoginError, type PhoneLoginApi } from "@/features/auth/domain/telegramLogin";
+import { PhoneLoginPanel, type PhoneLoginPhase } from "./PhoneLoginPanel";
 import {
   MY_TELEGRAM_APPS_URL,
   buildSessionSnippet,
@@ -18,11 +21,23 @@ export interface ConnectAccountPayload {
   api_id: string;
   api_hash: string;
   session_string?: string;
+  /** Phone login authorized on the server; the session itself never reaches the browser. */
+  login_id?: string;
 }
 
 interface ConnectAccountWizardProps {
   onSubmit: (payload: ConnectAccountPayload) => Promise<boolean>;
+  phoneLoginApi: PhoneLoginApi;
   suggestedName?: string;
+}
+
+type SessionMethod = "phone" | "script";
+
+interface LoginState {
+  phase: PhoneLoginPhase;
+  id: string | null;
+  busy: boolean;
+  error: string | null;
 }
 
 interface WizardState {
@@ -32,12 +47,19 @@ interface WizardState {
   session: string;
   name: string;
   phone: string;
+  method: SessionMethod;
+  login: LoginState;
   copied: boolean;
   submitting: boolean;
   error: string | null;
 }
 
-const STEPS = ["Credenciales de API", "Sesión", "Identificación", "Revisar y vincular"] as const;
+const STEPS = ["Credenciales de API", "Identificación", "Sesión", "Revisar y vincular"] as const;
+
+const IDLE_LOGIN: LoginState = { phase: "idle", id: null, busy: false, error: null };
+
+/** Server reasons after which the pending login is gone and a new code must be requested. */
+const LOGIN_RESET_CODES = new Set(["code_expired", "too_many_attempts", "login_not_found"]);
 
 const initialState = (name: string): WizardState => ({
   step: 0,
@@ -46,6 +68,8 @@ const initialState = (name: string): WizardState => ({
   session: "",
   name,
   phone: "",
+  method: "phone",
+  login: IDLE_LOGIN,
   copied: false,
   submitting: false,
   error: null,
@@ -55,22 +79,87 @@ const FIELD = "bg-secondary/50 rounded-md px-2.5 py-1.5 h-8";
 
 export const ConnectAccountWizard: React.FC<ConnectAccountWizardProps> = ({
   onSubmit,
+  phoneLoginApi,
   suggestedName = "Cuenta Principal",
 }) => {
   const [state, setState] = useState<WizardState>(() => initialState(suggestedName));
+
+  // Lets the unmount cleanup discard a pending login without re-subscribing on every keystroke.
+  const pendingLoginId = useRef<string | null>(null);
+  pendingLoginId.current = state.login.id;
+  useEffect(
+    () => () => {
+      if (pendingLoginId.current) void phoneLoginApi.cancel(pendingLoginId.current).catch(() => undefined);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
 
   const apiIdError = state.apiId ? validateApiId(state.apiId) : null;
   const apiHashError = state.apiHash ? validateApiHash(state.apiHash) : null;
 
   const isStepValid = (index: number): boolean => {
     if (index === 0) return !validateApiId(state.apiId) && !validateApiHash(state.apiHash);
-    if (index === 2) return state.name.trim().length > 0;
+    if (index === 1) return state.name.trim().length > 0;
     return true;
   };
   const canReach = (index: number): boolean => STEPS.slice(0, index).every((_, i) => isStepValid(i));
 
   const update = (patch: Partial<WizardState>) => setState((s) => ({ ...s, ...patch, error: null }));
   const goTo = (step: number) => setState((s) => ({ ...s, step, error: null }));
+
+  const discardLogin = (loginId: string | null) => {
+    if (loginId) void phoneLoginApi.cancel(loginId).catch(() => undefined);
+  };
+
+  /** The pending login is bound to the API credentials it was started with. */
+  const changeApi = (patch: { apiId?: string; apiHash?: string }) => {
+    discardLogin(state.login.id);
+    update({ ...patch, login: IDLE_LOGIN });
+  };
+
+  const setLogin = (patch: Partial<LoginState>) => setState((s) => ({ ...s, login: { ...s.login, ...patch } }));
+
+  const failLogin = (e: unknown) => {
+    const message = e instanceof Error ? e.message : "No se pudo completar el inicio de sesión.";
+    if (e instanceof TelegramLoginError && LOGIN_RESET_CODES.has(e.code)) {
+      setState((s) => ({ ...s, login: { ...IDLE_LOGIN, error: message } }));
+    } else {
+      setLogin({ busy: false, error: message });
+    }
+  };
+
+  const sendCode = async () => {
+    setLogin({ busy: true, error: null });
+    try {
+      const challenge = await phoneLoginApi.start({
+        api_id: state.apiId.trim(),
+        api_hash: state.apiHash.trim(),
+        phone: state.phone.trim(),
+      });
+      setState((s) => ({ ...s, login: { phase: "code", id: challenge.login_id, busy: false, error: null } }));
+    } catch (e) {
+      failLogin(e);
+    }
+  };
+
+  const verify = async (action: () => Promise<{ status: string }>) => {
+    setLogin({ busy: true, error: null });
+    try {
+      const { status } = await action();
+      setLogin({ phase: status === "authorized" ? "authorized" : "password", busy: false, error: null });
+    } catch (e) {
+      failLogin(e);
+    }
+  };
+
+  const submitCode = (code: string) => verify(() => phoneLoginApi.submitCode(state.login.id!, code.trim()));
+  const submitPassword = (password: string) => verify(() => phoneLoginApi.submitPassword(state.login.id!, password));
+
+  const restartLogin = () => {
+    discardLogin(state.login.id);
+    setLogin({ ...IDLE_LOGIN });
+  };
 
   const snippet = buildSessionSnippet(state.apiId, state.apiHash);
 
@@ -83,22 +172,31 @@ export const ConnectAccountWizard: React.FC<ConnectAccountWizardProps> = ({
     }
   };
 
+  const phoneAuthorized = state.method === "phone" && state.login.phase === "authorized" && Boolean(state.login.id);
+  const pastedSession = state.method === "script" ? state.session.trim() : "";
+  const hasSession = phoneAuthorized || Boolean(pastedSession);
+
   const submit = async () => {
     setState((s) => ({ ...s, submitting: true, error: null }));
-    const ok = await onSubmit({
+    const payload: ConnectAccountPayload = {
       name: state.name.trim(),
       phone: state.phone.trim(),
       api_id: state.apiId.trim(),
       api_hash: state.apiHash.trim(),
-      session_string: state.session.trim() || undefined,
-    });
+    };
+    if (phoneAuthorized) payload.login_id = state.login.id!;
+    else if (pastedSession) payload.session_string = pastedSession;
+
+    const ok = await onSubmit(payload);
     if (ok) {
       setState(initialState(suggestedName));
     } else {
       setState((s) => ({
         ...s,
         submitting: false,
-        error: "No se pudo vincular la cuenta. Revisá los datos e intentá de nuevo.",
+        error: phoneAuthorized
+          ? "No se pudo vincular la cuenta. Si pasó mucho tiempo, volvé al paso Sesión y verificá de nuevo."
+          : "No se pudo vincular la cuenta. Revisá los datos e intentá de nuevo.",
       }));
     }
   };
@@ -172,7 +270,7 @@ export const ConnectAccountWizard: React.FC<ConnectAccountWizardProps> = ({
               id="wiz-api-id"
               aria-label="Telegram API ID"
               value={state.apiId}
-              onChange={(e) => update({ apiId: e.target.value })}
+              onChange={(e) => changeApi({ apiId: e.target.value })}
               placeholder="Ej: 12345678"
               inputMode="numeric"
               autoComplete="off"
@@ -191,7 +289,7 @@ export const ConnectAccountWizard: React.FC<ConnectAccountWizardProps> = ({
               aria-label="Telegram API Hash"
               type="password"
               value={state.apiHash}
-              onChange={(e) => update({ apiHash: e.target.value })}
+              onChange={(e) => changeApi({ apiHash: e.target.value })}
               placeholder="32 caracteres (0-9 y a-f)"
               autoComplete="new-password"
               aria-invalid={Boolean(apiHashError)}
@@ -202,80 +300,11 @@ export const ConnectAccountWizard: React.FC<ConnectAccountWizardProps> = ({
         </section>
       )}
 
-      {/* Step 2: session string */}
+      {/* Step 2: identity */}
       {state.step === 1 && (
         <section className="space-y-3">
-          <div className="space-y-1.5">
-            <h3 className="text-xs font-bold text-foreground">2. Generá la sesión de tu cuenta</h3>
-            <p className="text-[11px] text-muted-foreground">
-              La app no inicia sesión por código: necesita una <strong className="text-foreground">session string</strong>.
-              Se genera una sola vez en tu computadora con este script (ya lleva tus credenciales). Ejecutalo,
-              ingresá tu teléfono y el código que te llega a Telegram, y pegá el resultado abajo.
-            </p>
-          </div>
-
-          <div className="relative rounded-md border border-border bg-black/30">
-            <pre
-              data-testid="session-snippet"
-              className="overflow-x-auto p-2.5 pr-24 text-[11px] leading-relaxed font-mono text-foreground"
-            >
-              {snippet}
-            </pre>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={copySnippet}
-              className="absolute right-1.5 top-1.5 h-6 gap-1 px-2"
-              aria-label={state.copied ? "Copiado" : "Copiar script"}
-            >
-              {state.copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-              {state.copied ? "Copiado" : "Copiar"}
-            </Button>
-          </div>
-
           <div className="space-y-1">
-            <label htmlFor="wiz-session" className="text-[11px] font-semibold text-foreground">
-              Session string
-            </label>
-            <Textarea
-              id="wiz-session"
-              aria-label="Session string"
-              rows={3}
-              value={state.session}
-              onChange={(e) => update({ session: e.target.value })}
-              placeholder="1BVtsOHQBu7... (pegá aquí el resultado del script)"
-              autoComplete="off"
-              spellCheck={false}
-              className="bg-secondary/50 rounded-md px-2.5 py-1.5 text-xs font-mono"
-            />
-          </div>
-
-          <p className="flex items-start gap-1.5 text-[11px] text-muted-foreground">
-            <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-primary" aria-hidden="true" />
-            La session string da acceso completo a tu cuenta: tratala como una contraseña. Aquí se guarda cifrada (AES-256).
-          </p>
-
-          {!state.session.trim() && (
-            <p
-              role="status"
-              className="flex items-start gap-1.5 rounded-md border border-amber-500/30 bg-amber-500/10 p-2 text-[11px] text-amber-500 dark:text-amber-300"
-            >
-              <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
-              <span>
-                Sesión pendiente: sin una sesión válida la cuenta se guarda, pero no podrá leer chats ni publicar
-                hasta que la agregues.
-              </span>
-            </p>
-          )}
-        </section>
-      )}
-
-      {/* Step 3: identity */}
-      {state.step === 2 && (
-        <section className="space-y-3">
-          <div className="space-y-1">
-            <h3 className="text-xs font-bold text-foreground">3. Identificá la cuenta</h3>
+            <h3 className="text-xs font-bold text-foreground">2. Identificá la cuenta</h3>
             <p className="text-[11px] text-muted-foreground">
               Elegí un nombre que te ayude a reconocerla (por ejemplo «Producción» o «Personal»).
             </p>
@@ -312,6 +341,115 @@ export const ConnectAccountWizard: React.FC<ConnectAccountWizardProps> = ({
         </section>
       )}
 
+      {/* Step 3: session */}
+      {state.step === 2 && (
+        <section className="space-y-3">
+          <div className="space-y-1">
+            <h3 className="text-xs font-bold text-foreground">3. Iniciá sesión en la cuenta</h3>
+            <p className="text-[11px] text-muted-foreground">
+              La app necesita una sesión de Telegram para leer chats y publicar. Elegí cómo obtenerla.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <OptionCard
+              selected={state.method === "phone"}
+              className="rounded"
+              onClick={() => update({ method: "phone" })}
+            >
+              <span className="text-[11px] font-semibold">Con mi teléfono (recomendado)</span>
+              <span className="text-[11px] text-muted-foreground leading-tight">
+                Telegram te envía un código. Sin scripts ni copiar nada.
+              </span>
+            </OptionCard>
+            <OptionCard
+              selected={state.method === "script"}
+              className="rounded"
+              onClick={() => update({ method: "script" })}
+            >
+              <span className="text-[11px] font-semibold">Ya tengo una session string</span>
+              <span className="text-[11px] text-muted-foreground leading-tight">
+                Avanzado: pegá una sesión generada con un script.
+              </span>
+            </OptionCard>
+          </div>
+
+          {state.method === "phone" ? (
+            <PhoneLoginPanel
+              phone={state.phone}
+              phase={state.login.phase}
+              busy={state.login.busy}
+              error={state.login.error}
+              onPhoneChange={(value) => update({ phone: value })}
+              onSendCode={sendCode}
+              onSubmitCode={submitCode}
+              onSubmitPassword={submitPassword}
+              onRestart={restartLogin}
+            />
+          ) : (
+            <div className="space-y-3">
+              <p className="text-[11px] text-muted-foreground">
+                Ejecutá este script en tu computadora (ya lleva tus credenciales), ingresá tu teléfono y el código que
+                te llega a Telegram, y pegá el resultado abajo.
+              </p>
+              <div className="relative rounded-md border border-border bg-black/30">
+                <pre
+                  data-testid="session-snippet"
+                  className="overflow-x-auto p-2.5 pr-24 text-[11px] leading-relaxed font-mono text-foreground"
+                >
+                  {snippet}
+                </pre>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={copySnippet}
+                  className="absolute right-1.5 top-1.5 h-6 gap-1 px-2"
+                  aria-label={state.copied ? "Copiado" : "Copiar script"}
+                >
+                  {state.copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                  {state.copied ? "Copiado" : "Copiar"}
+                </Button>
+              </div>
+              <div className="space-y-1">
+                <label htmlFor="wiz-session" className="text-[11px] font-semibold text-foreground">
+                  Session string
+                </label>
+                <Textarea
+                  id="wiz-session"
+                  aria-label="Session string"
+                  rows={3}
+                  value={state.session}
+                  onChange={(e) => update({ session: e.target.value })}
+                  placeholder="1BVtsOHQBu7... (pegá aquí el resultado del script)"
+                  autoComplete="off"
+                  spellCheck={false}
+                  className="bg-secondary/50 rounded-md px-2.5 py-1.5 text-xs font-mono"
+                />
+              </div>
+              <p className="flex items-start gap-1.5 text-[11px] text-muted-foreground">
+                <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-primary" aria-hidden="true" />
+                La session string da acceso completo a tu cuenta: tratala como una contraseña. Aquí se guarda cifrada
+                (AES-256).
+              </p>
+            </div>
+          )}
+
+          {!hasSession && (
+            <p
+              role="status"
+              className="flex items-start gap-1.5 rounded-md border border-amber-500/30 bg-amber-500/10 p-2 text-[11px] text-amber-500 dark:text-amber-300"
+            >
+              <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+              <span>
+                Sesión pendiente: sin una sesión válida la cuenta se guarda, pero no podrá leer chats ni publicar
+                hasta que la agregues.
+              </span>
+            </p>
+          )}
+        </section>
+      )}
+
       {/* Step 4: review */}
       {state.step === 3 && (
         <section className="space-y-3">
@@ -326,8 +464,8 @@ export const ConnectAccountWizard: React.FC<ConnectAccountWizardProps> = ({
             <dt className="text-muted-foreground">API Hash</dt>
             <dd className="font-mono text-foreground">{maskSecret(state.apiHash.trim())}</dd>
             <dt className="text-muted-foreground">Sesión</dt>
-            <dd className={cn("font-semibold", state.session.trim() ? "text-emerald-500" : "text-amber-500")}>
-              {state.session.trim() ? "Incluida" : "Pendiente"}
+            <dd className={cn("font-semibold", hasSession ? "text-emerald-500" : "text-amber-500")}>
+              {phoneAuthorized ? "Verificada con tu teléfono" : pastedSession ? "Incluida" : "Pendiente"}
             </dd>
           </dl>
           {state.error && (
@@ -360,7 +498,7 @@ export const ConnectAccountWizard: React.FC<ConnectAccountWizardProps> = ({
             type="button"
             size="sm"
             onClick={() => goTo(state.step + 1)}
-            disabled={!isStepValid(state.step)}
+            disabled={!isStepValid(state.step) || state.login.busy}
             className="h-8 font-semibold"
           >
             Siguiente

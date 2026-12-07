@@ -11,7 +11,7 @@ Replace the external Telethon script with an in-app login (phone -> code -> opti
 - [x] T1 (S3,S4) [36 tests with T2, RED->GREEN]: domain port + exceptions + Telethon adapter with TTL store, attempt and rate limits (tests first, fake Telethon client)
 - [x] T2 (S1,S2,S4): use case (input validation and normalization) + dependency wiring
 - [x] T3 (S1-S4) [23 router tests, RED->GREEN; 6 pre-existing credential/RBAC tests still pass]: router endpoints start/code/password/cancel + `login_id` on save + audit (tests first with ASGITransport and overrides)
-- [ ] T4 (S1,S2): frontend api + wizard step "Sesión" with phone method (code, 2FA), script as advanced alternative
+- [x] T4 (S1,S2) [wizard 25 tests, authApi 7 tests, phone helpers; full suite 260]: frontend api + wizard step "Sesión" with phone method (code, 2FA), script as advanced alternative
 - [ ] T5 (S4): independent verification (high risk item 2: auth/credentials)
 
 ## Log
@@ -19,3 +19,4 @@ Replace the external Telethon script with an in-app login (phone -> code -> opti
 - L2: "con código por teléfono" (answer to: login by code or QR)
 - L3: Explorer map: SaveTelegramCredentialsUseCase always creates a new account (no tenant_id); configure_telegram_client overwrites a global singleton, so the login client must be a throwaway TelegramClient(StringSession(), ...); no HTTP rate limiter or TTL helper exists; router tests use httpx ASGITransport + dependency_overrides; conftest cleans only 'Cuenta Test%' rows.
 - L4: Backend done: 59 new tests pass in the container (pytest on the bind-mounted backend). Design notes: LoginNotFound is used for unknown, expired and foreign ids (no existence leak); a wrong consume (api mismatch) does not burn the session; starting again replaces the previous pending login of that user; rate limit 5 starts / 10 min per user; 5 wrong code/password attempts lock the login; TTL 10 min; audit keeps only a masked phone, user and IP.
+- L5: Frontend done. Wizard order is now API -> Identificación -> Sesión (phone method default, script as advanced) -> Revisar. The pending login is discarded on: change number, API credential edits, wizard unmount. saveTelegramCredentials no longer prints "[object Object]" for structured errors.
