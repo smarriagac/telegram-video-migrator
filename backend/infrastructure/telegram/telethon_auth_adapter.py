@@ -23,6 +23,7 @@ from backend.domain.exceptions.telegram_login_exceptions import (
     InvalidLoginInput,
     InvalidLoginState,
     InvalidPassword,
+    LoginFailed,
     LoginNotFound,
     RateLimited,
     TooManyAttempts,
@@ -67,6 +68,7 @@ class TelethonAuthAdapter(TelegramAuthPort):
         self._window = start_window_seconds
         self._pending: dict[str, _PendingLogin] = {}
         self._starts: dict[str, deque[float]] = defaultdict(deque)
+        self._start_locks: dict[str, asyncio.Lock] = defaultdict(asyncio.Lock)
 
     # --- helpers -----------------------------------------------------------------------
 
@@ -113,58 +115,83 @@ class TelethonAuthAdapter(TelegramAuthPort):
             raise TooManyAttempts()
         raise error_cls(self._max_attempts - pending.attempts)
 
-    async def _authorize(self, pending: _PendingLogin) -> LoginStatus:
-        pending.session = pending.client.session.save()
-        await self._disconnect(pending.client)
+    async def _authorize(self, login_id: str, pending: _PendingLogin, client: Any) -> LoginStatus:
+        if self._pending.get(login_id) is not pending:
+            # Cancelled, replaced or expired while sign_in was running: do not leave an authorized
+            # Telegram session behind that nobody can use or see.
+            await self._discard_orphan(client)
+            raise LoginNotFound()
+        pending.session = client.session.save()
+        await self._disconnect(client)
         pending.client = None
         pending.status = LoginStatus.AUTHORIZED
         return pending.status
 
+    async def _discard_orphan(self, client: Any) -> None:
+        try:
+            await client.log_out()
+        except Exception:
+            pass
+        await self._disconnect(client)
+
+    async def _fail_unexpected(self, login_id: str, pending: _PendingLogin) -> None:
+        """Maps any non-domain error to a handled one; the login is gone either way."""
+        if self._pending.get(login_id) is not pending:
+            raise LoginNotFound()
+        await self._drop(login_id)
+        raise LoginFailed()
+
     # --- port --------------------------------------------------------------------------
 
     async def start(self, owner: str, api_id: int, api_hash: str, phone: str) -> LoginChallenge:
-        await self._purge_expired()
-        self._check_rate_limit(owner)
+        # Serialized per user so concurrent requests cannot leave several pending logins open.
+        async with self._start_locks[owner]:
+            await self._purge_expired()
+            self._check_rate_limit(owner)
 
-        for login_id in [k for k, p in self._pending.items() if p.owner == owner]:
-            await self._drop(login_id)
+            for login_id in [k for k, p in self._pending.items() if p.owner == owner]:
+                await self._drop(login_id)
 
-        client = self._client_factory(api_id, api_hash)
-        try:
-            await client.connect()
-            sent = await client.send_code_request(phone)
-        except errors.FloodWaitError as exc:
-            await self._disconnect(client)
-            raise RateLimited(int(getattr(exc, "seconds", 60)) or 60) from None
-        except (errors.PhoneNumberInvalidError, errors.PhoneNumberBannedError):
-            await self._disconnect(client)
-            raise InvalidLoginInput("Telegram no aceptó ese número de teléfono.") from None
-        except (errors.ApiIdInvalidError, errors.ApiIdPublishedFloodError):
-            await self._disconnect(client)
-            raise InvalidLoginInput("Telegram rechazó el API ID o el API Hash. Revisalos en el paso 1.") from None
-        except Exception:
-            await self._disconnect(client)
-            raise InvalidLoginInput("No se pudo pedir el código a Telegram. Reintentá en unos minutos.") from None
+            client = self._client_factory(api_id, api_hash)
+            try:
+                await client.connect()
+                sent = await client.send_code_request(phone)
+            except asyncio.CancelledError:
+                await self._disconnect(client)
+                raise
+            except errors.FloodWaitError as exc:
+                await self._disconnect(client)
+                raise RateLimited(int(getattr(exc, "seconds", 60)) or 60) from None
+            except (errors.PhoneNumberInvalidError, errors.PhoneNumberBannedError):
+                await self._disconnect(client)
+                raise InvalidLoginInput("Telegram no aceptó ese número de teléfono.") from None
+            except (errors.ApiIdInvalidError, errors.ApiIdPublishedFloodError):
+                await self._disconnect(client)
+                raise InvalidLoginInput("Telegram rechazó el API ID o el API Hash. Revisalos en el paso 1.") from None
+            except Exception:
+                await self._disconnect(client)
+                raise InvalidLoginInput("No se pudo pedir el código a Telegram. Reintentá en unos minutos.") from None
 
-        login_id = secrets.token_urlsafe(24)
-        self._pending[login_id] = _PendingLogin(
-            owner=owner,
-            api_id=api_id,
-            api_hash=api_hash,
-            phone=phone,
-            phone_code_hash=sent.phone_code_hash,
-            client=client,
-            expires_at=self._clock() + self._ttl,
-        )
-        return LoginChallenge(login_id=login_id, expires_in=self._ttl)
+            login_id = secrets.token_urlsafe(24)
+            self._pending[login_id] = _PendingLogin(
+                owner=owner,
+                api_id=api_id,
+                api_hash=api_hash,
+                phone=phone,
+                phone_code_hash=sent.phone_code_hash,
+                client=client,
+                expires_at=self._clock() + self._ttl,
+            )
+            return LoginChallenge(login_id=login_id, expires_in=self._ttl)
 
     async def submit_code(self, owner: str, login_id: str, code: str) -> LoginStatus:
         pending = await self._get(owner, login_id)
         async with pending.lock:
-            if pending.status is not LoginStatus.CODE_SENT:
+            if pending.status is not LoginStatus.CODE_SENT or pending.client is None:
                 raise InvalidLoginState("Este inicio de sesión ya no espera un código.")
+            client = pending.client  # local reference: a concurrent cancel may clear pending.client
             try:
-                await pending.client.sign_in(phone=pending.phone, code=code, phone_code_hash=pending.phone_code_hash)
+                await client.sign_in(phone=pending.phone, code=code, phone_code_hash=pending.phone_code_hash)
             except errors.SessionPasswordNeededError:
                 pending.status = LoginStatus.PASSWORD_REQUIRED
                 return pending.status
@@ -173,22 +200,34 @@ class TelethonAuthAdapter(TelegramAuthPort):
             except (errors.PhoneCodeExpiredError, errors.PhoneCodeEmptyError):
                 await self._drop(login_id)
                 raise CodeExpired() from None
+            except errors.PhoneNumberUnoccupiedError:
+                await self._drop(login_id)
+                raise InvalidLoginInput("Ese número no tiene una cuenta de Telegram.") from None
             except errors.FloodWaitError as exc:
                 raise RateLimited(int(getattr(exc, "seconds", 60)) or 60) from None
-            return await self._authorize(pending)
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                await self._fail_unexpected(login_id, pending)
+            return await self._authorize(login_id, pending, client)
 
     async def submit_password(self, owner: str, login_id: str, password: str) -> LoginStatus:
         pending = await self._get(owner, login_id)
         async with pending.lock:
-            if pending.status is not LoginStatus.PASSWORD_REQUIRED:
+            if pending.status is not LoginStatus.PASSWORD_REQUIRED or pending.client is None:
                 raise InvalidLoginState("Este inicio de sesión no espera una contraseña.")
+            client = pending.client
             try:
-                await pending.client.sign_in(password=password)
+                await client.sign_in(password=password)
             except errors.PasswordHashInvalidError:
                 await self._register_failure(login_id, pending, InvalidPassword)
             except errors.FloodWaitError as exc:
                 raise RateLimited(int(getattr(exc, "seconds", 60)) or 60) from None
-            return await self._authorize(pending)
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                await self._fail_unexpected(login_id, pending)
+            return await self._authorize(login_id, pending, client)
 
     async def cancel(self, owner: str, login_id: str) -> None:
         await self._purge_expired()

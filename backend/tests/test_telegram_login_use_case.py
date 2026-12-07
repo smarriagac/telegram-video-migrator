@@ -89,3 +89,25 @@ async def test_cancel_and_consume_delegate(uc, port):
     await uc.cancel("7", "abc")
     assert await uc.consume_session("7", "abc", "12345678", HASH) == "SESSION"
     assert port.calls == [("cancel", "7", "abc"), ("consume", "7", "abc", 12345678, HASH)]
+
+
+@pytest.mark.parametrize("phone", ["+\u0665\u0664\u0669\u0661\u0661\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668"])
+async def test_non_ascii_digits_are_rejected_in_phones(uc, port, phone):
+    with pytest.raises(InvalidLoginInput):
+        await uc.start("7", "12345678", HASH, phone)
+    assert port.calls == []
+
+
+@pytest.mark.parametrize("api_id", ["\u00b2", "\u0661\u0662\u0663", "\u00b9\u00b2"])
+async def test_non_ascii_digits_are_rejected_in_api_ids_without_crashing(uc, port, api_id):
+    with pytest.raises(InvalidLoginInput):
+        await uc.start("7", api_id, HASH, "+5491112345678")
+    with pytest.raises(InvalidLoginInput):
+        await uc.consume_session("7", "abc", api_id, HASH)
+    assert port.calls == []
+
+
+async def test_non_ascii_digits_are_rejected_in_codes(uc, port):
+    with pytest.raises(InvalidLoginInput):
+        await uc.submit_code("7", "abc", "\u0661\u0662\u0663\u0664\u0665")
+    assert port.calls == []

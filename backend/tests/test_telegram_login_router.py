@@ -10,6 +10,7 @@ import pytest
 from backend.domain.entities.user import Role, User
 from backend.domain.exceptions.telegram_login_exceptions import (
     InvalidCode,
+    LoginFailed,
     LoginNotFound,
     RateLimited,
     TooManyAttempts,
@@ -211,6 +212,14 @@ async def test_too_many_attempts_maps_to_429(ctx):
     res = await call("POST", "/login/code", json={"login_id": "login-1", "code": SECRET_CODE})
     assert res.status_code == 429
     assert res.json()["detail"]["code"] == "too_many_attempts"
+
+
+async def test_unexpected_login_failures_are_a_handled_400_and_are_audited(ctx):
+    ctx.port.next_error = LoginFailed()
+    res = await call("POST", "/login/code", json={"login_id": "login-1", "code": SECRET_CODE})
+    assert res.status_code == 400
+    assert res.json()["detail"]["code"] == "login_failed"
+    assert [log.action for log in ctx.audit.logs] == ["TG_LOGIN_FAILED"]
 
 
 async def test_unknown_or_expired_login_maps_to_404(ctx):

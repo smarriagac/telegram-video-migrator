@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
+import asyncio
+
 import pytest
 from telethon import errors
 
@@ -12,6 +14,7 @@ from backend.domain.exceptions.telegram_login_exceptions import (
     InvalidLoginInput,
     InvalidLoginState,
     InvalidPassword,
+    LoginFailed,
     LoginNotFound,
     RateLimited,
     TooManyAttempts,
@@ -46,6 +49,9 @@ class FakeClient:
         self.sign_in_results: list[object] = []
         self.sign_in_calls: list[dict] = []
         self.session = SimpleNamespace(save=lambda: "SESSION-STRING")
+        self.logged_out = False
+        self.sign_in_gate: asyncio.Event | None = None
+        self.send_gate: asyncio.Event | None = None
 
     async def connect(self) -> None:
         self.connected = True
@@ -53,7 +59,12 @@ class FakeClient:
     async def disconnect(self) -> None:
         self.disconnected = True
 
+    async def log_out(self) -> None:
+        self.logged_out = True
+
     async def send_code_request(self, phone: str):
+        if self.send_gate is not None:
+            await self.send_gate.wait()
         if self.send_error:
             raise self.send_error
         self.sent_to.append(phone)
@@ -61,6 +72,8 @@ class FakeClient:
 
     async def sign_in(self, **kwargs):
         self.sign_in_calls.append(kwargs)
+        if self.sign_in_gate is not None:
+            await self.sign_in_gate.wait()
         result = self.sign_in_results.pop(0)
         if isinstance(result, Exception):
             raise result
@@ -72,8 +85,11 @@ class Harness:
         self.clock = FakeClock()
         self.clients: list[FakeClient] = []
 
+        self.send_gate: asyncio.Event | None = None
+
         def factory(api_id: int, api_hash: str) -> FakeClient:
             client = FakeClient()
+            client.send_gate = self.send_gate
             self.clients.append(client)
             return client
 
@@ -287,3 +303,98 @@ async def test_secrets_never_appear_in_exception_messages(h):
         await h.adapter.submit_code("1", challenge.login_id, "98765")
     assert "98765" not in str(exc.value)
     assert API_HASH not in str(exc.value)
+
+
+# --- verification findings: unexpected errors, races, concurrency ----------------------------
+
+async def test_unexpected_telegram_error_on_code_is_a_domain_error_and_discards_the_login(h):
+    challenge = await start(h)
+    h.client.sign_in_results = [ConnectionError("network down")]
+    with pytest.raises(LoginFailed):
+        await h.adapter.submit_code("1", challenge.login_id, "12345")
+    assert h.client.disconnected is True
+    with pytest.raises(LoginNotFound):
+        await h.adapter.submit_code("1", challenge.login_id, "12345")
+
+
+async def test_a_number_without_a_telegram_account_is_reported_as_invalid_input(h):
+    challenge = await start(h)
+    h.client.sign_in_results = [errors.PhoneNumberUnoccupiedError(request=None)]
+    with pytest.raises(InvalidLoginInput):
+        await h.adapter.submit_code("1", challenge.login_id, "12345")
+    assert h.client.disconnected is True
+
+
+@pytest.mark.parametrize(
+    "error", [ConnectionError("x"), errors.SrpIdInvalidError(request=None), errors.PhoneCodeHashEmptyError(request=None)]
+)
+async def test_unexpected_errors_on_password_never_escape_as_raw_exceptions(h, error):
+    challenge = await start(h)
+    h.client.sign_in_results = [errors.SessionPasswordNeededError(request=None), error]
+    await h.adapter.submit_code("1", challenge.login_id, "12345")
+    with pytest.raises(LoginFailed):
+        await h.adapter.submit_password("1", challenge.login_id, "pw")
+    assert h.client.disconnected is True
+
+
+async def _submit_during(h, interfere):
+    """Holds sign_in open, runs `interfere`, then lets sign_in succeed."""
+    challenge = await start(h)
+    first_client = h.client
+    first_client.sign_in_gate = asyncio.Event()
+    first_client.sign_in_results = [object()]
+    task = asyncio.create_task(h.adapter.submit_code("1", challenge.login_id, "12345"))
+    await asyncio.sleep(0)
+    await asyncio.sleep(0)
+    await interfere(challenge)
+    first_client.sign_in_gate.set()
+    return task, first_client
+
+
+async def test_cancel_while_signing_in_fails_cleanly_and_does_not_leave_an_authorized_session(h):
+    task, client = await _submit_during(h, lambda c: h.adapter.cancel("1", c.login_id))
+    with pytest.raises(LoginNotFound):
+        await task
+    assert client.disconnected is True and client.logged_out is True
+
+
+async def test_restarting_while_signing_in_fails_cleanly_and_discards_the_orphan_session(h):
+    task, client = await _submit_during(h, lambda c: start(h))
+    with pytest.raises(LoginNotFound):
+        await task
+    assert client.disconnected is True and client.logged_out is True
+
+
+async def test_expiry_while_signing_in_fails_cleanly(h):
+    async def expire(challenge):
+        h.clock.advance(601)
+        await start(h, owner="2")  # any request purges expired logins
+
+    task, client = await _submit_during(h, expire)
+    with pytest.raises(LoginNotFound):
+        await task
+    assert client.logged_out is True
+
+
+async def test_concurrent_starts_for_one_user_leave_a_single_pending_login():
+    h = Harness()
+    h.send_gate = asyncio.Event()
+    tasks = [asyncio.create_task(start(h)) for _ in range(5)]
+    for _ in range(10):
+        await asyncio.sleep(0)
+    h.send_gate.set()
+    await asyncio.gather(*tasks)
+    assert len(h.adapter._pending) == 1
+    assert sum(1 for c in h.clients if not c.disconnected) == 1
+
+
+async def test_cancelling_the_request_during_start_still_closes_the_connection():
+    h = Harness()
+    h.send_gate = asyncio.Event()
+    task = asyncio.create_task(start(h))
+    for _ in range(5):
+        await asyncio.sleep(0)
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    assert h.client.disconnected is True

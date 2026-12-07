@@ -6,14 +6,15 @@ import re
 from backend.domain.exceptions.telegram_login_exceptions import InvalidLoginInput
 from backend.domain.ports.telegram_auth_port import LoginChallenge, LoginStatus, TelegramAuthPort
 
-_PHONE = re.compile(r"^\+\d{7,15}$")
+_PHONE = re.compile(r"^\+[0-9]{7,15}$")
 _API_HASH = re.compile(r"^[a-f0-9]{32}$", re.IGNORECASE)
-_CODE = re.compile(r"^\d{4,8}$")
+_CODE = re.compile(r"^[0-9]{4,8}$")
 
 
 def _parse_api_id(value: str) -> int:
     cleaned = str(value).strip()
-    if not cleaned.isdigit() or int(cleaned) <= 0:
+    # ASCII only: str.isdigit() also accepts superscripts and other scripts' digits that int() rejects.
+    if not re.fullmatch(r"[0-9]+", cleaned) or int(cleaned) <= 0:
         raise InvalidLoginInput("El API ID debe ser un número positivo.")
     return int(cleaned)
 

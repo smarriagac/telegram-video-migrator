@@ -59,6 +59,15 @@ class TooManyAttempts(TelegramLoginError):
         super().__init__("Demasiados intentos fallidos. Empezá de nuevo para pedir un código nuevo.")
 
 
+class LoginFailed(TelegramLoginError):
+    """Any unexpected failure while signing in; the pending login is discarded."""
+
+    code = "login_failed"
+
+    def __init__(self) -> None:
+        super().__init__("Telegram no pudo completar el inicio de sesión. Empezá de nuevo.")
+
+
 class RateLimited(TelegramLoginError):
     code = "rate_limited"
 
