@@ -46,3 +46,11 @@ Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-
 - S6: "este mensaje que sea tipo md como acepta telegram que se pueda colocar titulos resaltos, hipervinculos etc ?" (broadcast editor)
 - [x] T7 (S6): telegramMarkdown util (applyFormat toggle, parse, visibleLength), FormatToolbar, TelegramFormattedText (unsafe link schemes blocked), wired into BroadcastMessageModal (toolbar, live simulator, visible-char counter). Backend untouched: Telethon default parse_mode already parses **bold** __italic__ ~~strike~~ `code` [text](url) (verified in container, telethon 1.46). Telegram has no headings: "Título" = bold. Spoilers/quotes not supported by this parser (out of scope).
 - L20: 36 new tests (17 util, 10 components, 6 modal integration, plus earlier). Not verified visually.
+
+## Feature: Account connection wizard (branch feat/account-connection-wizard, off feat/broadcast-telegram-formatting)
+- S7: "quisiera que en esta parte se coloque mas intuitivo que ayude a la experiencia de usuario de un paso a paso de como conectar una cuenta o una nueva cuenta" (Settings > Credenciales Telegram)
+- S8 (assumption, verified in code): no in-app phone/code/2FA login exists; an account connects with API ID + API Hash + a session string generated outside the app (without a valid session the backend raises "La cuenta de Telegram no esta autorizada"). The wizard guides that real flow; a native login flow would be a separate backend feature.
+- [x] T8 (S7,S8): pure validators + session snippet builder + maskSecret (12 tests, RED->GREEN)
+- [x] T9 (S7,S8): ConnectAccountWizard (4 steps: API credentials, session, identity, review; 12 tests RED->GREEN) wired into SettingsView; accounts table shows "Sesión pendiente" when has_session is false (no dedicated test: one-line render branch); autofill fix via autocomplete off/new-password
+- L21: Context: screenshot showed the API ID field autofilled with an email and the session field labelled "Opcional" although it is effectively required.
+- L22: 236 tests, tsc clean. Not verified visually. Follow-up (separate backend feature, high risk: auth/credentials): native phone-code/2FA login so no external script is needed.

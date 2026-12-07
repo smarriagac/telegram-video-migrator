@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import {
   Settings,
   Lock,
-  Plus,
   KeyRound,
   Check,
   Users,
@@ -25,6 +24,7 @@ import { RateGovernorCard } from "./components/RateGovernorCard";
 import { SystemDoctorCard } from "./components/SystemDoctorCard";
 import { ObservabilityCard } from "./components/ObservabilityCard";
 import { SettingsTabs, type SettingsTabId } from "./components/SettingsTabs";
+import { ConnectAccountWizard, type ConnectAccountPayload } from "./components/ConnectAccountWizard";
 import {
   Table,
   TableHeader,
@@ -196,34 +196,18 @@ export const SettingsView: React.FC = () => {
     });
   };
 
-  const handleSaveCredentials = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const name = (formData.get("name") as string) || "Cuenta Principal";
-    const phone = (formData.get("phone") as string) || "";
-    const api_id = (formData.get("api_id") as string) || "";
-    const api_hash = (formData.get("api_hash") as string) || "";
-    const session_string = (formData.get("session_string") as string) || "";
-
-    if (!api_id.trim() || !api_hash.trim()) {
-      showFeedback("API ID y API Hash son obligatorios.", true);
-      return;
-    }
-
-    const ok = await saveCredentials({
-      name,
-      phone,
-      api_id,
-      api_hash,
-      session_string: session_string.trim() || undefined,
-    });
-
+  const handleConnectAccount = async (payload: ConnectAccountPayload): Promise<boolean> => {
+    const ok = await saveCredentials(payload);
     if (ok) {
-      showFeedback("Credenciales cifradas con éxito en PostgreSQL (AES-256).");
-      (e.target as HTMLFormElement).reset();
+      showFeedback(
+        payload.session_string
+          ? "Cuenta vinculada: credenciales y sesión cifradas con éxito (AES-256)."
+          : "Cuenta guardada sin sesión: agregá una session string para poder usarla."
+      );
     } else {
       showFeedback("No se pudieron guardar las credenciales.", true);
     }
+    return ok;
   };
 
   const handleCreateUser = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -348,79 +332,10 @@ export const SettingsView: React.FC = () => {
               </span>
             </div>
 
-            <form onSubmit={handleSaveCredentials} className="space-y-3">
-              <div className="space-y-1">
-                <label className="text-[11px] font-semibold text-foreground">Etiqueta de la Cuenta</label>
-                <Input
-                  name="name"
-                  type="text"
-                  placeholder="Ej: Cuenta Producción / Personal"
-                  defaultValue="Cuenta Principal"
-                  required
-                  className="w-full bg-secondary/50 border border-border rounded-md px-2.5 py-1.5 h-8 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div className="space-y-1">
-                  <label className="text-[11px] font-semibold text-foreground">
-                    Telegram API ID <span className="text-rose-500">*</span>
-                  </label>
-                  <Input
-                    name="api_id"
-                    type="text"
-                    placeholder="Ej: 12345678"
-                    required
-                    className="w-full bg-secondary/50 border border-border rounded-md px-2.5 py-1.5 h-8 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary font-mono"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-[11px] font-semibold text-foreground">Teléfono (Opcional)</label>
-                  <Input
-                    name="phone"
-                    type="text"
-                    placeholder="+54 9 11 1234-5678"
-                    className="w-full bg-secondary/50 border border-border rounded-md px-2.5 py-1.5 h-8 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-[11px] font-semibold text-foreground">
-                  Telegram API Hash <span className="text-rose-500">*</span>
-                </label>
-                <Input
-                  name="api_hash"
-                  type="password"
-                  placeholder="••••••••••••••••••••••••••••••••"
-                  required
-                  className="w-full bg-secondary/50 border border-border rounded-md px-2.5 py-1.5 h-8 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary font-mono"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-[11px] font-semibold text-foreground">
-                  Session String MTProto (Opcional)
-                </label>
-                <textarea
-                  name="session_string"
-                  rows={2}
-                  placeholder="1BVtsOHQBu7... (Session string exportada)"
-                  className="w-full bg-secondary/50 border border-border rounded-md px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary font-mono"
-                />
-              </div>
-
-              <Button
-                type="submit"
-                disabled={isLoading}
-                size="sm"
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-md px-3.5 h-8 text-xs flex items-center justify-center gap-1.5 shadow-sm"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Guardar Credenciales Cifradas</span>
-              </Button>
-            </form>
+            <ConnectAccountWizard
+              onSubmit={handleConnectAccount}
+              suggestedName={accounts.length === 0 ? "Cuenta Principal" : `Cuenta ${accounts.length + 1}`}
+            />
           </div>
 
           {/* Right: Configured Accounts Table (7 cols on xl) */}
@@ -460,7 +375,13 @@ export const SettingsView: React.FC = () => {
                           API ID: {acc.api_id_masked} · Hash: {acc.api_hash_masked}
                         </TableCell>
                         <TableCell>
-                          <Badge variant="admin">Activa</Badge>
+                          {acc.has_session ? (
+                            <Badge variant="admin">Activa</Badge>
+                          ) : (
+                            <Badge variant="outline" className="bg-amber-500/10 text-amber-500 border-amber-500/30">
+                              Sesión pendiente
+                            </Badge>
+                          )}
                         </TableCell>
                         <TableCell className="text-right">
                           <Button
