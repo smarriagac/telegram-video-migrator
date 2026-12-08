@@ -11,7 +11,6 @@ import {
   TriangleAlert,
   UploadCloud,
 } from "lucide-react";
-import { ChatAvatar } from "@/shared/components/ui/chat-avatar";
 import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
 import { Switch } from "@/shared/components/ui/switch";
@@ -19,6 +18,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { cn } from "@/shared/lib/utils";
 import type { Channel } from "../../domain/types";
 import { SearchableChannelSelect } from "./SearchableChannelSelect";
+import { ChannelPreview } from "./ChannelPreviewCard";
+import { PACING, pacingLabel } from "./pacing";
 import { InlineCaptionRules } from "./InlineCaptionRules";
 import { InlineCloningHistory } from "./InlineCloningHistory";
 import { InlineDirectUpload } from "./InlineDirectUpload";
@@ -47,52 +48,6 @@ export interface ChannelRoutingStepProps {
   onChannelsRefresh: () => void;
 }
 
-const PACING: { value: string; label: string }[] = [
-  { value: "0", label: "Inmediato (2s)" },
-  { value: "60", label: "Goteo 1 min" },
-  { value: "300", label: "Goteo 5 min" },
-  { value: "900", label: "Goteo 15 min" },
-  { value: "1800", label: "Goteo 30 min" },
-];
-
-const pacingLabel = (seconds: number) => PACING.find((p) => p.value === String(seconds))?.label ?? `${seconds}s`;
-
-const ChannelPreview: React.FC<{ channel: Channel; showPermission?: boolean }> = ({ channel, showPermission }) => (
-  <div className="flex items-center gap-3 rounded-lg border border-border/70 bg-secondary/40 p-3">
-    <ChatAvatar
-      id={channel.id}
-      title={channel.title}
-      accountId={channel.account_id}
-      className="h-12 w-12 shrink-0 rounded-lg"
-    />
-    <div className="min-w-0 flex-1 space-y-1">
-      <span className="block truncate text-sm font-semibold text-foreground">{channel.title}</span>
-      <span className="block truncate font-mono text-[11px] text-muted-foreground">
-        {channel.username ? `@${channel.username}` : `ID: ${channel.id}`}
-      </span>
-      <div className="flex flex-wrap items-center gap-1.5">
-        <Badge variant="outline" className="font-mono text-[11px]">
-          {channel.type === "channel" ? "Canal" : "Grupo"}
-        </Badge>
-        {channel.account_name && (
-          <Badge variant="secondary" className="font-mono text-[11px]">
-            {channel.account_name}
-          </Badge>
-        )}
-        {showPermission &&
-          (channel.can_post ? (
-            <Badge variant="admin" className="font-mono text-[11px]">
-              Permiso OK
-            </Badge>
-          ) : (
-            <Badge variant="destructive" className="font-mono text-[11px]">
-              Solo lectura
-            </Badge>
-          ))}
-      </div>
-    </div>
-  </div>
-);
 
 const ToolButton: React.FC<{
   active: boolean;

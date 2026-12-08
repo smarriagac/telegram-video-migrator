@@ -1,9 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  ChevronLeft,
   Layers,
-  Play,
   RotateCcw,
   StopCircle,
   Terminal,
@@ -11,13 +9,11 @@ import {
 import { useMigrationStore } from "../application/useMigrationStore";
 import { useMigrationStream } from "../application/useMigrationStream";
 import { ChannelRoutingStep } from "./components/ChannelRoutingStep";
+import { DispatchStep } from "./components/DispatchStep";
 import { MessageSelector } from "./components/MessageSelector";
 import { ScheduledSuccessModal } from "./components/ScheduledSuccessModal";
-import { DateTimePicker } from "@/shared/components/ui/date-time-picker";
-import { ChatAvatar } from "@/shared/components/ui/chat-avatar";
 import { Button } from "@/shared/components/ui/button";
 import { Progress } from "@/shared/components/ui/progress";
-import { Switch } from "@/shared/components/ui/switch";
 import { Badge } from "@/shared/components/ui/badge";
 import { cn } from "@/shared/lib/utils";
 
@@ -411,164 +407,20 @@ export const MigrationView: React.FC = () => {
             />
           </div>
         ) : (
-          /* ================= STEP 3: UNIFIED TECHNICAL DISPATCH SHEET ================= */
-          <div className="max-w-3xl mx-auto w-full h-full min-h-0 overflow-y-auto py-2 space-y-4">
-            <div className="bg-card border border-border rounded-xl shadow-sm overflow-hidden flex flex-col">
-              {/* Sheet Header */}
-              <div className="px-3.5 sm:px-5 py-3 sm:py-3.5 border-b border-border bg-secondary/30 flex items-center justify-between gap-2">
-                <div>
-                  <h3 className="font-mono text-xs font-semibold text-foreground uppercase tracking-wider">
-                    Ficha Técnica de Despacho
-                  </h3>
-                  <p className="text-[11px] text-muted-foreground mt-0.5">
-                    Confirmación de parámetros de transferencia MTProto
-                  </p>
-                </div>
-                <Badge variant="outline" className="text-[11px] font-mono text-primary border-primary/30 bg-primary/10 shrink-0">
-                  Verificado
-                </Badge>
-              </div>
-
-              {/* Transfer Route Table */}
-              <div className="p-3.5 sm:p-5 space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-4 border-b border-border/70">
-                  {/* Origen */}
-                  <div className="space-y-1.5">
-                    <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider block">
-                      Origen
-                    </span>
-                    <div className="flex items-center gap-3">
-                      {sourceChannel && (
-                        <ChatAvatar
-                          id={sourceChannel.id}
-                          title={sourceChannel.title}
-                          accountId={sourceChannel.account_id}
-                          className="w-9 h-9 rounded-md shrink-0"
-                        />
-                      )}
-                      <div className="min-w-0">
-                        <span className="text-xs font-semibold text-foreground block truncate">{sourceChannel?.title}</span>
-                        <span className="text-[11px] text-muted-foreground font-mono block">
-                          {sourceChannel?.username ? `@${sourceChannel.username}` : `ID: ${sourceChannel?.id}`}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Destino */}
-                  <div className="space-y-1.5">
-                    <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider block">
-                      Destino
-                    </span>
-                    <div className="flex items-center gap-3">
-                      {targetChannel && (
-                        <ChatAvatar
-                          id={targetChannel.id}
-                          title={targetChannel.title}
-                          accountId={targetChannel.account_id}
-                          className="w-9 h-9 rounded-md shrink-0"
-                        />
-                      )}
-                      <div className="min-w-0">
-                        <span className="text-xs font-semibold text-foreground block truncate">{targetChannel?.title}</span>
-                        <span className="text-[11px] text-muted-foreground font-mono block">
-                          {targetChannel?.username ? `@${targetChannel.username}` : `ID: ${targetChannel?.id}`}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Technical Parameters Table */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 text-xs font-mono">
-                  <div className="p-2.5 rounded-lg bg-secondary/40 border border-border">
-                    <span className="text-[11px] text-muted-foreground block uppercase">Alcance</span>
-                    <span className="font-semibold text-foreground text-xs mt-0.5 block truncate">
-                      {selectedMessageIds.length > 0 ? `${selectedMessageIds.length} seleccionados` : "Canal completo"}
-                    </span>
-                  </div>
-
-                  <div className="p-2.5 rounded-lg bg-secondary/40 border border-border">
-                    <span className="text-[11px] text-muted-foreground block uppercase">Filtro Idempotente</span>
-                    <span className="font-semibold text-emerald-400 text-xs mt-0.5 block">
-                      Duplicate Guard Activo
-                    </span>
-                  </div>
-
-                  <div className="p-2.5 rounded-lg bg-secondary/40 border border-border">
-                    <span className="text-[11px] text-muted-foreground block uppercase">Pacing de Envío</span>
-                    <span className="font-semibold text-foreground text-xs mt-0.5 block">
-                      {dripDelaySeconds > 0 ? `Intervalo ${dripDelaySeconds}s` : "Inmediato (2s)"}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Scheduler Box */}
-                <div className="pt-2 border-t border-border/70 flex items-center justify-between">
-                  <div>
-                    <span className="text-xs font-semibold text-foreground block">
-                      Programación Diferida
-                    </span>
-                    <span className="text-[11px] text-muted-foreground block">
-                      {wizardState.isScheduleEnabled
-                        ? "El trabajo se ejecutará en la fecha y hora seleccionada."
-                        : "El trabajo comenzará de forma inmediata al hacer clic en Iniciar."}
-                    </span>
-                  </div>
-
-                  <Switch
-                    checked={wizardState.isScheduleEnabled}
-                    onCheckedChange={(checked) => {
-                      setWizardState((s) => ({ ...s, isScheduleEnabled: checked }));
-                      if (checked && !scheduledAt) {
-                        setScheduledAt(new Date(Date.now() + 15 * 60000).toISOString());
-                      }
-                    }}
-                    aria-label="Programar migración"
-                  />
-                </div>
-
-                {wizardState.isScheduleEnabled && (
-                  <div className="pt-2">
-                    <DateTimePicker
-                      value={scheduledAt}
-                      onChange={(date) => setScheduledAt(date ? date.toISOString() : null)}
-                      placeholder="Definir fecha y hora de ejecución..."
-                    />
-                  </div>
-                )}
-              </div>
-
-              {/* Footer Actions */}
-              <div className="px-3.5 sm:px-5 py-3 bg-secondary/30 border-t border-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setWizardState((s) => ({ ...s, currentStep: "content" }))}
-                  className="h-9 px-4 text-xs font-mono gap-1.5 cursor-pointer justify-center"
-                >
-                  <ChevronLeft className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Modificar Selección</span>
-                  <span className="sm:hidden">Modificar</span>
-                </Button>
-
-                <Button
-                  type="button"
-                  size="default"
-                  onClick={handleLaunchMigration}
-                  className="h-9 px-6 text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  <Play className="w-3.5 h-3.5 fill-current" />
-                  <span>
-                    {wizardState.isScheduleEnabled
-                      ? "Programar Despacho MTProto"
-                      : "Iniciar Proceso de Clonación"}
-                  </span>
-                </Button>
-              </div>
-            </div>
-          </div>
+          <DispatchStep
+            source={sourceChannel}
+            target={targetChannel}
+            selectedCount={selectedMessageIds.length}
+            dripDelaySeconds={dripDelaySeconds}
+            activeRulesCount={activeRulesCount}
+            isCrossAccount={isCrossAccount}
+            isScheduleEnabled={wizardState.isScheduleEnabled}
+            onScheduleEnabledChange={(enabled) => setWizardState((s) => ({ ...s, isScheduleEnabled: enabled }))}
+            scheduledAt={scheduledAt}
+            onScheduledAtChange={setScheduledAt}
+            onBack={() => setWizardState((s) => ({ ...s, currentStep: "content" }))}
+            onLaunch={handleLaunchMigration}
+          />
         )}
       </div>
 
