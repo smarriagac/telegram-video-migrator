@@ -15,6 +15,9 @@ import {
 } from "../domain/types";
 import { migrationApi } from "../infrastructure/migrationApi";
 
+/** Safety net for "load all": 500 pages x 100 = 50,000 messages. */
+const MAX_LOAD_ALL_PAGES = 500;
+
 interface MigrationStore {
   channels: Channel[];
   selectedSourceId: number | null;
@@ -24,6 +27,8 @@ interface MigrationStore {
   isLoadingMessages: boolean;
   hasMoreMessages: boolean;
   isLoadingMoreMessages: boolean;
+  isLoadingAllMessages: boolean;
+  loadAllCancelRequested: boolean;
   channelCloningHistory: ChannelCloningHistory | null;
   clonedContentItems: ClonedContentItem[];
   isLoadingHistory: boolean;
@@ -59,6 +64,8 @@ interface MigrationStore {
   selectOnlyMissingMessages: () => void;
   fetchSourceMessages: (channelId: number) => Promise<void>;
   loadMoreSourceMessages: () => Promise<void>;
+  loadAllSourceMessages: () => Promise<void>;
+  cancelLoadAllMessages: () => void;
   fetchChannelCloningHistory: (channelId: number) => Promise<void>;
   fetchChannelClonedContent: (channelId: number) => Promise<void>;
   toggleSelectMessage: (id: number) => void;
@@ -83,6 +90,8 @@ export const useMigrationStore = create<MigrationStore>((set, get) => ({
   isLoadingMessages: false,
   hasMoreMessages: false,
   isLoadingMoreMessages: false,
+  isLoadingAllMessages: false,
+  loadAllCancelRequested: false,
   channelCloningHistory: null,
   clonedContentItems: [],
   isLoadingHistory: false,
@@ -387,6 +396,31 @@ export const useMigrationStore = create<MigrationStore>((set, get) => ({
       get().addLog(`Error loading more messages: ${err.message}`, "warn");
     }
   },
+
+  loadAllSourceMessages: async () => {
+    const start = get();
+    if (start.isLoadingAllMessages || !start.hasMoreMessages || start.selectedSourceId === null) return;
+
+    const sourceId = start.selectedSourceId;
+    set({ isLoadingAllMessages: true, loadAllCancelRequested: false });
+    try {
+      for (let page = 0; page < MAX_LOAD_ALL_PAGES; page++) {
+        const before = get();
+        if (before.loadAllCancelRequested || !before.hasMoreMessages || before.selectedSourceId !== sourceId) break;
+
+        const loadedBefore = before.sourceMessages.length;
+        await before.loadMoreSourceMessages();
+
+        const after = get();
+        // Another channel was selected meanwhile, or the page brought nothing new (end or error): stop.
+        if (after.selectedSourceId !== sourceId || after.sourceMessages.length === loadedBefore) break;
+      }
+    } finally {
+      set({ isLoadingAllMessages: false, loadAllCancelRequested: false });
+    }
+  },
+
+  cancelLoadAllMessages: () => set({ loadAllCancelRequested: true }),
 
   fetchChannelCloningHistory: async (channelId: number) => {
     set({ isLoadingHistory: true });
