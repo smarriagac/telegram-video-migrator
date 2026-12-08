@@ -139,7 +139,7 @@ export const JoinInviteModal: React.FC<JoinInviteModalProps> = ({
               <div className="p-3 rounded-xl bg-secondary/30 border border-border/80 space-y-2 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground">Tipo de comunidad:</span>
-                  <Badge variant="outline" className="text-[10px] uppercase font-mono">
+                  <Badge variant="outline" className="text-[11px] uppercase font-mono">
                     {data.type || "Comunidad"}
                   </Badge>
                 </div>

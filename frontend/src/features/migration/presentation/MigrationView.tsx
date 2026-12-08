@@ -172,10 +172,11 @@ export const MigrationView: React.FC = () => {
         <div className="border-b border-border/70 pb-2.5 flex items-center justify-between shrink-0 select-none gap-2 overflow-x-auto no-scrollbar">
           <div className="flex items-center gap-2 sm:gap-3 text-xs shrink-0">
             {/* Step 1 */}
-            <button
+            <Button variant="ghost"
               type="button"
               onClick={() => setWizardState((s) => ({ ...s, currentStep: "channels" }))}
               className={cn(
+"h-auto hover:bg-transparent",
                 "flex items-center gap-1.5 sm:gap-2 font-mono transition-colors cursor-pointer shrink-0",
                 wizardState.currentStep === "channels"
                   ? "text-primary font-semibold"
@@ -193,16 +194,17 @@ export const MigrationView: React.FC = () => {
                 )}
               />
               <span>Canales</span>
-            </button>
+            </Button>
 
-            <span className="text-muted-foreground/30 font-mono text-[10px]">───</span>
+            <span className="text-muted-foreground/30 font-mono text-[11px]">───</span>
 
             {/* Step 2 */}
-            <button
+            <Button variant="ghost"
               type="button"
               disabled={!canGoToContent}
               onClick={() => canGoToContent && setWizardState((s) => ({ ...s, currentStep: "content" }))}
               className={cn(
+"h-auto hover:bg-transparent",
                 "flex items-center gap-1.5 sm:gap-2 font-mono transition-colors shrink-0",
                 wizardState.currentStep === "content"
                   ? "text-primary font-semibold cursor-pointer"
@@ -224,20 +226,21 @@ export const MigrationView: React.FC = () => {
               <span className="hidden sm:inline">Selección de Videos</span>
               <span className="sm:hidden">Videos</span>
               {selectedMessageIds.length > 0 && (
-                <span className="text-[10px] bg-primary/10 text-primary px-1.5 py-0.2 rounded border border-primary/20">
+                <span className="text-[11px] bg-primary/10 text-primary px-1.5 py-0.2 rounded border border-primary/20">
                   {selectedMessageIds.length}
                 </span>
               )}
-            </button>
+            </Button>
 
-            <span className="text-muted-foreground/30 font-mono text-[10px]">───</span>
+            <span className="text-muted-foreground/30 font-mono text-[11px]">───</span>
 
             {/* Step 3 */}
-            <button
+            <Button variant="ghost"
               type="button"
               disabled={!canGoToContent}
               onClick={() => canGoToContent && setWizardState((s) => ({ ...s, currentStep: "review" }))}
               className={cn(
+"h-auto hover:bg-transparent",
                 "flex items-center gap-1.5 sm:gap-2 font-mono transition-colors shrink-0",
                 wizardState.currentStep === "review"
                   ? "text-primary font-semibold cursor-pointer"
@@ -256,16 +259,16 @@ export const MigrationView: React.FC = () => {
               />
               <span className="hidden sm:inline">Confirmación y Despacho</span>
               <span className="sm:hidden">Confirmar</span>
-            </button>
+            </Button>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
             {isCrossAccount ? (
-              <Badge variant="outline" className="text-[10px] bg-indigo-500/10 text-indigo-400 border-indigo-500/30 font-mono hidden sm:inline-flex">
+              <Badge variant="outline" className="text-[11px] bg-indigo-500/10 text-indigo-400 border-indigo-500/30 font-mono hidden sm:inline-flex">
                 Puente Multi-Cuenta
               </Badge>
             ) : (
-              <Badge variant="outline" className="text-[10px] bg-emerald-500/10 text-emerald-400 border-emerald-500/30 font-mono hidden sm:inline-flex">
+              <Badge variant="outline" className="text-[11px] bg-emerald-500/10 text-emerald-400 border-emerald-500/30 font-mono hidden sm:inline-flex">
                 Directo MTProto
               </Badge>
             )}
@@ -345,26 +348,26 @@ export const MigrationView: React.FC = () => {
                 {/* Queue Metrics */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono text-xs">
                   <div className="p-2.5 rounded-lg bg-secondary/40 border border-border">
-                    <span className="text-muted-foreground text-[10px] block uppercase">Total</span>
+                    <span className="text-muted-foreground text-[11px] block uppercase">Total</span>
                     <span className="text-foreground font-bold text-sm">{stats.total}</span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-secondary/40 border border-border">
-                    <span className="text-muted-foreground text-[10px] block uppercase">Pendientes</span>
+                    <span className="text-muted-foreground text-[11px] block uppercase">Pendientes</span>
                     <span className="text-foreground font-bold text-sm">{stats.pending}</span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-                    <span className="text-emerald-500/80 text-[10px] block uppercase">Éxito</span>
+                    <span className="text-emerald-500/80 text-[11px] block uppercase">Éxito</span>
                     <span className="font-bold text-sm">{stats.completed}</span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400">
-                    <span className="text-rose-500/80 text-[10px] block uppercase">Fallo</span>
+                    <span className="text-rose-500/80 text-[11px] block uppercase">Fallo</span>
                     <span className="font-bold text-sm">{stats.failed}</span>
                   </div>
                 </div>
 
                 {/* Live Console Logs */}
                 <div className="border border-border rounded-lg bg-black/60 p-3 space-y-1 font-mono text-[11px] max-h-44 overflow-y-auto">
-                  <div className="flex items-center gap-1.5 text-muted-foreground pb-1 border-b border-white/10 text-[10px]">
+                  <div className="flex items-center gap-1.5 text-muted-foreground pb-1 border-b border-white/10 text-[11px]">
                     <Terminal className="w-3 h-3" />
                     <span>Consola de eventos en vivo</span>
                   </div>
@@ -422,7 +425,7 @@ export const MigrationView: React.FC = () => {
                         Canal Origen
                       </span>
                       {selectedSourceId && (
-                        <button
+                        <Button variant="ghost"
                           type="button"
                           onClick={() =>
                             setWizardState((s) => ({
@@ -431,15 +434,16 @@ export const MigrationView: React.FC = () => {
                             }))
                           }
                           className={cn(
+"h-auto hover:bg-transparent",
                             "text-[11px] font-mono px-2 py-0.5 rounded transition-colors flex items-center gap-1 cursor-pointer",
                             wizardState.workbenchTab === "history"
-                              ? "bg-primary text-primary-foreground font-semibold"
+                              ? "bg-primary text-primary-foreground font-semibold hover:bg-primary"
                               : "text-primary hover:underline hover:bg-primary/10"
                           )}
                         >
                           <History className="w-3 h-3" />
                           <span>Auditar Historial ({history?.total_clones ?? 0})</span>
-                        </button>
+                        </Button>
                       )}
                     </div>
 
@@ -464,12 +468,12 @@ export const MigrationView: React.FC = () => {
                           />
                           <div className="min-w-0">
                             <span className="font-semibold text-foreground truncate block">{sourceChannel.title}</span>
-                            <span className="text-[10px] text-muted-foreground font-mono truncate block">
+                            <span className="text-[11px] text-muted-foreground font-mono truncate block">
                               {sourceChannel.username ? `@${sourceChannel.username}` : `ID: ${sourceChannel.id}`}
                             </span>
                           </div>
                         </div>
-                        <Badge variant="outline" className="text-[10px] font-mono shrink-0">
+                        <Badge variant="outline" className="text-[11px] font-mono shrink-0">
                           {sourceChannel.type === "channel" ? "Canal" : "Grupo"}
                         </Badge>
                       </div>
@@ -488,7 +492,7 @@ export const MigrationView: React.FC = () => {
                       </span>
                       {selectedTargetId && (
                         <div className="flex items-center gap-2">
-                          <button
+                          <Button variant="ghost"
                             type="button"
                             onClick={() =>
                               setWizardState((s) => ({
@@ -497,17 +501,18 @@ export const MigrationView: React.FC = () => {
                               }))
                             }
                             className={cn(
+"h-auto hover:bg-transparent",
                               "text-[11px] font-mono px-2 py-0.5 rounded transition-colors flex items-center gap-1 cursor-pointer",
                               wizardState.workbenchTab === "ingest"
-                                ? "bg-pink-600 text-white font-semibold"
+                                ? "bg-pink-600 text-white font-semibold hover:bg-pink-600"
                                 : "text-pink-400 hover:underline hover:bg-pink-500/10"
                             )}
                           >
                             <DownloadCloud className="w-3 h-3" />
                             <span>TikTok/Reels</span>
-                          </button>
+                          </Button>
 
-                          <button
+                          <Button variant="ghost"
                             type="button"
                             onClick={() =>
                               setWizardState((s) => ({
@@ -516,15 +521,16 @@ export const MigrationView: React.FC = () => {
                               }))
                             }
                             className={cn(
+"h-auto hover:bg-transparent",
                               "text-[11px] font-mono px-2 py-0.5 rounded transition-colors flex items-center gap-1 cursor-pointer",
                               wizardState.workbenchTab === "upload"
-                                ? "bg-primary text-primary-foreground font-semibold"
+                                ? "bg-primary text-primary-foreground font-semibold hover:bg-primary"
                                 : "text-primary hover:underline hover:bg-primary/10"
                             )}
                           >
                             <UploadCloud className="w-3 h-3" />
                             <span>Desde PC</span>
-                          </button>
+                          </Button>
                         </div>
                       )}
                     </div>
@@ -550,17 +556,17 @@ export const MigrationView: React.FC = () => {
                           />
                           <div className="min-w-0">
                             <span className="font-semibold text-foreground truncate block">{targetChannel.title}</span>
-                            <span className="text-[10px] text-muted-foreground font-mono truncate block">
+                            <span className="text-[11px] text-muted-foreground font-mono truncate block">
                               {targetChannel.username ? `@${targetChannel.username}` : `ID: ${targetChannel.id}`}
                             </span>
                           </div>
                         </div>
                         {targetChannel.can_post ? (
-                          <Badge variant="admin" className="text-[10px] font-mono shrink-0">
+                          <Badge variant="admin" className="text-[11px] font-mono shrink-0">
                             Permiso OK
                           </Badge>
                         ) : (
-                          <Badge variant="destructive" className="text-[10px] font-mono shrink-0">
+                          <Badge variant="destructive" className="text-[11px] font-mono shrink-0">
                             Solo Lectura
                           </Badge>
                         )}
@@ -590,7 +596,7 @@ export const MigrationView: React.FC = () => {
                     >
                       <Sparkles className="w-3 h-3" />
                       <span>Reglas de Texto</span>
-                      <Badge variant={activeRulesCount > 0 ? "admin" : "secondary"} className="text-[9px] px-1 py-0 ml-1">
+                      <Badge variant={activeRulesCount > 0 ? "admin" : "secondary"} className="text-[11px] px-1 py-0 ml-1">
                         {activeRulesCount > 0 ? `${activeRulesCount} activas` : "Inactivas"}
                       </Badge>
                     </Button>
@@ -719,7 +725,7 @@ export const MigrationView: React.FC = () => {
                     Confirmación de parámetros de transferencia MTProto
                   </p>
                 </div>
-                <Badge variant="outline" className="text-[10px] font-mono text-primary border-primary/30 bg-primary/10 shrink-0">
+                <Badge variant="outline" className="text-[11px] font-mono text-primary border-primary/30 bg-primary/10 shrink-0">
                   Verificado
                 </Badge>
               </div>
@@ -729,7 +735,7 @@ export const MigrationView: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-4 border-b border-border/70">
                   {/* Origen */}
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block">
+                    <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider block">
                       Origen
                     </span>
                     <div className="flex items-center gap-3">
@@ -743,7 +749,7 @@ export const MigrationView: React.FC = () => {
                       )}
                       <div className="min-w-0">
                         <span className="text-xs font-semibold text-foreground block truncate">{sourceChannel?.title}</span>
-                        <span className="text-[10px] text-muted-foreground font-mono block">
+                        <span className="text-[11px] text-muted-foreground font-mono block">
                           {sourceChannel?.username ? `@${sourceChannel.username}` : `ID: ${sourceChannel?.id}`}
                         </span>
                       </div>
@@ -752,7 +758,7 @@ export const MigrationView: React.FC = () => {
 
                   {/* Destino */}
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block">
+                    <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider block">
                       Destino
                     </span>
                     <div className="flex items-center gap-3">
@@ -766,7 +772,7 @@ export const MigrationView: React.FC = () => {
                       )}
                       <div className="min-w-0">
                         <span className="text-xs font-semibold text-foreground block truncate">{targetChannel?.title}</span>
-                        <span className="text-[10px] text-muted-foreground font-mono block">
+                        <span className="text-[11px] text-muted-foreground font-mono block">
                           {targetChannel?.username ? `@${targetChannel.username}` : `ID: ${targetChannel?.id}`}
                         </span>
                       </div>
@@ -777,21 +783,21 @@ export const MigrationView: React.FC = () => {
                 {/* Technical Parameters Table */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 text-xs font-mono">
                   <div className="p-2.5 rounded-lg bg-secondary/40 border border-border">
-                    <span className="text-[10px] text-muted-foreground block uppercase">Alcance</span>
+                    <span className="text-[11px] text-muted-foreground block uppercase">Alcance</span>
                     <span className="font-semibold text-foreground text-xs mt-0.5 block truncate">
                       {selectedMessageIds.length > 0 ? `${selectedMessageIds.length} seleccionados` : "Canal completo"}
                     </span>
                   </div>
 
                   <div className="p-2.5 rounded-lg bg-secondary/40 border border-border">
-                    <span className="text-[10px] text-muted-foreground block uppercase">Filtro Idempotente</span>
+                    <span className="text-[11px] text-muted-foreground block uppercase">Filtro Idempotente</span>
                     <span className="font-semibold text-emerald-400 text-xs mt-0.5 block">
                       Duplicate Guard Activo
                     </span>
                   </div>
 
                   <div className="p-2.5 rounded-lg bg-secondary/40 border border-border">
-                    <span className="text-[10px] text-muted-foreground block uppercase">Pacing de Envío</span>
+                    <span className="text-[11px] text-muted-foreground block uppercase">Pacing de Envío</span>
                     <span className="font-semibold text-foreground text-xs mt-0.5 block">
                       {dripDelaySeconds > 0 ? `Intervalo ${dripDelaySeconds}s` : "Inmediato (2s)"}
                     </span>
@@ -804,7 +810,7 @@ export const MigrationView: React.FC = () => {
                     <span className="text-xs font-semibold text-foreground block">
                       Programación Diferida
                     </span>
-                    <span className="text-[10px] text-muted-foreground block">
+                    <span className="text-[11px] text-muted-foreground block">
                       {wizardState.isScheduleEnabled
                         ? "El trabajo se ejecutará en la fecha y hora seleccionada."
                         : "El trabajo comenzará de forma inmediata al hacer clic en Iniciar."}

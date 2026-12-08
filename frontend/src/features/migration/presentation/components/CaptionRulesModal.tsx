@@ -10,6 +10,7 @@ import {
   DialogTitle,
   DialogFooter,
 } from "@/shared/components/ui/dialog";
+import { Input } from "@/shared/components/ui/input";
 
 interface CaptionRulesModalProps {
   isOpen: boolean;
@@ -145,7 +146,7 @@ export const CaptionRulesModal: React.FC<CaptionRulesModalProps> = ({
               <AtSign className="w-3.5 h-3.5 text-muted-foreground" /> Reemplazar mención específica
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input
+              <Input
                 type="text"
                 placeholder="@canal_origen"
                 value={formState.oldMention}
@@ -154,7 +155,7 @@ export const CaptionRulesModal: React.FC<CaptionRulesModalProps> = ({
                 }
                 className="bg-card border border-border rounded px-2.5 py-1.5 text-xs text-foreground placeholder-muted-foreground focus:outline-none focus:border-primary"
               />
-              <input
+              <Input
                 type="text"
                 placeholder="@mi_canal_destino"
                 value={formState.newMention}
@@ -171,7 +172,7 @@ export const CaptionRulesModal: React.FC<CaptionRulesModalProps> = ({
             <div className="font-medium text-foreground flex items-center gap-1.5">
               <ShieldAlert className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400" /> Palabras prohibidas / Blacklist
             </div>
-            <input
+            <Input
               type="text"
               placeholder="apuestas, bono gratis, vip, promo (separar por coma)"
               value={formState.removeWords}
@@ -186,7 +187,7 @@ export const CaptionRulesModal: React.FC<CaptionRulesModalProps> = ({
           <div className="space-y-2">
             <div>
               <div className="font-medium text-foreground mb-1">Encabezado (arriba de cada post)</div>
-              <input
+              <Input
                 type="text"
                 placeholder="Ej: 🎬 ¡Estreno exclusivo!"
                 value={formState.prependHeader}

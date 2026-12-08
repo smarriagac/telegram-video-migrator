@@ -127,7 +127,7 @@ describe("BigMediaUploadModal Component", () => {
       expect(screen.getByText("sample.mp4")).toBeInTheDocument();
     });
 
-    const removeBtn = screen.getByRole("button", { name: "" }); // the X button
+    const removeBtn = screen.getByRole("button", { name: "Quitar archivo" });
     fireEvent.click(removeBtn);
 
     await waitFor(() => {

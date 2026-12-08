@@ -19,6 +19,8 @@ import {
 } from "lucide-react";
 import { Card, CardContent } from "@/shared/components/ui/card";
 import { Button } from "@/shared/components/ui/button";
+import { Input } from "@/shared/components/ui/input";
+import { Textarea } from "@/shared/components/ui/textarea";
 import { Badge } from "@/shared/components/ui/badge";
 import { Progress } from "@/shared/components/ui/progress";
 import {
@@ -35,6 +37,7 @@ import {
   ReservoirItem,
   CreateCampaignPayload,
 } from "../../infrastructure/dripApi";
+import { EmptyState } from "@/shared/components/EmptyState";
 
 interface CardState {
   campaigns: DripCampaign[];
@@ -353,12 +356,12 @@ export const DripCampaignsCard: React.FC = () => {
             )}
             <span>{state.feedback.message}</span>
           </div>
-          <button
+          <Button type="button" variant="ghost" size="icon" aria-label="Cerrar"
             onClick={() => setState((s) => ({ ...s, feedback: null }))}
-            className="text-muted-foreground hover:text-foreground"
+            className="h-6 w-6 text-muted-foreground hover:text-foreground"
           >
-            <X className="w-3.5 h-3.5" />
-          </button>
+            <X aria-hidden="true" className="w-3.5 h-3.5" />
+          </Button>
         </div>
       )}
 
@@ -426,9 +429,12 @@ export const DripCampaignsCard: React.FC = () => {
 
         <div className="divide-y divide-border">
           {state.campaigns.length === 0 ? (
-            <div className="p-8 text-center text-xs text-muted-foreground">
-              No hay campañas de goteo en curso. Hacé click en "Nueva Campaña Drip" para comenzar a dosificar publicaciones.
-            </div>
+            <EmptyState
+              icon={Clock}
+              title="No hay campañas de goteo en curso"
+              description='Hacé click en "Nueva Campaña Drip" para comenzar a dosificar publicaciones.'
+              className="m-4"
+            />
           ) : (
             state.campaigns.map((camp) => {
               const progressPct =
@@ -448,7 +454,7 @@ export const DripCampaignsCard: React.FC = () => {
                         <span className="font-semibold text-xs text-foreground">{camp.title}</span>
                         <Badge
                           variant="outline"
-                          className={`text-[10px] px-1.5 py-0 ${
+                          className={`text-[11px] px-1.5 py-0 ${
                             camp.status === "ACTIVE"
                               ? "border-emerald-500/40 text-emerald-400 bg-emerald-500/10"
                               : camp.status === "PAUSED"
@@ -482,7 +488,7 @@ export const DripCampaignsCard: React.FC = () => {
                     {/* Progress & Actions */}
                     <div className="flex items-center gap-3 shrink-0">
                       <div className="w-32 space-y-1">
-                        <div className="flex justify-between text-[10px] text-muted-foreground font-mono">
+                        <div className="flex justify-between text-[11px] text-muted-foreground font-mono">
                           <span>{camp.released_items}/{camp.total_items}</span>
                           <span>{progressPct}%</span>
                         </div>
@@ -520,7 +526,7 @@ export const DripCampaignsCard: React.FC = () => {
                           />
                         </Button>
 
-                        <Button
+                        <Button aria-label="Eliminar campaña"
                           variant="ghost"
                           size="sm"
                           onClick={() => handleDeleteCampaign(camp.id)}
@@ -548,7 +554,7 @@ export const DripCampaignsCard: React.FC = () => {
               <h3 className="text-xs font-semibold text-foreground">
                 Cola en Reservorio: {selectedCampaign.title}
               </h3>
-              <Badge variant="secondary" className="text-[10px] font-mono">
+              <Badge variant="secondary" className="text-[11px] font-mono">
                 {state.totalItems} elementos
               </Badge>
             </div>
@@ -611,7 +617,7 @@ export const DripCampaignsCard: React.FC = () => {
                       <TableCell>
                         <Badge
                           variant="outline"
-                          className={`text-[10px] px-1.5 py-0 ${
+                          className={`text-[11px] px-1.5 py-0 ${
                             item.status === "RELEASED"
                               ? "border-emerald-500/40 text-emerald-400 bg-emerald-500/10"
                               : item.status === "QUEUED"
@@ -639,7 +645,7 @@ export const DripCampaignsCard: React.FC = () => {
                                 Liberar Ya
                               </Button>
 
-                              <Button
+                              <Button aria-label="Editar caption"
                                 variant="ghost"
                                 size="sm"
                                 onClick={() =>
@@ -657,7 +663,7 @@ export const DripCampaignsCard: React.FC = () => {
                                 <Edit3 className="w-3 h-3" />
                               </Button>
 
-                              <Button
+                              <Button aria-label="Omitir elemento"
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => handleSkipItem(item.id)}
@@ -688,18 +694,18 @@ export const DripCampaignsCard: React.FC = () => {
                 <Droplets className="w-4 h-4 text-cyan-400" />
                 <h3 className="font-semibold text-sm">Nueva Campaña Drip</h3>
               </div>
-              <button
+              <Button type="button" variant="ghost" size="icon" aria-label="Cerrar"
                 onClick={() => setState((s) => ({ ...s, isCreateModalOpen: false }))}
-                className="text-muted-foreground hover:text-foreground"
+                className="h-6 w-6 text-muted-foreground hover:text-foreground"
               >
-                <X className="w-4 h-4" />
-              </button>
+                <X aria-hidden="true" className="w-4 h-4" />
+              </Button>
             </div>
 
             <form onSubmit={handleCreateSubmit} className="space-y-3 text-xs">
               <div>
                 <label className="block text-muted-foreground mb-1">Título de la Campaña</label>
-                <input
+                <Input
                   type="text"
                   placeholder="ej. Lanzamiento escalonado Noviembre"
                   value={state.createForm.title}
@@ -716,7 +722,7 @@ export const DripCampaignsCard: React.FC = () => {
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-muted-foreground mb-1">ID Canal Origen *</label>
-                  <input
+                  <Input
                     type="text"
                     required
                     placeholder="-100..."
@@ -732,7 +738,7 @@ export const DripCampaignsCard: React.FC = () => {
                 </div>
                 <div>
                   <label className="block text-muted-foreground mb-1">ID Canal Destino *</label>
-                  <input
+                  <Input
                     type="text"
                     required
                     placeholder="-100..."
@@ -752,7 +758,7 @@ export const DripCampaignsCard: React.FC = () => {
                 <label className="block text-muted-foreground mb-1">
                   IDs de Mensajes a Encolar (separados por coma o espacio) *
                 </label>
-                <textarea
+                <Textarea
                   required
                   rows={2}
                   placeholder="101, 102, 103, 104..."
@@ -770,7 +776,7 @@ export const DripCampaignsCard: React.FC = () => {
               <div className="grid grid-cols-3 gap-2">
                 <div>
                   <label className="block text-muted-foreground mb-1">Intervalo (min)</label>
-                  <input
+                  <Input
                     type="number"
                     min={1}
                     value={state.createForm.interval_minutes}
@@ -785,7 +791,7 @@ export const DripCampaignsCard: React.FC = () => {
                 </div>
                 <div>
                   <label className="block text-muted-foreground mb-1">Lote (videos)</label>
-                  <input
+                  <Input
                     type="number"
                     min={1}
                     value={state.createForm.batch_size}
@@ -800,7 +806,7 @@ export const DripCampaignsCard: React.FC = () => {
                 </div>
                 <div>
                   <label className="block text-muted-foreground mb-1">Jitter (seg)</label>
-                  <input
+                  <Input
                     type="number"
                     min={0}
                     value={state.createForm.jitter_seconds}
@@ -818,7 +824,7 @@ export const DripCampaignsCard: React.FC = () => {
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-muted-foreground mb-1">Ventana Inicio (HH:MM)</label>
-                  <input
+                  <Input
                     type="text"
                     placeholder="09:00"
                     value={state.createForm.daily_window_start}
@@ -833,7 +839,7 @@ export const DripCampaignsCard: React.FC = () => {
                 </div>
                 <div>
                   <label className="block text-muted-foreground mb-1">Ventana Fin (HH:MM)</label>
-                  <input
+                  <Input
                     type="text"
                     placeholder="22:00"
                     value={state.createForm.daily_window_end}
@@ -877,14 +883,14 @@ export const DripCampaignsCard: React.FC = () => {
           <div className="bg-card border border-border rounded-lg max-w-sm w-full p-4 space-y-3 shadow-xl">
             <div className="flex items-center justify-between border-b border-border pb-2">
               <h4 className="font-semibold text-xs">Editar Caption del Elemento</h4>
-              <button
+              <Button type="button" variant="ghost" size="icon" aria-label="Cerrar"
                 onClick={() => setState((s) => ({ ...s, editingItem: null }))}
-                className="text-muted-foreground hover:text-foreground"
+                className="h-6 w-6 text-muted-foreground hover:text-foreground"
               >
-                <X className="w-3.5 h-3.5" />
-              </button>
+                <X aria-hidden="true" className="w-3.5 h-3.5" />
+              </Button>
             </div>
-            <textarea
+            <Textarea
               rows={4}
               value={state.editingItem.caption}
               onChange={(e) =>

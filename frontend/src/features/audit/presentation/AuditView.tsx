@@ -44,6 +44,7 @@ import { cn } from "@/shared/lib/utils";
 import { Skeleton, TableSkeleton } from "@/shared/components/ui/skeleton";
 import { AuditLogDetailModal } from "./components/AuditLogDetailModal";
 import { ViewHeader } from "@/shared/components/ViewHeader";
+import { EmptyState } from "@/shared/components/EmptyState";
 
 export const AuditView: React.FC = () => {
   // STRICT ARCHITECTURAL CONSTRAINT: At most 2 useState hooks
@@ -138,31 +139,31 @@ export const AuditView: React.FC = () => {
     switch (action) {
       case "LOGIN":
         return (
-          <Badge variant="outline" className="gap-1 font-mono text-[10px] bg-emerald-500/10 text-emerald-400 border-emerald-500/20">
+          <Badge variant="outline" className="gap-1 font-mono text-[11px] bg-emerald-500/10 text-emerald-400 border-emerald-500/20">
             <LogIn className="w-3 h-3" /> LOGIN
           </Badge>
         );
       case "LOGIN_FAILED":
         return (
-          <Badge variant="destructive" className="gap-1 font-mono text-[10px]">
+          <Badge variant="destructive" className="gap-1 font-mono text-[11px]">
             <AlertTriangle className="w-3 h-3" /> LOGIN FALLIDO
           </Badge>
         );
       case "MIGRATION_START":
         return (
-          <Badge variant="outline" className="gap-1 font-mono text-[10px] bg-primary/10 text-primary border-primary/20">
+          <Badge variant="outline" className="gap-1 font-mono text-[11px] bg-primary/10 text-primary border-primary/20">
             <PlayCircle className="w-3 h-3" /> MIGRACIÓN
           </Badge>
         );
       case "MIGRATION_CANCEL":
         return (
-          <Badge variant="destructive" className="gap-1 font-mono text-[10px]">
+          <Badge variant="destructive" className="gap-1 font-mono text-[11px]">
             MIGRACIÓN CANCELADA
           </Badge>
         );
       case "AUTO_SYNC_TOGGLE":
         return (
-          <Badge variant="outline" className="gap-1 font-mono text-[10px] bg-amber-500/10 text-amber-500 dark:text-amber-400 border-amber-500/20">
+          <Badge variant="outline" className="gap-1 font-mono text-[11px] bg-amber-500/10 text-amber-500 dark:text-amber-400 border-amber-500/20">
             <Radio className="w-3 h-3" /> AUTO-SYNC
           </Badge>
         );
@@ -170,13 +171,13 @@ export const AuditView: React.FC = () => {
       case "USER_UPDATE":
       case "USER_DELETE":
         return (
-          <Badge variant="outline" className="gap-1 font-mono text-[10px] bg-purple-500/10 text-purple-500 dark:text-purple-400 border-purple-500/20">
+          <Badge variant="outline" className="gap-1 font-mono text-[11px] bg-purple-500/10 text-purple-500 dark:text-purple-400 border-purple-500/20">
             <UserPlus className="w-3 h-3" /> {action}
           </Badge>
         );
       default:
         return (
-          <Badge variant="secondary" className="font-mono text-[10px]">
+          <Badge variant="secondary" className="font-mono text-[11px]">
             {action}
           </Badge>
         );
@@ -209,7 +210,7 @@ export const AuditView: React.FC = () => {
         title="Auditoría del Sistema"
         subtitle="Registro inmutable de accesos de usuarios, clonaciones de canales y cambios de configuración."
         badge={
-          <Badge variant="outline" className="text-[10px] font-mono bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 border-emerald-500/30">
+          <Badge variant="outline" className="text-[11px] font-mono bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 border-emerald-500/30">
             PostgreSQL Logbook
           </Badge>
         }
@@ -383,10 +384,12 @@ export const AuditView: React.FC = () => {
           {isLoading ? (
             <TableSkeleton rows={8} columns={7} />
           ) : filteredLogs.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-48 text-center text-muted-foreground text-xs space-y-2">
-              <Database className="w-8 h-8 text-muted-foreground/60" />
-              <p>No se encontraron registros de auditoría para el criterio seleccionado.</p>
-            </div>
+            <EmptyState
+              icon={Database}
+              title="No se encontraron registros de auditoría"
+              description="Probá con otro criterio de búsqueda o ajustá los filtros."
+              className="m-4"
+            />
           ) : (
             <>
               {/* Mobile View: High-Density Card List (< 640px) */}
@@ -407,9 +410,9 @@ export const AuditView: React.FC = () => {
 
                     <div className="flex items-center justify-between text-xs gap-2 font-sans">
                       <span className="font-medium text-foreground truncate">
-                        {log.user_email || <span className="text-muted-foreground italic font-mono text-[10px]">Sistema / Bot</span>}
+                        {log.user_email || <span className="text-muted-foreground italic font-mono text-[11px]">Sistema / Bot</span>}
                       </span>
-                      <span className="text-[10px] text-muted-foreground font-mono flex items-center gap-1 shrink-0">
+                      <span className="text-[11px] text-muted-foreground font-mono flex items-center gap-1 shrink-0">
                         <Globe className="w-2.5 h-2.5" />
                         {log.ip_address || "127.0.0.1"}
                       </span>
@@ -422,7 +425,7 @@ export const AuditView: React.FC = () => {
                     )}
 
                     {log.details && (
-                      <div className="text-[10px] font-mono text-muted-foreground truncate bg-secondary/20 px-2 py-0.5 rounded border border-border/30">
+                      <div className="text-[11px] font-mono text-muted-foreground truncate bg-secondary/20 px-2 py-0.5 rounded border border-border/30">
                         {JSON.stringify(log.details)}
                       </div>
                     )}
@@ -436,7 +439,7 @@ export const AuditView: React.FC = () => {
                           e.stopPropagation();
                           setSelectedLog(log);
                         }}
-                        className="h-6 text-[10px] px-2 text-primary border-primary/20 hover:bg-primary/10 gap-1 font-sans"
+                        className="h-6 text-[11px] px-2 text-primary border-primary/20 hover:bg-primary/10 gap-1 font-sans"
                       >
                         <Eye className="w-3 h-3" />
                         <span>Ver Detalle</span>
@@ -475,14 +478,14 @@ export const AuditView: React.FC = () => {
                     </TableCell>
                     <TableCell className="py-2.5 px-3 whitespace-nowrap">{getActionBadge(log.action)}</TableCell>
                     <TableCell className="py-2.5 px-3 text-foreground font-sans font-medium">
-                      {log.user_email || <span className="text-muted-foreground italic font-mono text-[10px]">Sistema / Bot</span>}
+                      {log.user_email || <span className="text-muted-foreground italic font-mono text-[11px]">Sistema / Bot</span>}
                     </TableCell>
                     <TableCell className="py-2.5 px-3 text-primary font-mono max-w-xs truncate" title={log.resource || ""}>
                       {log.resource || "-"}
                     </TableCell>
                     <TableCell className="py-2.5 px-3 font-sans text-xs text-muted-foreground max-w-sm truncate" title={JSON.stringify(log.details || {})}>
                       {log.details ? (
-                        <span className="font-mono text-[10px] text-foreground bg-secondary px-1.5 py-0.5 rounded border border-border hover:border-primary/40 transition-colors">
+                        <span className="font-mono text-[11px] text-foreground bg-secondary px-1.5 py-0.5 rounded border border-border hover:border-primary/40 transition-colors">
                           {JSON.stringify(log.details)}
                         </span>
                       ) : (

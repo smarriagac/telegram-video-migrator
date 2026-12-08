@@ -73,7 +73,7 @@ const MessageThumbnailImage: React.FC<ThumbnailProps> = ({
         ) : (
           <MessageSquare className="w-5 h-5 text-zinc-600/40 mb-0.5" />
         )}
-        <span className="text-[9px] font-mono text-zinc-600 uppercase tracking-wider">
+        <span className="text-[11px] font-mono text-zinc-600 uppercase tracking-wider">
           {mediaType || "texto"}
         </span>
       </div>
@@ -292,7 +292,7 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
               Elegí un canal de origen en el panel "De:" para cargar y previsualizar su contenido.
             </p>
           </div>
-          <span className="text-[10px] bg-muted text-muted-foreground border border-border px-2 py-0.5 rounded font-mono">
+          <span className="text-[11px] bg-muted text-muted-foreground border border-border px-2 py-0.5 rounded font-mono">
             Sin canal activo
           </span>
         </div>
@@ -343,28 +343,28 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
     switch (type) {
       case "video":
         return (
-          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-mono font-medium bg-purple-500/20 text-purple-300 border border-purple-500/30 shrink-0">
+          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] sm:text-[11px] font-mono font-medium bg-purple-500/20 text-purple-300 border border-purple-500/30 shrink-0">
             <Video className="w-2.5 h-2.5" />
             <span className="hidden xs:inline">Video</span>
           </span>
         );
       case "photo":
         return (
-          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-mono font-medium bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 shrink-0">
+          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] sm:text-[11px] font-mono font-medium bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 shrink-0">
             <ImageIcon className="w-2.5 h-2.5" />
             <span className="hidden xs:inline">Foto</span>
           </span>
         );
       case "document":
         return (
-          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-mono font-medium bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">
+          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] sm:text-[11px] font-mono font-medium bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">
             <FileText className="w-2.5 h-2.5" />
             <span className="hidden xs:inline">Archivo</span>
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-mono font-medium bg-zinc-800 text-zinc-400 border border-white/5 shrink-0">
+          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] sm:text-[11px] font-mono font-medium bg-zinc-800 text-zinc-400 border border-white/5 shrink-0">
             <MessageSquare className="w-2.5 h-2.5" />
             <span className="hidden xs:inline">Texto</span>
           </span>
@@ -381,7 +381,7 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
             <h2 className="text-xs sm:text-sm font-semibold tracking-tight text-foreground font-mono truncate">
               Mensajes y multimedia del canal
             </h2>
-            <span className="text-[10px] bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-full font-mono shrink-0">
+            <span className="text-[11px] bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-full font-mono shrink-0">
               {selectedMessageIds.length > 0
                 ? `${selectedMessageIds.length} selec. (${formatBytes(selectedSizeSum)})`
                 : `${filteredMessages.length} elementos`}
@@ -421,7 +421,7 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
             </Button>
           </div>
 
-          <Button
+          <Button aria-label="Recargar mensajes"
             variant="ghost"
             size="sm"
             onClick={() => fetchSourceMessages(selectedSourceId)}
@@ -512,7 +512,7 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
                     <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
                     Novedades detectadas: {syncStatus.missing_count} mensajes nuevos
                   </span>
-                  <span className="text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2 py-0.2 rounded-full font-mono shrink-0">
+                  <span className="text-[11px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2 py-0.2 rounded-full font-mono shrink-0">
                     ✓ {syncStatus.already_cloned_count} ya clonados
                   </span>
                 </div>
@@ -596,7 +596,7 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
               )}
             >
               <span>★ Novedades</span>
-              <span className="text-[10px] px-1 rounded bg-amber-500/10 font-bold">{syncCounts.missing}</span>
+              <span className="text-[11px] px-1 rounded bg-amber-500/10 font-bold">{syncCounts.missing}</span>
             </Button>
             <Button aria-pressed={filterState.sync === "cloned"} variant="ghost"
               type="button"
@@ -610,7 +610,7 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
               )}
             >
               <span>✓ Clonados</span>
-              <span className="text-[10px] px-1 rounded bg-emerald-500/10 font-bold">{syncCounts.cloned}</span>
+              <span className="text-[11px] px-1 rounded bg-emerald-500/10 font-bold">{syncCounts.cloned}</span>
             </Button>
           </div>
         )}
@@ -632,7 +632,7 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
                 onClick={() => setFilterState((prev) => ({ ...prev, type: item.id }))}
                 className={cn(
 "h-auto",
-                  "py-1 px-0.5 sm:px-1.5 rounded-md text-[10px] sm:text-[11px] font-mono transition-all flex items-center justify-center gap-0.5 sm:gap-1 min-w-0 text-center h-7",
+                  "py-1 px-0.5 sm:px-1.5 rounded-md text-[11px] sm:text-[11px] font-mono transition-all flex items-center justify-center gap-0.5 sm:gap-1 min-w-0 text-center h-7",
                   filterState.type === item.id
                     ? "bg-primary text-primary-foreground font-semibold shadow-sm hover:bg-primary"
                     : "text-muted-foreground hover:text-foreground"
@@ -643,7 +643,7 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
                 <span className="sm:hidden truncate">{item.shortLabel}</span>
                 <span
                   className={cn(
-                    "text-[9px] sm:text-[10px] opacity-80 shrink-0",
+                    "text-[11px] sm:text-[11px] opacity-80 shrink-0",
                     filterState.type === item.id ? "text-primary-foreground/90 font-bold" : ""
                   )}
                 >
@@ -727,11 +727,11 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
 
                   <div className="flex items-center gap-1">
                     {msg.is_migrated || clonedMsgIds.has(msg.id) ? (
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold bg-emerald-500/25 text-emerald-300 border border-emerald-500/35" title="Este mensaje ya fue clonado previamente">
+                      <span className="px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-emerald-500/25 text-emerald-300 border border-emerald-500/35" title="Este mensaje ya fue clonado previamente">
                         ✓ Clonado
                       </span>
                     ) : selectedTargetId ? (
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/35" title="Novedad: mensaje nuevo aún no clonado">
+                      <span className="px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/35" title="Novedad: mensaje nuevo aún no clonado">
                         ★ Novedad
                       </span>
                     ) : null}
@@ -769,10 +769,10 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
 
                 {/* Bottom overlay: Message info & Size */}
                 <div className="relative z-10 p-1.5 space-y-0.5 text-left">
-                  <div className="flex items-center justify-between text-[10px] font-mono text-zinc-300">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-zinc-300">
                     <span className="font-semibold text-zinc-100">#{msg.id}</span>
                     {sizeStr && (
-                      <span className="bg-background/80 px-1.5 py-0.2 rounded text-[10px] text-primary border border-border">
+                      <span className="bg-background/80 px-1.5 py-0.2 rounded text-[11px] text-primary border border-border">
                         {sizeStr}
                       </span>
                     )}
@@ -826,11 +826,11 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
 
                 <div className="shrink-0 flex items-center gap-1.5 w-auto sm:w-40">
                   {msg.is_migrated || clonedMsgIds.has(msg.id) ? (
-                    <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-semibold bg-emerald-500/25 text-emerald-300 border border-emerald-500/35">
+                    <span className="px-1.5 py-0.2 rounded text-[11px] font-mono font-semibold bg-emerald-500/25 text-emerald-300 border border-emerald-500/35">
                       ✓ Clonado
                     </span>
                   ) : selectedTargetId ? (
-                    <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/35">
+                    <span className="px-1.5 py-0.2 rounded text-[11px] font-mono font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/35">
                       ★ Novedad
                     </span>
                   ) : null}
@@ -846,12 +846,12 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
                 </div>
 
                 {sizeStr && (
-                  <span className="text-[10px] font-mono text-primary shrink-0 bg-primary/10 px-1.5 py-0.5 rounded border border-primary/20 hidden xs:inline">
+                  <span className="text-[11px] font-mono text-primary shrink-0 bg-primary/10 px-1.5 py-0.5 rounded border border-primary/20 hidden xs:inline">
                     {sizeStr}
                   </span>
                 )}
 
-                <span className="text-[10px] font-mono text-muted-foreground shrink-0 hidden md:inline">
+                <span className="text-[11px] font-mono text-muted-foreground shrink-0 hidden md:inline">
                   {msg.date}
                 </span>
 
@@ -935,7 +935,7 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
                 </span>
                 {getTypeBadge(uiState.previewModalMsg.media_type)}
                 {previewIndex >= 0 && (
-                  <span className="text-[10px] sm:text-xs font-mono text-zinc-300 bg-white/10 px-2 sm:px-2.5 py-0.5 rounded-full border border-white/15 whitespace-nowrap shrink-0">
+                  <span className="text-[11px] sm:text-xs font-mono text-zinc-300 bg-white/10 px-2 sm:px-2.5 py-0.5 rounded-full border border-white/15 whitespace-nowrap shrink-0">
                     {previewIndex + 1} / {previewableMessages.length}
                   </span>
                 )}
@@ -993,7 +993,7 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
                 <div className="w-[1px] h-5 bg-white/20 mx-0.5 sm:mx-1 hidden sm:block" />
 
                 {/* Close Button */}
-                <Button
+                <Button aria-label="Cerrar visor (Esc)"
                   type="button"
                   variant="ghost"
                   size="icon"
@@ -1013,7 +1013,7 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
             >
               {/* Left Floating Chevron */}
               {hasPrevPreview && (
-                <Button
+                <Button aria-label="Elemento anterior (Flecha Izquierda ←)"
                   type="button"
                   variant="ghost"
                   size="icon"
@@ -1027,7 +1027,7 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
 
               {/* Right Floating Chevron */}
               {hasNextPreview && (
-                <Button
+                <Button aria-label="Siguiente elemento (Flecha Derecha →)"
                   type="button"
                   variant="ghost"
                   size="icon"
@@ -1076,21 +1076,21 @@ export const MessageSelector: React.FC<MessageSelectorProps> = ({
                 <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
                   <div className="flex items-center gap-2">
                     {uiState.previewModalMsg.date ? (
-                      <span className="text-zinc-400 font-mono text-[10px] sm:text-[11px]">
+                      <span className="text-zinc-400 font-mono text-[11px] sm:text-[11px]">
                         {uiState.previewModalMsg.date}
                       </span>
                     ) : (
-                      <span className="text-[10px] text-zinc-500 italic font-mono">
+                      <span className="text-[11px] text-zinc-500 italic font-mono">
                         Multimedia sin texto
                       </span>
                     )}
                     {uiState.previewModalMsg.file_size && (
-                      <span className="bg-white/5 border border-white/10 px-1.5 py-0.5 rounded text-[10px] font-mono">
+                      <span className="bg-white/5 border border-white/10 px-1.5 py-0.5 rounded text-[11px] font-mono">
                         {formatBytes(uiState.previewModalMsg.file_size)}
                       </span>
                     )}
                   </div>
-                  <span className="hidden sm:inline-block text-[10px] text-zinc-500 bg-white/5 px-2 py-0.5 rounded border border-white/10">
+                  <span className="hidden sm:inline-block text-[11px] text-zinc-500 bg-white/5 px-2 py-0.5 rounded border border-white/10">
                     ← → Navegar | Esc Salir
                   </span>
                 </div>

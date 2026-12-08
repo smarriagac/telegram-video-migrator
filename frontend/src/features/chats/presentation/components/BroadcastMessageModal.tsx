@@ -27,10 +27,14 @@ import {
 } from "@/shared/components/ui/dialog";
 import { Button } from "@/shared/components/ui/button";
 import { Badge } from "@/shared/components/ui/badge";
+import { TabBar } from "@/shared/components/TabBar";
+import { Input } from "@/shared/components/ui/input";
+import { Textarea } from "@/shared/components/ui/textarea";
 import { Switch } from "@/shared/components/ui/switch";
 import { ChatAvatar } from "@/shared/components/ui/chat-avatar";
 import { channelApi, ScheduledBroadcastCampaign } from "@/features/channels/infrastructure/channelApi";
 import { cn } from "@/shared/lib/utils";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/components/ui/select";
 
 export interface BroadcastTargetItem {
   id: number;
@@ -430,7 +434,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                   <DialogTitle className="text-sm font-semibold text-foreground truncate">
                     Difusión Multicanal
                   </DialogTitle>
-                  <Badge variant="outline" className="border-primary/30 text-primary bg-primary/10 text-[10px] font-mono shrink-0">
+                  <Badge variant="outline" className="border-primary/30 text-primary bg-primary/10 text-[11px] font-mono shrink-0">
                     {formState.selectedTargetIds.length} seleccionados
                   </Badge>
                 </div>
@@ -441,43 +445,25 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
             </div>
 
             {/* Tab Switcher */}
-            <div className="grid grid-cols-2 p-0.5 rounded-lg bg-secondary/80 border border-border w-full sm:w-auto shrink-0 text-center">
-              <button
-                type="button"
-                onClick={() => setFormState((s) => ({ ...s, activeTab: "compose" }))}
-                className={cn(
-                  "px-2.5 sm:px-3 py-1 rounded text-xs font-medium transition-all cursor-pointer text-center",
-                  formState.activeTab === "compose"
-                    ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <span className="hidden sm:inline">Redactar Difusión</span>
-                <span className="sm:hidden">Redactar</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setFormState((s) => ({ ...s, activeTab: "scheduled" }));
-                  loadCampaigns();
-                }}
-                className={cn(
-                  "px-2.5 sm:px-3 py-1 rounded text-xs font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center",
-                  formState.activeTab === "scheduled"
-                    ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <Calendar className="w-3 h-3 shrink-0" />
-                <span className="hidden sm:inline">Campañas Programadas</span>
-                <span className="sm:hidden">Programadas</span>
-                {asyncState.scheduledCampaigns.length > 0 && (
-                  <Badge variant="secondary" className="px-1 py-0 text-[9px] font-mono shrink-0">
-                    {asyncState.scheduledCampaigns.length}
-                  </Badge>
-                )}
-              </button>
-            </div>
+            <TabBar
+              tabs={[
+                { id: "compose", label: "Redactar Difusión", shortLabel: "Redactar" },
+                {
+                  id: "scheduled",
+                  icon: Calendar,
+                  label: "Campañas Programadas",
+                  shortLabel: "Programadas",
+                  badge: asyncState.scheduledCampaigns.length,
+                },
+              ]}
+              activeTab={formState.activeTab}
+              ariaLabel="Secciones de difusión"
+              tabClassName="flex-1 justify-center"
+              onChange={(tab) => {
+                setFormState((s) => ({ ...s, activeTab: tab }));
+                if (tab === "scheduled") loadCampaigns();
+              }}
+            />
           </div>
         </DialogHeader>
 
@@ -513,7 +499,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                         <span className="truncate">Canal #{d.target_id}</span>
                         <span
                           className={cn(
-                            "px-1.5 py-0.2 rounded text-[10px]",
+                            "px-1.5 py-0.2 rounded text-[11px]",
                             d.status === "success"
                               ? "bg-emerald-500/20 text-emerald-300"
                               : "bg-destructive/20 text-destructive"
@@ -536,7 +522,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                   <h4 className="font-semibold text-foreground text-xs">
                     Campañas Programadas y Recurrentes
                   </h4>
-                  <p className="text-[10px] text-muted-foreground">
+                  <p className="text-[11px] text-muted-foreground">
                     El servicio daemon MTProto procesará automáticamente estas difusiones en sus fechas e intervalos configurados.
                   </p>
                 </div>
@@ -589,7 +575,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                           <Badge
                             variant="outline"
                             className={cn(
-                              "text-[9px] font-mono px-1.5 py-0.2",
+                              "text-[11px] font-mono px-1.5 py-0.2",
                               c.status === "SCHEDULED" && "border-primary/40 bg-primary/10 text-primary",
                               c.status === "RUNNING" && "border-amber-500/40 bg-amber-500/10 text-amber-400 animate-pulse",
                               c.status === "COMPLETED" && "border-emerald-500/40 bg-emerald-500/10 text-emerald-400",
@@ -598,7 +584,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                           >
                             {c.status}
                           </Badge>
-                          <Badge variant="secondary" className="text-[9px] font-mono px-1.5 py-0.2 gap-1">
+                          <Badge variant="secondary" className="text-[11px] font-mono px-1.5 py-0.2 gap-1">
                             <Repeat className="w-2.5 h-2.5" />
                             {c.recurrence === "ONCE"
                               ? "Una sola vez"
@@ -616,7 +602,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                           {c.text || "(Solo multimedia)"}
                         </p>
 
-                        <div className="flex items-center gap-3 text-[10px] text-muted-foreground font-mono flex-wrap">
+                        <div className="flex items-center gap-3 text-[11px] text-muted-foreground font-mono flex-wrap">
                           <span>Destinos: <strong>{c.target_ids.length} canales</strong></span>
                           <span>Próximo: <strong>{new Date(c.scheduled_at).toLocaleString()}</strong></span>
                           <span>Ejecuciones: <strong>{c.run_count}</strong></span>
@@ -663,7 +649,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                         setFormState((s) => ({ ...s, filterOnlyOwn: !s.filterOnlyOwn }))
                       }
                       className={cn(
-                        "h-6 text-[10px] px-2 font-mono rounded cursor-pointer",
+                        "h-6 text-[11px] px-2 font-mono rounded cursor-pointer",
                         formState.filterOnlyOwn
                           ? "bg-amber-500/15 text-amber-400 border border-amber-500/30"
                           : "text-muted-foreground hover:text-foreground"
@@ -677,7 +663,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                       variant="ghost"
                       size="sm"
                       onClick={selectAll}
-                      className="h-6 text-[10px] px-2 text-primary hover:bg-primary/10 font-mono cursor-pointer"
+                      className="h-6 text-[11px] px-2 text-primary hover:bg-primary/10 font-mono cursor-pointer"
                     >
                       Todos
                     </Button>
@@ -686,7 +672,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                       variant="ghost"
                       size="sm"
                       onClick={deselectAll}
-                      className="h-6 text-[10px] px-2 text-muted-foreground hover:text-foreground font-mono cursor-pointer"
+                      className="h-6 text-[11px] px-2 text-muted-foreground hover:text-foreground font-mono cursor-pointer"
                     >
                       Ninguno
                     </Button>
@@ -696,7 +682,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                 {/* Target Search Input */}
                 <div className="relative">
                   <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                  <input
+                  <Input
                     type="text"
                     placeholder="Filtrar canales por nombre o usuario..."
                     value={formState.searchQuery}
@@ -742,7 +728,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                               <span className="font-semibold text-foreground text-xs truncate block">
                                 {target.title}
                               </span>
-                              <span className="text-[10px] text-muted-foreground font-mono truncate block">
+                              <span className="text-[11px] text-muted-foreground font-mono truncate block">
                                 {target.username ? `@${target.username}` : target.status_text || `#${target.id}`}
                               </span>
                             </div>
@@ -752,7 +738,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                             {target.is_creator && (
                               <Badge
                                 variant="outline"
-                                className="text-[8px] font-mono px-1 py-0 border-amber-500/35 text-amber-400 bg-amber-500/10"
+                                className="text-[11px] font-mono px-1 py-0 border-amber-500/35 text-amber-400 bg-amber-500/10"
                               >
                                 <Crown className="w-2 h-2 mr-0.5" />
                                 Propio
@@ -761,7 +747,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                             {!target.is_creator && target.is_admin && (
                               <Badge
                                 variant="outline"
-                                className="text-[8px] font-mono px-1 py-0 border-primary/35 text-primary bg-primary/10"
+                                className="text-[11px] font-mono px-1 py-0 border-primary/35 text-primary bg-primary/10"
                               >
                                 Admin
                               </Badge>
@@ -781,28 +767,28 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                     <Sparkles className="w-3.5 h-3.5 text-primary" />
                     2. Contenido del Mensaje
                   </span>
-                  <span className="text-[10px] text-muted-foreground font-mono">
+                  <span className="text-[11px] text-muted-foreground font-mono">
                     {formState.text.length} / {formState.files.length > 0 ? "1024 (caption)" : "4096"} chars
                   </span>
                 </div>
 
                 {/* Hashtag Presets */}
                 <div className="flex items-center gap-1 flex-wrap">
-                  <span className="text-[10px] text-muted-foreground font-mono mr-1">Insertar:</span>
+                  <span className="text-[11px] text-muted-foreground font-mono mr-1">Insertar:</span>
                   {PRESET_HASHTAGS.map((tag) => (
-                    <button
+                    <Button variant="outline" size="sm"
                       key={tag}
                       type="button"
                       onClick={() => addHashtag(tag)}
-                      className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-all cursor-pointer"
+                      className="h-auto px-2 py-0.5 rounded-full text-[11px] font-mono bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-all cursor-pointer"
                     >
                       {tag}
-                    </button>
+                    </Button>
                   ))}
                 </div>
 
                 {/* Message Textarea */}
-                <textarea
+                <Textarea
                   rows={4}
                   placeholder="Escribí aquí el mensaje con texto, emojis, enlaces t.me/... y #etiquetas (la imagen o video es opcional)..."
                   value={formState.text}
@@ -853,16 +839,16 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                             <img src={p.url} alt={p.file.name} className="w-full h-full object-cover" />
                           )}
                           <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1">
-                            <button
+                            <Button variant="destructive" size="icon" aria-label="Eliminar archivo"
                               type="button"
                               onClick={() => removeFile(idx)}
-                              className="p-1 rounded bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-colors cursor-pointer"
+                              className="h-auto w-auto p-1 rounded bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-colors cursor-pointer"
                               title="Eliminar archivo"
                             >
-                              <Trash2 className="w-3 h-3" />
-                            </button>
+                              <Trash2 aria-hidden="true" className="w-3 h-3" />
+                            </Button>
                           </div>
-                          <span className="absolute bottom-1 left-1 px-1 py-0.2 rounded bg-black/70 text-[9px] font-mono text-white truncate max-w-[90%]">
+                          <span className="absolute bottom-1 left-1 px-1 py-0.2 rounded bg-black/70 text-[11px] font-mono text-white truncate max-w-[90%]">
                             {p.file.name}
                           </span>
                         </div>
@@ -871,7 +857,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                   )}
 
                   {formState.files.length > 1 && (
-                    <p className="text-[10px] text-primary font-mono">
+                    <p className="text-[11px] text-primary font-mono">
                       ✨ Los {formState.files.length} archivos se publicarán agrupados como un <strong>Álbum de Telegram</strong> con el mensaje como descripción común.
                     </p>
                   )}
@@ -885,7 +871,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                       4. Programación y Recurrencia
                     </span>
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] text-muted-foreground font-mono">
+                      <span className="text-[11px] text-muted-foreground font-mono">
                         {formState.isScheduled ? "Programado" : "Inmediato"}
                       </span>
                       <Switch
@@ -901,10 +887,10 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                     <div className="space-y-2.5 p-3 rounded-md bg-secondary/40 border border-border/60">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div>
-                          <label className="text-[10px] text-muted-foreground font-mono block mb-1">
+                          <label className="text-[11px] text-muted-foreground font-mono block mb-1">
                             Fecha y Hora de Inicio
                           </label>
-                          <input
+                          <Input
                             type="datetime-local"
                             value={formState.scheduledAt}
                             onChange={(e) =>
@@ -915,33 +901,37 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                         </div>
 
                         <div>
-                          <label className="text-[10px] text-muted-foreground font-mono block mb-1">
+                          <label className="text-[11px] text-muted-foreground font-mono block mb-1">
                             Frecuencia de Repetición
                           </label>
-                          <select
+                          <Select
                             value={formState.recurrence}
-                            onChange={(e) =>
+                            onValueChange={(value) =>
                               setFormState((s) => ({
                                 ...s,
-                                recurrence: e.target.value as any,
+                                recurrence: value as any,
                               }))
                             }
-                            className="w-full bg-secondary/70 border border-border rounded p-1.5 text-xs text-foreground font-mono"
                           >
-                            <option value="ONCE">Una sola vez (Sin repetición)</option>
-                            <option value="EVERY_6_HOURS">Cada 6 horas</option>
-                            <option value="EVERY_12_HOURS">Cada 12 horas</option>
-                            <option value="DAILY">Diario (Misma hora)</option>
-                            <option value="WEEKLY">Semanal</option>
-                          </select>
+                            <SelectTrigger aria-label="Frecuencia de repetición" className="h-8 font-mono">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="ONCE">Una sola vez (Sin repetición)</SelectItem>
+                              <SelectItem value="EVERY_6_HOURS">Cada 6 horas</SelectItem>
+                              <SelectItem value="EVERY_12_HOURS">Cada 12 horas</SelectItem>
+                              <SelectItem value="DAILY">Diario (Misma hora)</SelectItem>
+                              <SelectItem value="WEEKLY">Semanal</SelectItem>
+                            </SelectContent>
+                          </Select>
                         </div>
                       </div>
 
                       <div>
-                        <label className="text-[10px] text-muted-foreground font-mono block mb-1">
+                        <label className="text-[11px] text-muted-foreground font-mono block mb-1">
                           Nombre de la Campaña (Opcional)
                         </label>
-                        <input
+                        <Input
                           type="text"
                           placeholder="Ej: Anuncio Diario Canal VIP"
                           value={formState.campaignName}
@@ -957,7 +947,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
               </div>
 
               {/* Rate Limit Pacing Notice */}
-              <div className="p-2 rounded-lg bg-secondary/40 border border-border flex items-center gap-2 text-muted-foreground font-mono text-[10px]">
+              <div className="p-2 rounded-lg bg-secondary/40 border border-border flex items-center gap-2 text-muted-foreground font-mono text-[11px]">
                 <Clock className="w-3.5 h-3.5 text-primary shrink-0" />
                 <span>Pacing anti-flood activo: 1 seg entre canales para proteger tu cuenta de Telegram.</span>
               </div>
@@ -970,12 +960,12 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                   <Eye className="w-3.5 h-3.5 text-primary" />
                   Simulador de Telegram en Vivo
                 </span>
-                <span className="text-[10px] text-emerald-400 font-mono">● En tiempo real</span>
+                <span className="text-[11px] text-emerald-400 font-mono">● En tiempo real</span>
               </div>
 
               {/* Telegram Simulated Chat Canvas */}
               <div className="p-3 sm:p-4 rounded-xl bg-[#0e1621] border border-border/80 shadow-inner flex flex-col justify-start min-h-[260px] sm:min-h-[380px] max-h-[500px] overflow-y-auto w-full min-w-0">
-                <div className="text-[9px] font-mono text-center text-muted-foreground mb-2">
+                <div className="text-[11px] font-mono text-center text-muted-foreground mb-2">
                   Hoy, {new Date().toLocaleDateString([], { month: "short", day: "numeric" })}
                 </div>
 
@@ -991,7 +981,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                         className="w-6 h-6 rounded-md"
                       />
                     ) : (
-                      <div className="w-6 h-6 rounded-md bg-primary/20 text-primary flex items-center justify-center font-bold text-[10px]">
+                      <div className="w-6 h-6 rounded-md bg-primary/20 text-primary flex items-center justify-center font-bold text-[11px]">
                         T
                       </div>
                     )}
@@ -999,11 +989,11 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                       <span className="text-xs font-bold text-white truncate block">
                         {firstTarget?.title || "Canal de Telegram"}
                       </span>
-                      <span className="text-[9px] text-cyan-400 font-mono">
+                      <span className="text-[11px] text-cyan-400 font-mono">
                         {firstTarget?.type === "channel" ? "Canal" : "Grupo"}
                       </span>
                     </div>
-                    <span className="text-[10px] text-zinc-400 font-mono shrink-0">
+                    <span className="text-[11px] text-zinc-400 font-mono shrink-0">
                       {new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                     </span>
                   </div>
@@ -1025,7 +1015,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                         />
                       )}
                       {formState.filePreviews.length > 1 && (
-                        <div className="absolute top-2 right-2 bg-black/80 backdrop-blur-md px-2 py-0.5 rounded-full text-[10px] font-mono text-white border border-white/20">
+                        <div className="absolute top-2 right-2 bg-black/80 backdrop-blur-md px-2 py-0.5 rounded-full text-[11px] font-mono text-white border border-white/20">
                           1 de {formState.filePreviews.length} (Álbum)
                         </div>
                       )}
@@ -1046,7 +1036,7 @@ export const BroadcastMessageModal: React.FC<BroadcastMessageModalProps> = ({
                   </div>
 
                   {/* Telegram Message Footer Receipt */}
-                  <div className="flex items-center justify-end gap-1 pt-1 text-[10px] text-zinc-400 font-mono">
+                  <div className="flex items-center justify-end gap-1 pt-1 text-[11px] text-zinc-400 font-mono">
                     <span>{new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
                     <span className="text-primary font-bold">✓✓</span>
                   </div>

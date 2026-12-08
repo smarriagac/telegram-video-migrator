@@ -71,7 +71,7 @@ export const ProgressBar: React.FC = () => {
     >
       <div className="flex items-center justify-between">
         <div>
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-mono">Progreso de Clonación</span>
+          <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-mono">Progreso de Clonación</span>
           <h4 className="text-base font-bold text-foreground tracking-tight flex items-center gap-2 mt-0.5">
             {percentage}% <span className="text-[11px] font-normal text-muted-foreground font-mono">({processed} de {total} elementos)</span>
           </h4>

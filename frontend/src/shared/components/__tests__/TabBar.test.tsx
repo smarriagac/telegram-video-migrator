@@ -27,4 +27,19 @@ describe("TabBar", () => {
     render(<TabBar tabs={TABS} activeTab="a" onChange={vi.fn()} ariaLabel="Sections" tabClassName="flex-1" />);
     screen.getAllByRole("tab").forEach((t) => expect(t).toHaveClass("flex-1"));
   });
+
+  it("renders a count badge only when badge is positive", () => {
+    const tabs = [
+      { id: "a", label: "Alpha", badge: 3 },
+      { id: "b", label: "Beta", badge: 0 },
+    ] as const;
+    render(<TabBar tabs={tabs} activeTab="a" onChange={vi.fn()} ariaLabel="Sections" />);
+    expect(screen.getByText("3")).toBeInTheDocument();
+    expect(screen.queryByText("0")).not.toBeInTheDocument();
+  });
+
+  it("supports tabs without an icon", () => {
+    render(<TabBar tabs={[{ id: "a", label: "Plain" }]} activeTab="a" onChange={vi.fn()} ariaLabel="Sections" />);
+    expect(screen.getByRole("tab", { name: "Plain" })).toBeInTheDocument();
+  });
 });

@@ -4,6 +4,7 @@ import { Lock, Mail, Loader2, AlertCircle, ShieldCheck } from "lucide-react";
 import { useAuthStore } from "../application/useAuthStore";
 import { Button } from "@/shared/components/ui/button";
 import { BrandLogo } from "@/shared/components/BrandLogo";
+import { Input } from "@/shared/components/ui/input";
 
 export const LoginView: React.FC = () => {
   // STRICT ARCHITECTURAL CONSTRAINT: At most 2 useState hooks
@@ -52,7 +53,7 @@ export const LoginView: React.FC = () => {
             <label className="text-xs font-medium text-foreground block">Correo Electrónico</label>
             <div className="relative">
               <Mail className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
+              <Input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -67,7 +68,7 @@ export const LoginView: React.FC = () => {
             <label className="text-xs font-medium text-foreground block">Contraseña</label>
             <div className="relative">
               <Lock className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
+              <Input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}

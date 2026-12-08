@@ -147,11 +147,11 @@ export const ChatProfileModal: React.FC<ChatProfileModalProps> = ({
               className="w-20 h-20 rounded-2xl shadow-xl ring-2 ring-border"
             />
             {canEditPhoto && (
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uiState.isUploadingPhoto}
-                className="absolute inset-0 bg-black/60 rounded-2xl opacity-0 group-hover/avatar:opacity-100 flex flex-col items-center justify-center text-white text-[10px] font-medium transition-all backdrop-blur-[2px] cursor-pointer"
+                className="h-auto hover:bg-transparent absolute inset-0 bg-black/60 rounded-2xl opacity-0 group-hover/avatar:opacity-100 flex flex-col items-center justify-center text-white text-[11px] font-medium transition-all backdrop-blur-[2px] cursor-pointer"
                 title="Cambiar foto del canal/chat"
               >
                 {uiState.isUploadingPhoto ? (
@@ -162,19 +162,19 @@ export const ChatProfileModal: React.FC<ChatProfileModalProps> = ({
                     <span>Cambiar</span>
                   </>
                 )}
-              </button>
+              </Button>
             )}
           </div>
 
           <DialogTitle className="text-base font-bold text-foreground flex items-center justify-center gap-1.5 flex-wrap">
             <span>{chat.title}</span>
             {chat.is_creator && (
-              <Badge variant="outline" className="text-[9px] bg-amber-500/10 text-amber-400 border-amber-500/30">
+              <Badge variant="outline" className="text-[11px] bg-amber-500/10 text-amber-400 border-amber-500/30">
                 PROPIETARIO
               </Badge>
             )}
             {chat.is_admin && !chat.is_creator && (
-              <Badge variant="outline" className="text-[9px] bg-primary/10 text-primary border-primary/30">
+              <Badge variant="outline" className="text-[11px] bg-primary/10 text-primary border-primary/30">
                 ADMIN
               </Badge>
             )}
@@ -220,7 +220,7 @@ export const ChatProfileModal: React.FC<ChatProfileModalProps> = ({
                 )}
                 <span>Tipo:</span>
               </span>
-              <Badge variant="outline" className="text-[10px] uppercase font-mono">
+              <Badge variant="outline" className="text-[11px] uppercase font-mono">
                 {chat.type}
               </Badge>
             </div>
@@ -245,10 +245,10 @@ export const ChatProfileModal: React.FC<ChatProfileModalProps> = ({
                   <span className="font-mono text-[11px] text-foreground">
                     @{chat.username}
                   </span>
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     onClick={() => copyToClipboard(`https://t.me/${chat.username}`, "username")}
-                    className="p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    className="h-auto hover:bg-transparent p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                     title="Copiar enlace público"
                   >
                     {uiState.copiedField === "username" ? (
@@ -256,7 +256,7 @@ export const ChatProfileModal: React.FC<ChatProfileModalProps> = ({
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}
@@ -272,10 +272,10 @@ export const ChatProfileModal: React.FC<ChatProfileModalProps> = ({
                   <span className="font-mono text-[11px] text-primary max-w-[130px] truncate">
                     {info.invite_link}
                   </span>
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     onClick={() => copyToClipboard(info.invite_link!, "invite")}
-                    className="p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    className="h-auto hover:bg-transparent p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                     title="Copiar enlace de invitación"
                   >
                     {uiState.copiedField === "invite" ? (
@@ -283,7 +283,7 @@ export const ChatProfileModal: React.FC<ChatProfileModalProps> = ({
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}
@@ -298,10 +298,10 @@ export const ChatProfileModal: React.FC<ChatProfileModalProps> = ({
                 <span className="font-mono text-[11px] text-muted-foreground">
                   {chat.id}
                 </span>
-                <button
+                <Button variant="ghost"
                   type="button"
                   onClick={() => copyToClipboard(String(chat.id), "id")}
-                  className="p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  className="h-auto hover:bg-transparent p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                   title="Copiar Chat ID"
                 >
                   {uiState.copiedField === "id" ? (
@@ -309,7 +309,7 @@ export const ChatProfileModal: React.FC<ChatProfileModalProps> = ({
                   ) : (
                     <Copy className="w-3.5 h-3.5" />
                   )}
-                </button>
+                </Button>
               </div>
             </div>
           </div>

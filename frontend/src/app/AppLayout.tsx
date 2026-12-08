@@ -118,7 +118,7 @@ export const AppLayout: React.FC = () => {
                   </div>
                   <div className="grid flex-1 text-left text-xs leading-tight min-w-0 group-data-[collapsible=icon]:hidden">
                     <span className="truncate font-semibold text-foreground">Telegram Hub</span>
-                    <span className="truncate text-[10px] text-muted-foreground font-mono">
+                    <span className="truncate text-[11px] text-muted-foreground font-mono">
                       Enterprise Suite
                     </span>
                   </div>
@@ -132,7 +132,7 @@ export const AppLayout: React.FC = () => {
           <SidebarContent className="px-2 py-3 space-y-3 group-data-[collapsible=icon]:px-1 group-data-[collapsible=icon]:py-2 group-data-[collapsible=icon]:space-y-1">
             {/* Group 1: Canales & Audiencia */}
             <SidebarGroup className="group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:py-1">
-              <SidebarGroupLabel className="text-[10px] font-mono tracking-wider uppercase text-muted-foreground group-data-[collapsible=icon]:hidden">
+              <SidebarGroupLabel className="text-[11px] font-mono tracking-wider uppercase text-muted-foreground group-data-[collapsible=icon]:hidden">
                 Canales & Audiencia
               </SidebarGroupLabel>
               <SidebarGroupContent>
@@ -184,7 +184,7 @@ export const AppLayout: React.FC = () => {
 
             {/* Group 2: Clonación & Pipeline (Nested sub-menu with vertical tree line) */}
             <SidebarGroup className="group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:py-1">
-              <SidebarGroupLabel className="text-[10px] font-mono tracking-wider uppercase text-muted-foreground group-data-[collapsible=icon]:hidden">
+              <SidebarGroupLabel className="text-[11px] font-mono tracking-wider uppercase text-muted-foreground group-data-[collapsible=icon]:hidden">
                 Clonación & Pipeline
               </SidebarGroupLabel>
               <SidebarGroupContent>
@@ -264,7 +264,7 @@ export const AppLayout: React.FC = () => {
 
             {/* Group 3: Plataforma & Control */}
             <SidebarGroup className="group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:py-1">
-              <SidebarGroupLabel className="text-[10px] font-mono tracking-wider uppercase text-muted-foreground group-data-[collapsible=icon]:hidden">
+              <SidebarGroupLabel className="text-[11px] font-mono tracking-wider uppercase text-muted-foreground group-data-[collapsible=icon]:hidden">
                 Plataforma & Control
               </SidebarGroupLabel>
               <SidebarGroupContent>
@@ -377,7 +377,7 @@ export const AppLayout: React.FC = () => {
                   </span>
                   <span
                     className={cn(
-                      "text-[9px] font-mono px-1 py-0.2 rounded border font-semibold inline-block mt-0.5",
+                      "text-[11px] font-mono px-1 py-0.2 rounded border font-semibold inline-block mt-0.5",
                       getRoleBadgeColor(user?.role)
                     )}
                   >
@@ -387,10 +387,10 @@ export const AppLayout: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-1 shrink-0 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-1">
-                <button
+                <Button variant="ghost"
                   type="button"
                   onClick={toggleTheme}
-                  className="p-1.5 rounded-md hover:bg-sidebar-accent text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  className="h-auto hover:bg-transparent p-1.5 rounded-md hover:bg-sidebar-accent text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                   title={theme === "dark" ? "Cambiar a Modo Claro" : "Cambiar a Modo Oscuro"}
                   aria-label="Toggle theme"
                 >
@@ -399,16 +399,16 @@ export const AppLayout: React.FC = () => {
                   ) : (
                     <Moon className="w-3.5 h-3.5 text-primary" />
                   )}
-                </button>
-                <button
+                </Button>
+                <Button variant="ghost"
                   type="button"
                   onClick={handleLogout}
-                  className="p-1.5 rounded-md hover:bg-rose-500/10 hover:text-rose-400 text-muted-foreground transition-colors cursor-pointer group-data-[collapsible=icon]:hidden"
+                  className="h-auto hover:bg-transparent p-1.5 rounded-md hover:bg-rose-500/10 hover:text-rose-400 text-muted-foreground transition-colors cursor-pointer group-data-[collapsible=icon]:hidden"
                   title="Cerrar sesión"
                   aria-label="Cerrar sesión"
                 >
                   <LogOut className="w-3.5 h-3.5" />
-                </button>
+                </Button>
               </div>
             </div>
           </SidebarFooter>
@@ -451,10 +451,10 @@ export const AppLayout: React.FC = () => {
                 </Button>
               )}
               <NotificationBell />
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={toggleTheme}
-                className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors md:hidden cursor-pointer"
+                className="h-auto hover:bg-transparent p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors md:hidden cursor-pointer"
                 title="Cambiar tema"
               >
                 {theme === "dark" ? (
@@ -462,7 +462,7 @@ export const AppLayout: React.FC = () => {
                 ) : (
                   <Moon className="w-3.5 h-3.5 text-primary" />
                 )}
-              </button>
+              </Button>
             </div>
           </header>
 

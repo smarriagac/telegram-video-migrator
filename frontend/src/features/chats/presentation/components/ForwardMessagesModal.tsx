@@ -75,7 +75,7 @@ export const ForwardMessagesModal: React.FC<ForwardMessagesModalProps> = ({
             <div>
               <DialogTitle className="text-sm font-bold text-foreground flex items-center gap-2">
                 Reenviar Mensajes
-                <Badge variant="outline" className="text-[10px] text-primary border-primary/30 font-mono">
+                <Badge variant="outline" className="text-[11px] text-primary border-primary/30 font-mono">
                   {messageIds.length} {messageIds.length === 1 ? "mensaje" : "mensajes"}
                 </Badge>
               </DialogTitle>

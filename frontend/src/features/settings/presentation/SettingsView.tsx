@@ -338,12 +338,12 @@ export const SettingsView: React.FC = () => {
                 </span>
                 <div>
                   <h2 className="text-xs font-bold text-foreground">Vincular Nueva Cuenta</h2>
-                  <span className="text-[10px] text-muted-foreground font-mono">
+                  <span className="text-[11px] text-muted-foreground font-mono">
                     Cifrado AES-256 en PostgreSQL 18
                   </span>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono bg-primary/10 text-primary border border-primary/20 font-semibold">
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono bg-primary/10 text-primary border border-primary/20 font-semibold">
                 <Lock className="w-3 h-3" /> At-Rest
               </span>
             </div>
@@ -428,11 +428,11 @@ export const SettingsView: React.FC = () => {
             <div className="flex items-center justify-between pb-2.5 border-b border-border">
               <div>
                 <h2 className="text-xs font-bold text-foreground">Cuentas Registradas</h2>
-                <span className="text-[10px] text-muted-foreground font-mono">
+                <span className="text-[11px] text-muted-foreground font-mono">
                   Identidades MTProto configuradas en el clúster
                 </span>
               </div>
-              <span className="text-[10px] font-mono text-muted-foreground">
+              <span className="text-[11px] font-mono text-muted-foreground">
                 Total: <strong className="text-foreground">{accounts.length}</strong>
               </span>
             </div>
@@ -456,7 +456,7 @@ export const SettingsView: React.FC = () => {
                     {accounts.map((acc) => (
                       <TableRow key={acc.id} className="border-b border-border hover:bg-muted/50">
                         <TableCell className="font-semibold text-foreground text-xs">{acc.name}</TableCell>
-                        <TableCell className="text-[10px] text-muted-foreground font-mono">
+                        <TableCell className="text-[11px] text-muted-foreground font-mono">
                           API ID: {acc.api_id_masked} · Hash: {acc.api_hash_masked}
                         </TableCell>
                         <TableCell>
@@ -502,7 +502,7 @@ export const SettingsView: React.FC = () => {
               </span>
               <div>
                 <h2 className="text-xs font-bold text-foreground">Dar de Alta Nuevo Usuario</h2>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-[11px] text-muted-foreground">
                   Crea accesos individuales y asigna roles
                 </span>
               </div>
@@ -566,7 +566,7 @@ export const SettingsView: React.FC = () => {
                 </span>
                 <h2 className="text-xs font-bold text-foreground">Usuarios del Sistema</h2>
               </div>
-              <span className="text-[10px] font-mono text-muted-foreground">
+              <span className="text-[11px] font-mono text-muted-foreground">
                 Total: <strong className="text-foreground">{usersList.length}</strong>
               </span>
             </div>
@@ -598,12 +598,12 @@ export const SettingsView: React.FC = () => {
                             <div className="flex items-center gap-1.5">
                               <span className="font-semibold text-foreground text-xs truncate">{u.email}</span>
                               {u.id === user?.id && (
-                                <Badge variant="outline" size="sm" className="text-[9px] text-primary bg-primary/10 border-primary/30">
+                                <Badge variant="outline" size="sm" className="text-[11px] text-primary bg-primary/10 border-primary/30">
                                   Tú
                                 </Badge>
                               )}
                             </div>
-                            <span className="text-[10px] text-muted-foreground font-mono block">ID: #{u.id}</span>
+                            <span className="text-[11px] text-muted-foreground font-mono block">ID: #{u.id}</span>
                           </div>
                         </div>
                       </TableCell>
@@ -617,7 +617,7 @@ export const SettingsView: React.FC = () => {
                           >
                             <SelectTrigger
                               className={cn(
-                                "h-7 px-2 text-[10px] font-mono font-bold rounded-md border shadow-sm transition-colors",
+                                "h-7 px-2 text-[11px] font-mono font-bold rounded-md border shadow-sm transition-colors",
                                 getRoleBadgeStyle(u.role)
                               )}
                             >
@@ -635,7 +635,7 @@ export const SettingsView: React.FC = () => {
                       <TableCell>
                         <Badge
                           variant={u.is_active ? "admin" : "destructive"}
-                          className="text-[9px]"
+                          className="text-[11px]"
                         >
                           {u.is_active ? "Activo" : "Suspendido"}
                         </Badge>
@@ -649,7 +649,7 @@ export const SettingsView: React.FC = () => {
                             variant="outline"
                             size="sm"
                             className={cn(
-                              "h-7 px-2.5 rounded-md text-[10px] font-mono font-semibold transition-colors gap-1.5",
+                              "h-7 px-2.5 rounded-md text-[11px] font-mono font-semibold transition-colors gap-1.5",
                               u.is_active
                                 ? "border-border text-muted-foreground hover:border-rose-500/30 hover:bg-rose-500/10 hover:text-rose-500"
                                 : "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20"
@@ -675,6 +675,7 @@ export const SettingsView: React.FC = () => {
                             size="sm"
                             className="h-7 w-7 p-0 text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 transition-colors"
                             title={u.id === user?.id ? "No puedes eliminar tu propia cuenta" : "Eliminar usuario"}
+                            aria-label={`Eliminar usuario ${u.email}`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </Button>
@@ -719,7 +720,7 @@ export const SettingsView: React.FC = () => {
                   onChange={(e) => setLocalState((prev) => ({ ...prev, alertRecipient: e.target.value }))}
                   className="w-full bg-secondary/60 border border-border rounded-md px-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-cyan-400 font-mono"
                 />
-                <p className="text-[10px] text-muted-foreground">
+                <p className="text-[11px] text-muted-foreground">
                   La cuenta MTProto enviará un mensaje privado con el detalle del incidente a este destinatario.
                 </p>
               </div>
@@ -735,7 +736,7 @@ export const SettingsView: React.FC = () => {
                   onChange={(e) => setLocalState((prev) => ({ ...prev, alertChannelId: e.target.value }))}
                   className="w-full bg-secondary/60 border border-border rounded-md px-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-cyan-400 font-mono"
                 />
-                <p className="text-[10px] text-muted-foreground">
+                <p className="text-[11px] text-muted-foreground">
                   Si tenés un canal privado para el equipo de operaciones, agregá el ID con prefijo -100.
                 </p>
               </div>
