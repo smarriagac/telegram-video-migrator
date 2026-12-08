@@ -106,8 +106,11 @@ class TelethonAdapter(TelegramGatewayPort):
                     )
                 )
 
+            # `get_dialogs` yields the most recent chats first: truncate BEFORE sorting so the cut drops
+            # the oldest chats. Truncating the alphabetically sorted list dropped recently added groups.
+            channels = channels[:limit]
             channels.sort(key=lambda c: (not c.can_post, c.title.lower()))
-            return channels[:limit]
+            return channels
         except FloodWaitError as e:
             raise FloodWaitDomainException(seconds=e.seconds) from e
         except Exception as e:
