@@ -41,3 +41,8 @@ Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-
 - L17: T5e done (RED->GREEN). 147 tests, tsc clean. ChatsView 3336 -> 1855 lines overall. Remaining raw in ChatsView: toolbar, header actions, banners, scroll-to-bottom.
 - L18: Migrated the last 14 raw buttons in ChatsView (account tabs aria-pressed, header menu items, banners, scroll-to-bottom; icon-only ones labelled from their titles). 147 tests, tsc clean. No new test: mechanical swap with no extractable unit; covered by tsc and existing suites (exception recorded). Raw elements outside ui/ now 7, all native file/radio inputs kept on purpose. S2 complete.
 - L19: T5f done. 179 tests, tsc clean. Smoke tests guard wiring and reset-on-unmount. Not verified visually.
+
+## Feature: Telegram text formatting in broadcasts (branch feat/broadcast-telegram-formatting, off the chain tip)
+- S6: "este mensaje que sea tipo md como acepta telegram que se pueda colocar titulos resaltos, hipervinculos etc ?" (broadcast editor)
+- [x] T7 (S6): telegramMarkdown util (applyFormat toggle, parse, visibleLength), FormatToolbar, TelegramFormattedText (unsafe link schemes blocked), wired into BroadcastMessageModal (toolbar, live simulator, visible-char counter). Backend untouched: Telethon default parse_mode already parses **bold** __italic__ ~~strike~~ `code` [text](url) (verified in container, telethon 1.46). Telegram has no headings: "Título" = bold. Spoilers/quotes not supported by this parser (out of scope).
+- L20: 36 new tests (17 util, 10 components, 6 modal integration, plus earlier). Not verified visually.
