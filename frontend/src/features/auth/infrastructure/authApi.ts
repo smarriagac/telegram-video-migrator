@@ -1,4 +1,32 @@
 import { AuthResponse, Role, TelegramAccountInfo, User } from "../domain/types";
+import { PhoneLoginChallenge, PhoneLoginStatus, TelegramLoginError } from "../domain/telegramLogin";
+
+/** FastAPI `detail` can be a string or a structured `{code, message}` object. */
+function detailMessage(detail: unknown, fallback: string): string {
+  if (typeof detail === "string" && detail) return detail;
+  if (detail && typeof detail === "object" && typeof (detail as { message?: unknown }).message === "string") {
+    return (detail as { message: string }).message;
+  }
+  return fallback;
+}
+
+async function loginError(res: Response): Promise<TelegramLoginError> {
+  const body = await res.json().catch(() => ({}));
+  const detail = body?.detail;
+  if (detail && typeof detail === "object") {
+    return new TelegramLoginError(detailMessage(detail, "No se pudo completar el inicio de sesión."), detail.code, {
+      attemptsLeft: detail.attempts_left,
+      retryAfter: detail.retry_after,
+    });
+  }
+  return new TelegramLoginError(detailMessage(detail, "No se pudo completar el inicio de sesión. Reintentá."));
+}
+
+const jsonAuth = (token: string) => ({
+  "Content-Type": "application/json",
+  Authorization: `Bearer ${token}`,
+});
+
 
 export const authApi = {
   async login(email: string, password: string): Promise<AuthResponse> {
@@ -95,6 +123,7 @@ export const authApi = {
       api_id: string;
       api_hash: string;
       session_string?: string;
+      login_id?: string;
     }
   ): Promise<TelegramAccountInfo> {
     const res = await fetch("/api/settings/credentials", {
@@ -108,9 +137,53 @@ export const authApi = {
 
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
-      throw new Error(err.detail || "Error al guardar las credenciales.");
+      throw new Error(detailMessage(err.detail, "Error al guardar las credenciales."));
     }
     return res.json();
+  },
+
+  async startTelegramLogin(
+    token: string,
+    payload: { api_id: string; api_hash: string; phone: string }
+  ): Promise<PhoneLoginChallenge> {
+    const res = await fetch("/api/settings/credentials/login/start", {
+      method: "POST",
+      headers: jsonAuth(token),
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw await loginError(res);
+    return res.json();
+  },
+
+  async submitTelegramLoginCode(token: string, loginId: string, code: string): Promise<{ status: PhoneLoginStatus }> {
+    const res = await fetch("/api/settings/credentials/login/code", {
+      method: "POST",
+      headers: jsonAuth(token),
+      body: JSON.stringify({ login_id: loginId, code }),
+    });
+    if (!res.ok) throw await loginError(res);
+    return res.json();
+  },
+
+  async submitTelegramLoginPassword(
+    token: string,
+    loginId: string,
+    password: string
+  ): Promise<{ status: PhoneLoginStatus }> {
+    const res = await fetch("/api/settings/credentials/login/password", {
+      method: "POST",
+      headers: jsonAuth(token),
+      body: JSON.stringify({ login_id: loginId, password }),
+    });
+    if (!res.ok) throw await loginError(res);
+    return res.json();
+  },
+
+  async cancelTelegramLogin(token: string, loginId: string): Promise<void> {
+    await fetch(`/api/settings/credentials/login/${encodeURIComponent(loginId)}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    });
   },
 
   async listTelegramAccounts(token: string): Promise<TelegramAccountInfo[]> {

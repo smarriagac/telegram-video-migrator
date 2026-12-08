@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { validateApiId, validateApiHash, buildSessionSnippet, maskSecret } from "../accountWizard";
+import { validateApiId, validateApiHash, validatePhone, normalizePhone, buildSessionSnippet, maskSecret } from "../accountWizard";
 
 describe("validateApiId", () => {
   it("accepts digits only", () => {
@@ -56,5 +56,23 @@ describe("maskSecret", () => {
   });
   it("returns an empty string for empty input", () => {
     expect(maskSecret("")).toBe("");
+  });
+});
+
+describe("phone helpers", () => {
+  it("normalizes separators but keeps the plus sign and digits", () => {
+    expect(normalizePhone("+54 (9) 11-1234.5678")).toBe("+5491112345678");
+  });
+  it("accepts international numbers", () => {
+    expect(validatePhone("+54 9 11 1234-5678")).toBeNull();
+  });
+  it("requires a value", () => {
+    expect(validatePhone("  ")).toMatch(/obligatorio/i);
+  });
+  it("requires the international format with a plus sign and 7 to 15 digits", () => {
+    expect(validatePhone("5491112345678")).toMatch(/formato internacional/i);
+    expect(validatePhone("+123")).toMatch(/formato internacional/i);
+    expect(validatePhone("+54abc")).toMatch(/formato internacional/i);
+    expect(validatePhone("+" + "1".repeat(16))).toMatch(/formato internacional/i);
   });
 });

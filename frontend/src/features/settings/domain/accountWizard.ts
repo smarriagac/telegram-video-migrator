@@ -6,6 +6,17 @@
 
 export const MY_TELEGRAM_APPS_URL = "https://my.telegram.org/apps";
 
+export function normalizePhone(value: string): string {
+  return value.replace(/[\s\-().]/g, "");
+}
+
+export function validatePhone(value: string): string | null {
+  const v = normalizePhone(value);
+  if (!v) return "El teléfono es obligatorio para recibir el código.";
+  if (!/^\+\d{7,15}$/.test(v)) return "Usá formato internacional con +, por ejemplo +5491112345678.";
+  return null;
+}
+
 export function validateApiId(value: string): string | null {
   const v = value.trim();
   if (!v) return "El API ID es obligatorio.";
