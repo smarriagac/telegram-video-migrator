@@ -153,11 +153,19 @@ class TelethonAdapter(TelegramGatewayPort):
         try:
             client = self._get_client(account_id)
             await self._ensure_connected(client)
-            iter_kwargs: dict[str, Any] = {"limit": limit}
+            # Service messages (joins, pins, ...) are dropped below, so asking Telegram for exactly `limit`
+            # raw messages returned short pages. The gallery only offers "load more" after a FULL page, so a
+            # short page hid the button on channels with thousands of messages. Scan beyond `limit`, stop as
+            # soon as `limit` real messages are collected, and cap the scan for channels that are mostly
+            # service messages.
+            max_scan = max(limit * 5, limit + 200)
+            iter_kwargs: dict[str, Any] = {"limit": max_scan}
             if offset_id:
                 iter_kwargs["offset_id"] = offset_id
 
             async for message in client.iter_messages(channel_id, **iter_kwargs):
+                if len(results) >= limit:
+                    break
                 if isinstance(message, types.MessageService) or getattr(message, "action", None) is not None:
                     continue
 
