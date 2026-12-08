@@ -1,3 +1,5 @@
+import { OptionCard } from "@/shared/components/OptionCard";
+import { Switch } from "@/shared/components/ui/switch";
 import React, { useEffect, useState } from "react";
 import {
   DownloadCloud,
@@ -332,14 +334,11 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
           <div className="space-y-1.5">
             <label className="font-semibold text-foreground">Modo de Publicación:</label>
             <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
+              <OptionCard
+                selected={state.mode === "DIRECT"}
+                selectedClassName="border-primary bg-primary/10 text-foreground"
+                className="p-2.5 rounded-lg"
                 onClick={() => setState((prev) => ({ ...prev, mode: "DIRECT" }))}
-                className={`p-2.5 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
-                  state.mode === "DIRECT"
-                    ? "border-primary bg-primary/10 text-foreground"
-                    : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
-                }`}
               >
                 <span className="font-semibold text-xs flex items-center gap-1.5 text-primary">
                   <Share2 className="w-3.5 h-3.5" /> Publicación Inmediata
@@ -347,16 +346,13 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                 <span className="text-[10px] text-muted-foreground">
                   Se envía de inmediato al canal de Telegram seleccionado.
                 </span>
-              </button>
+              </OptionCard>
 
-              <button
-                type="button"
+              <OptionCard
+                selected={state.mode === "RESERVOIR"}
+                selectedClassName="border-primary bg-primary/10 text-foreground"
+                className="p-2.5 rounded-lg"
                 onClick={() => setState((prev) => ({ ...prev, mode: "RESERVOIR" }))}
-                className={`p-2.5 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
-                  state.mode === "RESERVOIR"
-                    ? "border-primary bg-primary/10 text-foreground"
-                    : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
-                }`}
               >
                 <span className="font-semibold text-xs flex items-center gap-1.5 text-pink-400">
                   <Layers className="w-3.5 h-3.5" /> Reservorio Telegram
@@ -364,7 +360,7 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                 <span className="text-[10px] text-muted-foreground">
                   Almacena el clip para goteo programado en campañas de difusión.
                 </span>
-              </button>
+              </OptionCard>
             </div>
           </div>
 
@@ -385,19 +381,16 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
               ].map((ar) => {
                 const selected = state.aspectRatioMode === ar.id;
                 return (
-                  <button
+                  <OptionCard
                     key={ar.id}
-                    type="button"
+                    selected={selected}
+                    selectedClassName="border-sky-500 bg-sky-500/10 text-foreground"
+                    className="p-2 rounded-lg"
                     onClick={() => setState((prev) => ({ ...prev, aspectRatioMode: ar.id as any }))}
-                    className={`p-2 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
-                      selected
-                        ? "border-sky-500 bg-sky-500/10 text-foreground"
-                        : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
-                    }`}
                   >
                     <span className="font-semibold text-xs text-foreground font-mono">{ar.label}</span>
                     <span className="text-[10px] text-muted-foreground">{ar.desc}</span>
-                  </button>
+                  </OptionCard>
                 );
               })}
             </div>
@@ -410,17 +403,14 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                 <Scissors className="w-3.5 h-3.5 text-amber-400" />
                 Story Slicer 60s (Segmentación Inteligente)
               </span>
-              <button
-                type="button"
-                onClick={() => setState((prev) => ({ ...prev, sliceStories: !prev.sliceStories }))}
-                className={`text-[10px] font-mono px-2 py-0.5 rounded transition-colors cursor-pointer border ${
-                  state.sliceStories
-                    ? "bg-amber-500 text-black font-semibold border-amber-400"
-                    : "bg-secondary text-muted-foreground border-border"
-                }`}
-              >
-                {state.sliceStories ? "ACTIVADO (60s)" : "DESACTIVADO"}
-              </button>
+              <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono text-muted-foreground">{state.sliceStories ? "ACTIVADO (60s)" : "DESACTIVADO"}</span>
+                  <Switch
+                    checked={state.sliceStories}
+                    onCheckedChange={(checked) => setState((prev) => ({ ...prev, sliceStories: checked }))}
+                    aria-label="Activado"
+                  />
+                </div>
             </div>
 
             {state.metadata && state.metadata.duration > 60 && (
@@ -434,31 +424,25 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
               <div className="space-y-1">
                 <label className="text-[10px] font-mono text-muted-foreground">Forma de Despacho:</label>
                 <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
+                  <OptionCard
+                    selected={state.sliceDispatchMode === "ALBUM"}
+                    selectedClassName="border-amber-400 bg-amber-500/10 text-foreground"
+                    className="p-2 rounded"
                     onClick={() => setState((prev) => ({ ...prev, sliceDispatchMode: "ALBUM" }))}
-                    className={`p-2 rounded border text-left transition-colors flex flex-col gap-0.5 ${
-                      state.sliceDispatchMode === "ALBUM"
-                        ? "border-amber-400 bg-amber-500/10 text-foreground"
-                        : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
-                    }`}
                   >
                     <span className="font-semibold text-xs text-foreground font-mono">Álbum (Media Group)</span>
                     <span className="text-[10px] text-muted-foreground">Envía todas las partes juntas en un solo post</span>
-                  </button>
+                  </OptionCard>
 
-                  <button
-                    type="button"
+                  <OptionCard
+                    selected={state.sliceDispatchMode === "SEQUENTIAL"}
+                    selectedClassName="border-amber-400 bg-amber-500/10 text-foreground"
+                    className="p-2 rounded"
                     onClick={() => setState((prev) => ({ ...prev, sliceDispatchMode: "SEQUENTIAL" }))}
-                    className={`p-2 rounded border text-left transition-colors flex flex-col gap-0.5 ${
-                      state.sliceDispatchMode === "SEQUENTIAL"
-                        ? "border-amber-400 bg-amber-500/10 text-foreground"
-                        : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
-                    }`}
                   >
                     <span className="font-semibold text-xs text-foreground font-mono">Secuencial (Parte 1/N)</span>
                     <span className="text-[10px] text-muted-foreground">Mensajes consecutivos con etiquetas individuales</span>
-                  </button>
+                  </OptionCard>
                 </div>
               </div>
             )}
@@ -471,59 +455,47 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                 <Sparkles className="w-3.5 h-3.5 text-yellow-400" />
                 Subtítulos Cinéticos (Auto Burn-in)
               </span>
-              <button
-                type="button"
-                onClick={() => setState((prev) => ({ ...prev, burnSubtitles: !prev.burnSubtitles }))}
-                className={`text-[10px] font-mono px-2 py-0.5 rounded transition-colors cursor-pointer border ${
-                  state.burnSubtitles
-                    ? "bg-yellow-500 text-black font-semibold border-yellow-400"
-                    : "bg-secondary text-muted-foreground border-border"
-                }`}
-              >
-                {state.burnSubtitles ? "ACTIVADO" : "DESACTIVADO"}
-              </button>
+              <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono text-muted-foreground">{state.burnSubtitles ? "ACTIVADO" : "DESACTIVADO"}</span>
+                  <Switch
+                    checked={state.burnSubtitles}
+                    onCheckedChange={(checked) => setState((prev) => ({ ...prev, burnSubtitles: checked }))}
+                    aria-label="Activado"
+                  />
+                </div>
             </div>
 
             {state.burnSubtitles && (
               <div className="space-y-1">
                 <label className="text-[10px] font-mono text-muted-foreground">Estilo Visual de Subtítulos:</label>
                 <div className="grid grid-cols-3 gap-2">
-                  <button
-                    type="button"
+                  <OptionCard
+                    selected={state.subtitleStyle === "KINETIC_YELLOW"}
+                    selectedClassName="border-yellow-400 bg-yellow-500/10 text-foreground"
+                    className="p-2 rounded"
                     onClick={() => setState((prev) => ({ ...prev, subtitleStyle: "KINETIC_YELLOW" }))}
-                    className={`p-2 rounded border text-left transition-colors flex flex-col gap-0.5 ${
-                      state.subtitleStyle === "KINETIC_YELLOW"
-                        ? "border-yellow-400 bg-yellow-500/10 text-foreground"
-                        : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
-                    }`}
                   >
                     <span className="font-semibold text-xs text-yellow-300 font-mono">Kinetic Yellow</span>
                     <span className="text-[10px] text-muted-foreground">Amarillo Stories con contorno</span>
-                  </button>
-                  <button
-                    type="button"
+                  </OptionCard>
+                  <OptionCard
+                    selected={state.subtitleStyle === "CLASSIC_WHITE"}
+                    selectedClassName="border-white bg-white/10 text-foreground"
+                    className="p-2 rounded"
                     onClick={() => setState((prev) => ({ ...prev, subtitleStyle: "CLASSIC_WHITE" }))}
-                    className={`p-2 rounded border text-left transition-colors flex flex-col gap-0.5 ${
-                      state.subtitleStyle === "CLASSIC_WHITE"
-                        ? "border-white bg-white/10 text-foreground"
-                        : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
-                    }`}
                   >
                     <span className="font-semibold text-xs text-foreground font-mono">Classic White</span>
                     <span className="text-[10px] text-muted-foreground">Blanco nítido moderno</span>
-                  </button>
-                  <button
-                    type="button"
+                  </OptionCard>
+                  <OptionCard
+                    selected={state.subtitleStyle === "BOXED_BLACK"}
+                    selectedClassName="border-zinc-400 bg-zinc-500/20 text-foreground"
+                    className="p-2 rounded"
                     onClick={() => setState((prev) => ({ ...prev, subtitleStyle: "BOXED_BLACK" }))}
-                    className={`p-2 rounded border text-left transition-colors flex flex-col gap-0.5 ${
-                      state.subtitleStyle === "BOXED_BLACK"
-                        ? "border-zinc-400 bg-zinc-500/20 text-foreground"
-                        : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
-                    }`}
                   >
                     <span className="font-semibold text-xs text-foreground font-mono">Caja Oscura</span>
                     <span className="text-[10px] text-muted-foreground">Fondo traslúcido legible</span>
-                  </button>
+                  </OptionCard>
                 </div>
               </div>
             )}
@@ -540,17 +512,14 @@ export const MediaIngestionModal: React.FC<MediaIngestionModalProps> = ({
                 Extrae un fotograma clave del video para el preview de Telegram
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => setState((prev) => ({ ...prev, generateThumbnail: !prev.generateThumbnail }))}
-              className={`text-[10px] font-mono px-2 py-0.5 rounded transition-colors cursor-pointer border ${
-                state.generateThumbnail
-                  ? "bg-emerald-500 text-black font-semibold border-emerald-400"
-                  : "bg-secondary text-muted-foreground border-border"
-              }`}
-            >
-              {state.generateThumbnail ? "ACTIVADO" : "DESACTIVADO"}
-            </button>
+            <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono text-muted-foreground">{state.generateThumbnail ? "ACTIVADO" : "DESACTIVADO"}</span>
+                <Switch
+                  checked={state.generateThumbnail}
+                  onCheckedChange={(checked) => setState((prev) => ({ ...prev, generateThumbnail: checked }))}
+                  aria-label="Activado"
+                />
+              </div>
           </div>
 
           {/* Branding overlay */}

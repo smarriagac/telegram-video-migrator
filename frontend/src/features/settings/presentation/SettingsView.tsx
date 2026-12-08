@@ -15,6 +15,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
+import { EmptyState } from "@/shared/components/EmptyState";
 import { Input } from "@/shared/components/ui/input";
 import { Switch } from "@/shared/components/ui/switch";
 import { alertsApi } from "../infrastructure/alertsApi";
@@ -480,13 +481,11 @@ export const SettingsView: React.FC = () => {
                 </Table>
               </div>
             ) : (
-              <div className="p-8 text-center text-xs text-muted-foreground bg-secondary/30 rounded-lg border border-border flex flex-col items-center justify-center gap-2">
-                <KeyRound className="w-8 h-8 text-muted-foreground/60 stroke-1" />
-                <span>No hay cuentas registradas todavía.</span>
-                <span className="text-[10px] text-muted-foreground font-mono">
-                  Completá el formulario a la izquierda para vincular una cuenta.
-                </span>
-              </div>
+              <EmptyState
+                icon={KeyRound}
+                title="No hay cuentas registradas todavía."
+                description="Completá el formulario a la izquierda para vincular una cuenta."
+              />
             )}
           </div>
         </div>

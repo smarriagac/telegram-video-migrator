@@ -161,15 +161,15 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
                 <span>Canal Origen (De dónde copiar)</span>
               </label>
               {selectedSourceId && (
-                <button
+                <Button variant="link"
                   type="button"
                   onClick={() => setPanelState((prev) => ({ ...prev, activeModal: "history" }))}
-                  className="text-[10px] font-mono text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                  className="h-auto p-0 text-[10px] font-mono text-primary hover:underline flex items-center gap-1 cursor-pointer"
                   title="Ver auditoría de clonaciones pasadas"
                 >
                   <History className="w-3 h-3" />
                   <span>Historial ({history?.total_clones ?? 0})</span>
-                </button>
+                </Button>
               )}
             </div>
             <SearchableChannelSelect
@@ -201,25 +201,25 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
               </label>
               {selectedTargetId && (
                 <div className="flex items-center gap-2">
-                  <button
+                  <Button variant="link"
                     type="button"
                     onClick={() => setPanelState((prev) => ({ ...prev, activeModal: "upload" }))}
-                    className="text-[10px] font-mono text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                    className="h-auto p-0 text-[10px] font-mono text-primary hover:underline flex items-center gap-1 cursor-pointer"
                     title="Publicar archivo local directamente a este canal"
                   >
                     <UploadCloud className="w-3 h-3" />
                     <span>+ Subir de mi PC</span>
-                  </button>
+                  </Button>
                   <span className="text-muted-foreground/40 text-[10px]">|</span>
-                  <button
+                  <Button variant="link"
                     type="button"
                     onClick={() => setPanelState((prev) => ({ ...prev, activeModal: "big_upload" }))}
-                    className="text-[10px] font-mono text-purple-400 hover:underline flex items-center gap-1 cursor-pointer font-semibold"
+                    className="h-auto p-0 text-[10px] font-mono text-purple-400 hover:underline flex items-center gap-1 cursor-pointer font-semibold"
                     title="Subir archivo pesado (>2GB) en bloques de 5MB con tolerancia a caídas"
                   >
                     <Zap className="w-3 h-3 text-purple-400" />
                     <span>+ Subida Pesada (&gt;2GB)</span>
-                  </button>
+                  </Button>
                 </div>
               )}
             </div>
@@ -236,12 +236,12 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
 
           {/* Step 3: Collapsible Advanced Pipeline Drawer (Progressive Disclosure) */}
           <div className="border border-border/70 rounded-lg overflow-hidden bg-secondary/20">
-            <button
+            <Button aria-expanded={panelState.isAdvancedOpen} variant="ghost"
               type="button"
               onClick={() =>
                 setPanelState((prev) => ({ ...prev, isAdvancedOpen: !prev.isAdvancedOpen }))
               }
-              className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors group cursor-pointer select-none"
+              className="h-auto w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors group cursor-pointer select-none"
             >
               <div className="flex items-center gap-1.5">
                 <Sliders className="w-3.5 h-3.5 text-primary" />
@@ -258,7 +258,7 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
                   panelState.isAdvancedOpen ? "rotate-180" : "rotate-0"
                 )}
               />
-            </button>
+            </Button>
 
             {panelState.isAdvancedOpen && (
               <div className="p-3 pt-0 space-y-2 border-t border-border/50 text-xs animate-in fade-in">
@@ -283,14 +283,14 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
                             : "Estado delta"}
                         </span>
                       </div>
-                      <button
+                      <Button variant="link"
                         type="button"
                         onClick={() => checkSyncStatus()}
                         disabled={isCheckingSync}
-                        className="text-[10px] font-mono text-primary hover:underline cursor-pointer"
+                        className="h-auto p-0 text-[10px] font-mono text-primary hover:underline cursor-pointer"
                       >
                         Auditar
-                      </button>
+                      </Button>
                     </div>
 
                     <div className="flex items-center justify-between px-2.5 py-1.5 rounded-md bg-secondary/60 border border-border">
@@ -542,11 +542,11 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
 
       {/* Terminal Log Toggle */}
       <div className="border-t border-border pt-2">
-        <button
+        <Button type="button" variant="ghost" aria-expanded={panelState.showLogs}
           onClick={() =>
             setPanelState((prev) => ({ ...prev, showLogs: !prev.showLogs }))
           }
-          className="w-full flex items-center justify-between text-xs font-mono text-muted-foreground hover:text-foreground p-1.5 rounded-lg hover:bg-muted/40 transition-colors cursor-pointer"
+          className="h-auto w-full flex items-center justify-between text-xs font-mono text-muted-foreground hover:text-foreground p-1.5 rounded-lg hover:bg-muted/40 transition-colors cursor-pointer"
         >
           <span className="flex items-center gap-1.5">
             <Terminal className="w-3.5 h-3.5 text-muted-foreground" />
@@ -555,7 +555,7 @@ export const MigrationControlPanel: React.FC<MigrationControlPanelProps> = ({
           <span className="text-[10px] text-muted-foreground font-mono">
             {panelState.showLogs ? "Ocultar" : "Mostrar"}
           </span>
-        </button>
+        </Button>
 
         {panelState.showLogs && (
           <div className="mt-2 p-2 rounded-lg bg-secondary/40 border border-border font-mono text-[10px] text-muted-foreground max-h-36 overflow-y-auto space-y-1">

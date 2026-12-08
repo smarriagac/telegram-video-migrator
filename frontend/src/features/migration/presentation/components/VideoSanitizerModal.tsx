@@ -1,3 +1,4 @@
+import { OptionCard } from "@/shared/components/OptionCard";
 import React, { useState } from "react";
 import {
   Wand2,
@@ -14,6 +15,7 @@ import {
 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/shared/components/ui/dialog";
 import { Button } from "@/shared/components/ui/button";
+import { Switch } from "@/shared/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/components/ui/select";
 import { Input } from "@/shared/components/ui/input";
 import { Textarea } from "@/shared/components/ui/textarea";
@@ -457,14 +459,11 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
           <div className="space-y-1.5">
             <label className="font-semibold text-foreground">Acción de Procesamiento / Branding:</label>
             <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
+              <OptionCard
+                selected={formState.filterType === "delogo"}
+                selectedClassName="border-primary bg-primary/10 text-foreground"
+                className="p-2.5 rounded-lg"
                 onClick={() => setFormState((prev) => ({ ...prev, filterType: "delogo" }))}
-                className={`p-2.5 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
-                  formState.filterType === "delogo"
-                    ? "border-primary bg-primary/10 text-foreground"
-                    : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
-                }`}
               >
                 <span className="font-semibold flex items-center gap-1.5 text-primary text-xs">
                   <Sparkles className="w-3.5 h-3.5" /> Quitar Marca (Delogo)
@@ -472,16 +471,13 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 <span className="text-[10px] text-muted-foreground">
                   Interpola bordes para eliminar el logotipo original.
                 </span>
-              </button>
+              </OptionCard>
 
-              <button
-                type="button"
+              <OptionCard
+                selected={formState.filterType === "delogo_and_watermark"}
+                selectedClassName="border-purple-500 bg-purple-500/10 text-foreground"
+                className="p-2.5 rounded-lg"
                 onClick={() => setFormState((prev) => ({ ...prev, filterType: "delogo_and_watermark" }))}
-                className={`p-2.5 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
-                  formState.filterType === "delogo_and_watermark"
-                    ? "border-purple-500 bg-purple-500/10 text-foreground"
-                    : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
-                }`}
               >
                 <span className="font-semibold flex items-center gap-1.5 text-purple-400 text-xs">
                   <Stamp className="w-3.5 h-3.5" /> Limpiar + Branding
@@ -489,16 +485,13 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 <span className="text-[10px] text-muted-foreground">
                   Borra el logo previo y estampa tu @Canal en 1 paso.
                 </span>
-              </button>
+              </OptionCard>
 
-              <button
-                type="button"
+              <OptionCard
+                selected={formState.filterType === "watermark_text"}
+                selectedClassName="border-emerald-500 bg-emerald-500/10 text-foreground"
+                className="p-2.5 rounded-lg"
                 onClick={() => setFormState((prev) => ({ ...prev, filterType: "watermark_text" }))}
-                className={`p-2.5 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
-                  formState.filterType === "watermark_text"
-                    ? "border-emerald-500 bg-emerald-500/10 text-foreground"
-                    : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
-                }`}
               >
                 <span className="font-semibold flex items-center gap-1.5 text-emerald-400 text-xs">
                   <Type className="w-3.5 h-3.5" /> Solo Estampar Branding
@@ -506,16 +499,13 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 <span className="text-[10px] text-muted-foreground">
                   Inyecta tu marca de agua / @Canal sin modificar el video base.
                 </span>
-              </button>
+              </OptionCard>
 
-              <button
-                type="button"
+              <OptionCard
+                selected={formState.filterType === "blur"}
+                selectedClassName="border-primary bg-primary/10 text-foreground"
+                className="p-2.5 rounded-lg"
                 onClick={() => setFormState((prev) => ({ ...prev, filterType: "blur" }))}
-                className={`p-2.5 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
-                  formState.filterType === "blur"
-                    ? "border-primary bg-primary/10 text-foreground"
-                    : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
-                }`}
               >
                 <span className="font-semibold flex items-center gap-1.5 text-amber-400 text-xs">
                   <Layers className="w-3.5 h-3.5" /> Desenfoque (BoxBlur)
@@ -523,7 +513,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 <span className="text-[10px] text-muted-foreground">
                   Aplica un filtro difuso sobre la marca de agua.
                 </span>
-              </button>
+              </OptionCard>
             </div>
           </div>
 
@@ -598,15 +588,12 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
               ].map((res) => {
                 const selected = formState.resolutionPreset === res.id;
                 return (
-                  <button
+                  <OptionCard
                     key={res.id}
-                    type="button"
+                    selected={selected}
+                    selectedClassName="border-emerald-500 bg-emerald-500/10 text-foreground"
+                    className="p-2 rounded-lg"
                     onClick={() => setFormState((prev) => ({ ...prev, resolutionPreset: res.id as any }))}
-                    className={`p-2 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
-                      selected
-                        ? "border-emerald-500 bg-emerald-500/10 text-foreground"
-                        : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
-                    }`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-xs text-foreground font-mono">{res.label}</span>
@@ -617,7 +604,7 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                       )}
                     </div>
                     <span className="text-[10px] text-muted-foreground">{res.desc}</span>
-                  </button>
+                  </OptionCard>
                 );
               })}
             </div>
@@ -642,19 +629,16 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
               ].map((ar) => {
                 const selected = formState.aspectRatioMode === ar.id;
                 return (
-                  <button
+                  <OptionCard
                     key={ar.id}
-                    type="button"
+                    selected={selected}
+                    selectedClassName="border-sky-500 bg-sky-500/10 text-foreground"
+                    className="p-2 rounded-lg"
                     onClick={() => setFormState((prev) => ({ ...prev, aspectRatioMode: ar.id as any }))}
-                    className={`p-2 rounded-lg border text-left transition-colors flex flex-col gap-0.5 ${
-                      selected
-                        ? "border-sky-500 bg-sky-500/10 text-foreground"
-                        : "border-border bg-secondary/30 text-muted-foreground hover:bg-secondary/50"
-                    }`}
                   >
                     <span className="font-semibold text-xs text-foreground font-mono">{ar.label}</span>
                     <span className="text-[10px] text-muted-foreground">{ar.desc}</span>
-                  </button>
+                  </OptionCard>
                 );
               })}
             </div>
@@ -670,17 +654,14 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 Divide videos largos en partes de 60s y los envía como álbum
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => setFormState((prev) => ({ ...prev, sliceStories: !prev.sliceStories }))}
-              className={`text-[10px] font-mono px-2.5 py-1 rounded transition-colors cursor-pointer border ${
-                formState.sliceStories
-                  ? "bg-amber-500 text-black font-semibold border-amber-400"
-                  : "bg-secondary text-muted-foreground border-border hover:bg-secondary/70"
-              }`}
-            >
-              {formState.sliceStories ? "ACTIVADO" : "DESACTIVADO"}
-            </button>
+            <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono text-muted-foreground">{formState.sliceStories ? "ACTIVADO" : "DESACTIVADO"}</span>
+                <Switch
+                  checked={formState.sliceStories}
+                  onCheckedChange={(checked) => setFormState((prev) => ({ ...prev, sliceStories: checked }))}
+                  aria-label="Story Slicer 60s"
+                />
+              </div>
           </div>
 
           {/* AI Subtitles Burn-in Option */}
@@ -694,17 +675,14 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                   Incrusta subtítulos de alto impacto para videos vistos en silencio
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={() => setFormState((prev) => ({ ...prev, burnSubtitles: !prev.burnSubtitles }))}
-                className={`text-[10px] font-mono px-2.5 py-1 rounded transition-colors cursor-pointer border ${
-                  formState.burnSubtitles
-                    ? "bg-yellow-500 text-black font-semibold border-yellow-400"
-                    : "bg-secondary text-muted-foreground border-border hover:bg-secondary/70"
-                }`}
-              >
-                {formState.burnSubtitles ? "ACTIVADO" : "DESACTIVADO"}
-              </button>
+              <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono text-muted-foreground">{formState.burnSubtitles ? "ACTIVADO" : "DESACTIVADO"}</span>
+                  <Switch
+                    checked={formState.burnSubtitles}
+                    onCheckedChange={(checked) => setFormState((prev) => ({ ...prev, burnSubtitles: checked }))}
+                    aria-label="Subtítulos cinéticos"
+                  />
+                </div>
             </div>
 
             {formState.burnSubtitles && (
@@ -716,18 +694,15 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                     { id: "BOXED_BLACK", label: "Caja Oscura" },
                   ] as const
                 ).map((st) => (
-                  <button
+                  <OptionCard
                     key={st.id}
-                    type="button"
+                    selected={formState.subtitleStyle === st.id}
+                    selectedClassName="border-yellow-400 bg-yellow-500/10 text-foreground font-semibold hover:bg-yellow-500/10"
+                    className="py-1 px-1.5 rounded text-[10px] font-mono items-center text-center"
                     onClick={() => setFormState((prev) => ({ ...prev, subtitleStyle: st.id }))}
-                    className={`py-1 px-1.5 rounded text-[10px] font-mono border transition-colors ${
-                      formState.subtitleStyle === st.id
-                        ? "border-yellow-400 bg-yellow-500/10 text-foreground font-semibold"
-                        : "border-border bg-secondary/50 text-muted-foreground hover:bg-secondary"
-                    }`}
                   >
                     {st.label}
-                  </button>
+                  </OptionCard>
                 ))}
               </div>
             )}
@@ -743,17 +718,14 @@ export const VideoSanitizerModal: React.FC<VideoSanitizerModalProps> = ({
                 Extrae un fotograma clave del video para el preview de Telegram
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => setFormState((prev) => ({ ...prev, generateThumbnail: !prev.generateThumbnail }))}
-              className={`text-[10px] font-mono px-2.5 py-1 rounded transition-colors cursor-pointer border ${
-                formState.generateThumbnail
-                  ? "bg-emerald-500 text-black font-semibold border-emerald-400"
-                  : "bg-secondary text-muted-foreground border-border hover:bg-secondary/70"
-              }`}
-            >
-              {formState.generateThumbnail ? "ACTIVADO" : "DESACTIVADO"}
-            </button>
+            <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono text-muted-foreground">{formState.generateThumbnail ? "ACTIVADO" : "DESACTIVADO"}</span>
+                <Switch
+                  checked={formState.generateThumbnail}
+                  onCheckedChange={(checked) => setFormState((prev) => ({ ...prev, generateThumbnail: checked }))}
+                  aria-label="Portada nítida"
+                />
+              </div>
           </div>
 
           {/* Optional Caption */}
