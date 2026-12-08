@@ -14,16 +14,9 @@ import { OptionCard } from "@/shared/components/OptionCard";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/components/ui/select";
 import { cn } from "@/shared/lib/utils";
 import type { ManagedChannel } from "@/features/channels/infrastructure/channelApi";
-import type { Chat } from "../../domain/types";
+import type { Chat, VipModalState } from "../../domain/types";
 
-export interface VipModalState {
-  isOpen: boolean;
-  channelId: number;
-  durationDays: number;
-  directInvite: boolean;
-  autoSendDm: boolean;
-  feedback: { message: string; type: "success" | "error" } | null;
-}
+export type { VipModalState };
 
 interface VipAccessDialogProps {
   modal: VipModalState | null;
