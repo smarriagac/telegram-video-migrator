@@ -63,7 +63,7 @@ class ChannelMessageItemResponse(BaseModel):
 
 @router.get("", response_model=list[ChannelResponse])
 async def list_channels(
-    limit: int = 100,
+    limit: int = Query(500, ge=1, le=2000),
     account_id: int | None = Query(None),
     admin_only: bool = Query(False),
     gateway: TelegramGatewayPort = Depends(get_telegram_gateway),
