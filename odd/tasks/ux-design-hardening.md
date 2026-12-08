@@ -1,0 +1,20 @@
+# Feature: UX Design Hardening
+Close UX/design/accessibility gaps found in the frontend audit. Branch: feat/ux-design-hardening. Delivery strategy: ask-on-risk. Runner: vitest (frontend), docker pytest (backend untouched).
+
+## Specs
+- S1: "analiza el proyecto, ve mejora en disenhio experiencia de usuario y demas usa odd de gentle-ai"
+- S2: Replace raw `<button>`, `<input>`, `<select>` with shadcn components from `@/shared/components/ui/` (AGENTS.md rule), starting with SettingsView and modals.
+- S3: Accessibility: `aria-label` on icon-only buttons, no text below 12px, `prefers-reduced-motion` support.
+- S4: Shared `EmptyState` component and consistent error/feedback pattern.
+- S5 (assumption, separate phase): split ChatsView (3336 lines, 4 useState) into components + Zustand.
+
+## Tasks
+- [x] T1 (S2): Migrate raw elements in SettingsView to shadcn [inline] — RED→GREEN, tsc clean, 78 tests pass
+- [ ] T2 (S2): Migrate raw elements in migration modals/views [inline]
+- [ ] T3 (S3): aria-labels, min text size, reduced-motion [inline]
+- [ ] T4 (S4): EmptyState component + adoption in main views [inline]
+- [ ] T5 (S5): ChatsView decomposition (deferred, own PR)
+
+## Log
+- L1: "analiza el proyecto, ve mejora en disenhio experiencia de usuario y demas usa odd de gentle-ai"
+- L2: Audit: ~234 raw elements outside ui/, 31 aria-labels, 635 uses of text-[8-10px], no reduced-motion, no EmptyState. User approved T1-T3 plus EmptyState ("si dale"); T5 deferred.

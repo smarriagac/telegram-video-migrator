@@ -13,11 +13,9 @@ import {
   Bell,
   Send,
   ShieldAlert,
-  Database,
-  Activity,
-  Stethoscope,
 } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
+import { Input } from "@/shared/components/ui/input";
 import { Switch } from "@/shared/components/ui/switch";
 import { alertsApi } from "../infrastructure/alertsApi";
 import { BackupManagerCard } from "./components/BackupManagerCard";
@@ -25,6 +23,7 @@ import { WebhookManagerCard } from "./components/WebhookManagerCard";
 import { RateGovernorCard } from "./components/RateGovernorCard";
 import { SystemDoctorCard } from "./components/SystemDoctorCard";
 import { ObservabilityCard } from "./components/ObservabilityCard";
+import { SettingsTabs, type SettingsTabId } from "./components/SettingsTabs";
 import {
   Table,
   TableHeader,
@@ -51,7 +50,7 @@ import { cn } from "@/shared/lib/utils";
 export const SettingsView: React.FC = () => {
   // STRICT ARCHITECTURAL CONSTRAINT: At most 2 useState hooks
   // Hook 1: Active tab navigation between Credentials, Users, Alerts, Backups, Rate Governor, System Doctor and Observability
-  const [activeTab, setActiveTab] = useState<"credentials" | "users" | "alerts" | "backups" | "governor" | "doctor" | "observability">("credentials");
+  const [activeTab, setActiveTab] = useState<SettingsTabId>("credentials");
   // Hook 2: Consolidated local UI, alerts configuration and temporary action feedback banner
   const [localState, setLocalState] = useState<{
     feedback: { message: string; isError?: boolean } | null;
@@ -307,99 +306,7 @@ export const SettingsView: React.FC = () => {
 
         {/* Tab Switcher for Admins */}
         {user?.role === "ADMIN" && (
-          <div className="flex items-center gap-1 p-0.5 sm:p-1 bg-secondary/60 border border-border rounded-lg shrink-0 overflow-x-auto no-scrollbar w-full sm:w-auto">
-            <button
-              onClick={() => setActiveTab("credentials")}
-              className={cn(
-                "px-2.5 sm:px-3 py-1 rounded-md text-xs font-semibold transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap",
-                activeTab === "credentials"
-                  ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/50 font-medium"
-              )}
-            >
-              <KeyRound className="w-3.5 h-3.5 shrink-0" />
-              <span className="hidden sm:inline">Credenciales Telegram</span>
-              <span className="sm:hidden">Credenciales</span>
-            </button>
-            <button
-              onClick={() => setActiveTab("users")}
-              className={cn(
-                "px-2.5 sm:px-3 py-1 rounded-md text-xs font-semibold transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap",
-                activeTab === "users"
-                  ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/50 font-medium"
-              )}
-            >
-              <Users className="w-3.5 h-3.5 shrink-0" />
-              <span className="hidden sm:inline">Gestión de Usuarios (RBAC)</span>
-              <span className="sm:hidden">Usuarios</span>
-            </button>
-            <button
-              onClick={() => setActiveTab("alerts")}
-              className={cn(
-                "px-2.5 sm:px-3 py-1 rounded-md text-xs font-semibold transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap",
-                activeTab === "alerts"
-                  ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/50 font-medium"
-              )}
-            >
-              <Bell className="w-3.5 h-3.5 shrink-0" />
-              <span className="hidden sm:inline">Alertas MTProto</span>
-              <span className="sm:hidden">Alertas</span>
-            </button>
-            <button
-              onClick={() => setActiveTab("backups")}
-              className={cn(
-                "px-2.5 sm:px-3 py-1 rounded-md text-xs font-semibold transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap",
-                activeTab === "backups"
-                  ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/50 font-medium"
-              )}
-            >
-              <Database className="w-3.5 h-3.5 shrink-0" />
-              <span className="hidden sm:inline">Copias de Seguridad (DR)</span>
-              <span className="sm:hidden">Backups</span>
-            </button>
-            <button
-              onClick={() => setActiveTab("governor")}
-              className={cn(
-                "px-2.5 sm:px-3 py-1 rounded-md text-xs font-semibold transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap",
-                activeTab === "governor"
-                  ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/50 font-medium"
-              )}
-            >
-              <Activity className="w-3.5 h-3.5 shrink-0" />
-              <span className="hidden sm:inline">Gobernador de Tasa (AIMD)</span>
-              <span className="sm:hidden">Gobernador</span>
-            </button>
-            <button
-              onClick={() => setActiveTab("doctor")}
-              className={cn(
-                "px-2.5 sm:px-3 py-1 rounded-md text-xs font-semibold transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap",
-                activeTab === "doctor"
-                  ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/50 font-medium"
-              )}
-            >
-              <Stethoscope className="w-3.5 h-3.5 shrink-0" />
-              <span className="hidden sm:inline">Doctor del Sistema</span>
-              <span className="sm:hidden">Doctor</span>
-            </button>
-            <button
-              onClick={() => setActiveTab("observability")}
-              className={cn(
-                "px-2.5 sm:px-3 py-1 rounded-md text-xs font-semibold transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap",
-                activeTab === "observability"
-                  ? "bg-primary text-primary-foreground shadow-sm font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/50 font-medium"
-              )}
-            >
-              <Activity className="w-3.5 h-3.5 text-orange-400 shrink-0" />
-              <span className="hidden sm:inline">Observabilidad (Prometheus)</span>
-              <span className="sm:hidden">Métricas</span>
-            </button>
-          </div>
+          <SettingsTabs activeTab={activeTab} onChange={setActiveTab} />
         )}
       </ViewHeader>
 
@@ -443,7 +350,7 @@ export const SettingsView: React.FC = () => {
             <form onSubmit={handleSaveCredentials} className="space-y-3">
               <div className="space-y-1">
                 <label className="text-[11px] font-semibold text-foreground">Etiqueta de la Cuenta</label>
-                <input
+                <Input
                   name="name"
                   type="text"
                   placeholder="Ej: Cuenta Producción / Personal"
@@ -458,7 +365,7 @@ export const SettingsView: React.FC = () => {
                   <label className="text-[11px] font-semibold text-foreground">
                     Telegram API ID <span className="text-rose-500">*</span>
                   </label>
-                  <input
+                  <Input
                     name="api_id"
                     type="text"
                     placeholder="Ej: 12345678"
@@ -469,7 +376,7 @@ export const SettingsView: React.FC = () => {
 
                 <div className="space-y-1">
                   <label className="text-[11px] font-semibold text-foreground">Teléfono (Opcional)</label>
-                  <input
+                  <Input
                     name="phone"
                     type="text"
                     placeholder="+54 9 11 1234-5678"
@@ -482,7 +389,7 @@ export const SettingsView: React.FC = () => {
                 <label className="text-[11px] font-semibold text-foreground">
                   Telegram API Hash <span className="text-rose-500">*</span>
                 </label>
-                <input
+                <Input
                   name="api_hash"
                   type="password"
                   placeholder="••••••••••••••••••••••••••••••••"
@@ -555,14 +462,17 @@ export const SettingsView: React.FC = () => {
                           <Badge variant="admin">Activa</Badge>
                         </TableCell>
                         <TableCell className="text-right">
-                          <button
+                          <Button
                             type="button"
+                            variant="ghost"
+                            size="icon"
                             onClick={() => handleDeleteAccount(acc.id, acc.name)}
-                            className="p-1.5 rounded text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 transition-colors"
+                            className="h-7 w-7 hover:text-rose-500 hover:bg-rose-500/10"
                             title="Desconectar y eliminar cuenta"
+                            aria-label={`Desconectar y eliminar cuenta ${acc.name}`}
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          </Button>
                         </TableCell>
                       </TableRow>
                     ))}
@@ -602,7 +512,7 @@ export const SettingsView: React.FC = () => {
             <form onSubmit={handleCreateUser} className="space-y-3">
               <div className="space-y-1">
                 <label className="text-[11px] font-semibold text-foreground">Email del Usuario</label>
-                <input
+                <Input
                   name="email"
                   type="email"
                   placeholder="operador@telegramhub.local"
@@ -613,7 +523,7 @@ export const SettingsView: React.FC = () => {
 
               <div className="space-y-1">
                 <label className="text-[11px] font-semibold text-foreground">Contraseña Inicial</label>
-                <input
+                <Input
                   name="password"
                   type="password"
                   placeholder="••••••••••••"
@@ -803,7 +713,7 @@ export const SettingsView: React.FC = () => {
                 <label className="text-xs font-medium text-foreground">
                   Destinatario Directo (@username o ID de Telegram)
                 </label>
-                <input
+                <Input
                   type="text"
                   placeholder="@Smpyt o 809438653"
                   value={localState.alertRecipient}
@@ -819,7 +729,7 @@ export const SettingsView: React.FC = () => {
                 <label className="text-xs font-medium text-foreground">
                   ID de Canal de Difusión Administrativo (Opcional)
                 </label>
-                <input
+                <Input
                   type="text"
                   placeholder="-100..."
                   value={localState.alertChannelId}
